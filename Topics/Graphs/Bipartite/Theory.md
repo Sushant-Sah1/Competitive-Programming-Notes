@@ -29,7 +29,29 @@ bool bipartite(vector<vector<ll>>&adj,vector<ll>&col,ll cur){   // col is -1 at 
 }
 // for each i with col[i]==-1: col[i]=0, then bipartite(adj,col,i)
 ```
-TC = O(n+m). bfs works the same way.
+TC = O(n+m).
+
+With bfs:
+```cpp
+bool bipartiteBfs(vector<vector<ll>>&adj,vector<ll>&col,ll src){   // col is -1 at first
+    queue<ll>q;
+    col[src]=0;
+    q.push(src);
+    while(!q.empty()){
+        ll x=q.front();
+        q.pop();
+        for(auto i:adj[x]){
+            if(col[i]==-1){
+                col[i]=1-col[x];
+                q.push(i);
+            }else if(col[i]==col[x]){
+                return false;
+            }
+        }
+    }
+    return true;
+}
+```
 
 **Use case:** 1-2, 2-3, 3-1. col[1]=0, col[2]=1, col[3]=0. Now 3 and 1 are joined and both are 0, so not bipartite.
 

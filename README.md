@@ -88,6 +88,7 @@ On the laptop: put the file in `images/` and write `![what it shows](../images/n
 - **Articulation Points**: [Theory](Topics/Graphs/Articulation-Points/Theory.md)
 - **DP on Graphs and Trees**: [Theory](Topics/Graphs/DP-on-Graphs/Theory.md) | [Questions](Topics/Graphs/DP-on-Graphs/Questions.md) (3)
 - **Paths and Interactive Graphs**: [Theory](Topics/Graphs/Paths/Theory.md) | [Questions](Topics/Graphs/Paths/Questions.md) (1)
+- **Graph Revision**: [Theory](Topics/Graphs/Revision/Theory.md)
 
 ### Games
 - **Game Theory**: [Theory](Topics/Games/Games/Theory.md) | [Questions](Topics/Games/Games/Questions.md) (2)

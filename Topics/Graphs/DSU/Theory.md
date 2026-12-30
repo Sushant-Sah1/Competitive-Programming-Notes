@@ -13,6 +13,11 @@ A dfs can also answer the first one, but it takes O(n+m) each time. When the gra
 - Each group is a small tree, and its top is the leader (ultimate parent). At first everyone is their own leader.
 - **find:** go up till the leader. On the way back, connect every node directly to the leader, so next time it is one step (path compression).
 - **union:** put the leader of the smaller group under the leader of the bigger one, so the tree doesn't become long.
+- `size` (also called rank) is the number of nodes in the group, 1 for everyone at first. Only the leader's size is correct, so add it only there.
+
+**Why the smaller one goes under:** each node of the group which goes under becomes one step farther from its leader. So let it happen to fewer nodes, and find has fewer steps to do.
+
+![the path before and after find](../../../images/dsu-compress.png)
 
 ![groups after each union](../../../images/dsu.png)
 

@@ -23,6 +23,18 @@ for(int i=0;i<m;i++){
 }
 ```
 
+There are 3 ways to store a graph:
+
+![list, matrix and edges](../../../images/graph-store.png)
+
+| Way | Code for an edge u-v with weight w | Used in |
+|---|---|---|
+| **list** | `adj[u].push_back(v);` or with weights `adj[u].push_back({v,w});` | almost everything |
+| **matrix** | `dist[u][v]=w;` takes n*n memory, so only for small n | Floyd Warshall |
+| **edges** | `edges.push_back({w,u,v});` | Kruskal, Bellman Ford |
+
+With weights the list is `vector<vector<vector<ll>>>adj(n+1);`
+
 ## Template
 Go as deep as possible, then come back. There are cycles, so par is not enough. Keep `vis` to not visit a node twice.
 ```cpp
@@ -44,4 +56,5 @@ TC = O(n+m).
 ## Keep in mind
 - mark `vis` as soon as you enter, otherwise a cycle never ends
 - in a directed graph don't use the parent at all, only `vis`
+- in an undirected graph `vis` is enough to visit everything. The parent is needed only when we have to know where we came from, like in [cycle detection](../Cycle-Detection/Theory.md) and [bridges](../Bridges/Theory.md)
 - not connected: start a dfs from each unvisited node, see [Connected Components](../Connected-Components/Theory.md)

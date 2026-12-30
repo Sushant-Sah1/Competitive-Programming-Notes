@@ -3,7 +3,7 @@
 [Home](../../../README.md)
 
 ## What is it
-The shortest distance from **every node to every other node**. Negative weights are fine, and it can find a negative cycle.
+The shortest distance from **every node to every other node** (multi source shortest path). Negative weights are fine, and it can find a negative cycle.
 
 ## How to think
 The path u→v can go directly, or through some other node `via`. So try every node as via, one by one:

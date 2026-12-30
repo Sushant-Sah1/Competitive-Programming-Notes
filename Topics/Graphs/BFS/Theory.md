@@ -54,6 +54,10 @@ TC = O(n+m).
 
 **Why the first value is already the best:** the queue always has the smaller distances first. So a node is first reached by the shortest way, and it never has to be changed. [Dijkstra](../Dijkstra/Theory.md) needs a priority queue to get this same order, here it comes by itself.
 
+**Two checks are not needed here** (unlike other shortest paths):
+- the parent: its distance is already smaller, so it is never changed
+- comparing the distance in the queue with the stored one: the stored one never changes after it is set, so only the node is kept in the queue
+
 To start from many nodes at once, push all of them with distance 0.
 
 ## General shape of any BFS

@@ -21,6 +21,8 @@ ll kruskal(ll n,vector<vector<ll>>&edges){   // {weight,u,v}
     return sum;
 }
 ```
+To get the edges also, store `i` in an answer vector where the sum is increased. A priority queue with the smallest edge on top also works in place of sorting.
+
 **Why it works:** the cheapest edge between two groups is always safe to take. If some tree doesn't use it, add it, and remove a costlier one from the cycle that it makes.
 
 **Use case:** edges (weight,u,v): (1,1,2) (2,2,3) (3,1,3) (4,3,4).
@@ -60,7 +62,16 @@ ll prim(ll n,vector<vector<vector<ll>>>&adj){   // adj[u] has {v,weight}
     return sum;
 }
 ```
-To get the edges also, push {weight,node,par}. When a node is taken and par is not -1, the edge par-node is in the tree.
+To get the edges also, keep the parent in the queue. Only these lines change:
+```cpp
+pq.push({0,1,-1});                      // {weight,node,parent}
+
+if(x[2]!=-1){                           // after the vis check
+    ans.push_back({x[2],x[1]});         // this edge is in the tree
+}
+
+pq.push({i[1],i[0],x[1]});
+```
 
 **Why `vis` is checked when taking out:** a node can be in the queue many times with different weights. The first time it comes out is the cheapest one, the others are skipped.
 

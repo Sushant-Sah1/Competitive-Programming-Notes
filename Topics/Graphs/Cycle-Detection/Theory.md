@@ -29,7 +29,27 @@ bool cycleUndirected(vector<vector<ll>>&adj,vector<bool>&vis,ll cur,ll par){
 ```
 **Use case:** edges 1-2, 2-3, 3-4, 4-2. dfs goes 1, 2, 3, 4. From 4 it sees 2: visited, and its parent is 3. So yes.
 
-With bfs it is the same, just push {node,parent} in the queue.
+With bfs it is the same, keep {node,parent} in the queue.
+```cpp
+bool cycleBfs(vector<vector<ll>>&adj,vector<bool>&vis,ll src){
+    queue<vector<ll>>q;            // {node,parent}
+    vis[src]=true;
+    q.push({src,-1});
+    while(!q.empty()){
+        vector<ll>x=q.front();
+        q.pop();
+        for(auto i:adj[x[0]]){
+            if(!vis[i]){
+                vis[i]=true;
+                q.push({i,x[0]});
+            }else if(i!=x[1]){
+                return true;
+            }
+        }
+    }
+    return false;
+}
+```
 
 ## Directed graph
 Here visited is not enough. A visited node can be from an older path which is already finished, and then it is not a cycle. It is a cycle only if the node is **on the path we are on now**.
