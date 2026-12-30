@@ -9,6 +9,8 @@ The notes are on GitHub, repo `Sushant-Sah1/Competitive-Programming-Notes`, bran
 
 The owner is short on time and doesn't like typing. They send a photo, some code or one rough line, and you do the rest. So don't ask them to recall details or fill a form. Decide from what they sent, and say what you guessed. Ask only if you can't tell what they are talking about.
 
+**Preview first, always.** The owner decides what goes in their notes. Show what you will add or change, then wait for their ok. Nothing is committed, pushed or saved in Drive before that, not even a small edit or a to do row (part 6).
+
 ## 1. Get the notes and the rules
 
 - **The repo is open (Code tab, Claude Code):** check that you are on the new notes. If there is no `Questions/` folder, you are on the old notes, so run `git fetch origin main` and `git checkout main`. If you are on another branch made from it, first bring in the newest `origin/main`.
@@ -29,8 +31,7 @@ Search the notes before writing: the question's id and name, or the words of the
 | a mistake they made, or a contest or debugging tip | the "What went wrong" of that question, or `Contest-Page.md` if it is general |
 | only a name or link, nothing done on it yet | one row in `TODO.md`, no hints, because they want to solve it themselves |
 | a change to something in the notes | edit it (part 5) |
-| "preview", "show me first", "don't push" | show the finished text in chat, with the page and heading where each part goes. Change nothing on GitHub until they say ok, then save it (part 6) |
-| a rule for the future, like "always do this" or "never write that" | add it to `CLAUDE.md` in the section where it fits, in one line, and push. A new chat remembers only what is in the repo. If it goes against an older rule, replace that one and say so |
+| a rule for the future, like "always do this" or "never write that" | add it to `CLAUDE.md` in the section where it fits, in one line, after the preview. A new chat remembers only what is in the repo. If it goes against an older rule, replace that one and say so |
 | "take my inbox" | do part 3, 4 or 5 for each waiting draft in the Drive folder `CP Notes Inbox`. After the push, rename the draft to start with `DONE - ` |
 
 One message can have many of these, like a question with a new trick and a template. Put each part in its own place and link them.
@@ -72,13 +73,23 @@ Change only what they asked, and keep everything else on the page as it is. Roug
 
 If you changed code, compile it with `g++ -std=c++20 -O2 -DONLINE_JUDGE` and run the samples. Compare with a small brute force where practical. If it couldn't be tested, say so in the line above the code.
 
-**When you can push (Code tab, Claude Code)**
+**Preview**
+1. Test the code first, so that the preview is the final version.
+2. Show everything from their message in one preview, not one question per file:
+    - new text: the finished text as it will be on the page, with the page and heading where it goes. Long code can be left out if it is theirs and unchanged, just say so
+    - an edit: the old lines and the new lines
+    - what you guessed, and anything which you added that they didn't send
+3. End with one short question: ok to add this?
+4. If they change something, show the changed part again. If they ok only some parts, add only those.
+5. The ok is only for what was shown. If something else has to change later, preview that too. The lists which the script makes don't need a preview.
+
+**After their ok, when you can push (Code tab, Claude Code)**
 1. `python tools/build_index.py`. It rebuilds the lists and must show no errors.
 2. The repo is public: look through the diff for emails, account details or anything private.
-3. Commit with a short message and push: `git push origin HEAD:main`. The owner has already approved pushes to this branch for things they send, so don't ask again. Never force push, and never push to `old`.
+3. Commit with a short message and push: `git push origin HEAD:main`. Never force push, and never push to `old`.
 4. If that push is refused, push your own branch, and give the link to merge it into `main`.
 
-**When you can't push (normal chat)**
+**After their ok, when you can't push (normal chat)**
 Never ask for a GitHub password or token. Instead:
 1. Make a draft of the finished text, with the page and heading where each part goes. For a question that is the full question file, then its topic entries. For an edit: the page, the old lines and the new lines.
 2. If Google Drive is connected, save it as one text file in the folder `CP Notes Inbox` (make the folder if it isn't there, and don't share it). Name it by what it is, like `2285D Reverse Partition` or `Theory - Segment Tree`.

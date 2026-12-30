@@ -63,6 +63,8 @@ Copy the shape of `Questions/2138C-Maple-and-Tree-Beauty.md`. The script reads t
 - only one binpow, `binpow(a,b,m)`, from `Topics/Maths/Combinatorics/Theory.md`. nCr is written with `fact` and binpow
 
 ## Before each commit
+**Preview first, always.** Show the owner the exact text you will add or change and where it goes, and wait for their ok. This is for everything, also small edits. One preview for the whole message.
+
 1. Compile the code, run the samples, and compare with a brute force where practical. Say in the note if the code was not submitted.
 2. Run `python tools/build_index.py`. It rebuilds the lists and finds broken links.
 3. New subtopic: add its folder name to `ORDER` in the script if the reading order matters.
