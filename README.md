@@ -3,6 +3,7 @@
 - **Looking for a topic?** Open its page below. It lists every question that uses it.
 - **Looking for a question?** Use the table at the bottom. Each question has one file.
 - [Backlog](BACKLOG.md): questions to try, no spoilers.
+- [To do](TODO.md): solved questions that still need a note here.
 
 The old notes are still on the [main branch](https://github.com/Sushant-Sah1/Competitive-Programming-Notes/tree/main). They are being moved here group by group.
 
