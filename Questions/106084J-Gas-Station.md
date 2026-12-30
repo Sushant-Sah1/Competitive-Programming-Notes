@@ -6,7 +6,7 @@
 
 <!-- used:start -->
 **Used in**
-- [Binary Search / Binary Search](../Topics/Binary-Search/On-Answer/Questions.md#fix-the-limit-then-do-the-best-under-it): Fix the limit, then do the best under it
+- [Binary Search / Binary Search on the Answer](../Topics/Binary-Search/On-Answer/Questions.md#fix-the-limit-then-do-the-best-under-it): Fix the limit, then do the best under it
 - [Trees / Tree DFS](../Topics/Trees/DFS/Questions.md#return-only-what-the-parent-needs): Return only what the parent needs
 <!-- used:end -->
 

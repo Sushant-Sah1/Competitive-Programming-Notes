@@ -14,6 +14,7 @@ Questions/                    exactly one file per question, easy and hard versi
 images/                       named by question or topic, like 2285D-1.png
 ```
 - Templates go inside Theory.md, there is no separate folder for them. General tips and the base file are in `Contest-Page.md`.
+- General basics of a big topic (words, types, input, how to store) go in its own first page, `Intro` or `Basics`, and not inside a standalone one like DFS.
 - A standalone idea (like XOR from 0 to n) is a subtopic of its own.
 - A subtopic with a template but no question yet has only Theory.md (like Trees/Diameter).
 - `TODO.md`: questions from the old notes where nothing is done yet, no hints or spoilers.
@@ -63,7 +64,7 @@ Copy the shape of `Questions/2138C-Maple-and-Tree-Beauty.md`. The script reads t
 - loops: `for(int i=0;i<n;i++){` and `for(auto i:a){`, no space after for/if, always braces, `}else{`
 - output with `endl`. Names like `ans`, `indx`, `maxi`, `mp`, `st`, `pq`, `cur`, `par`, `adj`
 - plain functions with everything passed by reference. No lambdas, ternaries, size_t or while(t--)
-- only one binpow, `binpow(a,b,m)`, from `Topics/Maths/Combinatorics/Theory.md`. nCr is written with `fact` and binpow
+- only one binpow, `binpow(a,b,m)`, from `Topics/Maths/Binpow/Theory.md`. nCr is written with `fact` and binpow
 
 ## Before each commit
 **Preview first, always.** Show the owner the exact text you will add or change and where it goes, and wait for their ok. This is for everything, also small edits. One preview for the whole message.

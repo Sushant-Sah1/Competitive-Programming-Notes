@@ -6,7 +6,7 @@
 
 <!-- used:start -->
 **Used in**
-- [Binary Search / Binary Search](../Topics/Binary-Search/On-Answer/Questions.md#maximise-the-minimum-with-a-limited-cost): Maximise the minimum with a limited cost
+- [Binary Search / Binary Search on the Answer](../Topics/Binary-Search/On-Answer/Questions.md#maximise-the-minimum-with-a-limited-cost): Maximise the minimum with a limited cost
 <!-- used:end -->
 
 ## Statement

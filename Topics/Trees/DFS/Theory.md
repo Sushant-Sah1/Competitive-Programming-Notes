@@ -2,25 +2,7 @@
 
 [Questions for this](Questions.md) | [Home](../../../README.md)
 
-## What is a tree
-n nodes, all connected, with no cycle.
-- it always has n-1 edges
-- there is only 1 path between any 2 nodes, so it is also the shortest
-- the distance between 2 nodes doesn't depend on the root
-- all the ways of walking from u to v have the same parity of steps
-
-Tree questions are mostly: dfs, bfs, construction, an observation, or interactive.
-
-## Taking the input
-```cpp
-vector<vector<ll>>adj(n+1);
-for(int i=0;i<n-1;i++){
-    ll u;cin>>u;
-    ll v;cin>>v;
-    adj[u].push_back(v);
-    adj[v].push_back(u);
-}
-```
+New to trees? Read the [introduction](../Intro/Theory.md) first.
 
 ## Template
 Go to a child, finish everything below it, and come back. `par` is there so that we don't go back to where we came from.

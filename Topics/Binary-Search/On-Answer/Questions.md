@@ -1,4 +1,4 @@
-# Binary Search: Questions
+# Binary Search on the Answer: Questions
 
 [Theory](Theory.md) | [Home](../../../README.md)
 

@@ -18,8 +18,8 @@
 | Simple | Data structures | Graph and tree |
 |---|---|---|
 | linear search | [stack](Topics/Stack-and-Set/Stack/Theory.md) | [dfs](Topics/Graphs/DFS/Theory.md), [bfs](Topics/Graphs/BFS/Theory.md), multisource bfs |
-| sorting | set | [dijkstra](Topics/Graphs/Dijkstra/Theory.md) |
-| [binary search](Topics/Binary-Search/On-Answer/Theory.md) | [ordered set](Topics/Stack-and-Set/Ordered-Set/Theory.md) | [DSU](Topics/Graphs/DSU/Theory.md), [MST](Topics/Graphs/MST/Theory.md) |
+| sorting | [set, map](Topics/Stack-and-Set/Set/Theory.md) | [dijkstra](Topics/Graphs/Dijkstra/Theory.md) |
+| [binary search](Topics/Binary-Search/Basics/Theory.md), [on the answer](Topics/Binary-Search/On-Answer/Theory.md) | [ordered set](Topics/Stack-and-Set/Ordered-Set/Theory.md) | [DSU](Topics/Graphs/DSU/Theory.md), [MST](Topics/Graphs/MST/Theory.md) |
 | [greedy](Topics/Greedy/Greedy/Theory.md) | priority queue | [bipartite](Topics/Graphs/Bipartite/Theory.md) |
 | [dp](Topics/DP/Basics/Theory.md) | segment tree | [cycle detection](Topics/Graphs/Cycle-Detection/Theory.md) |
 | 2 pointers, sliding window | | [topological sort](Topics/Graphs/Topological-Sort/Theory.md) |

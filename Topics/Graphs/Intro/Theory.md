@@ -28,7 +28,7 @@
 | **connected** | there is a path between any 2 nodes. If not, it has many components | [Connected Components](../Connected-Components/Theory.md) |
 | **cyclic, acyclic** | with a cycle, without a cycle | [Cycle Detection](../Cycle-Detection/Theory.md) |
 | **DAG** | directed and without a cycle | [Topological Sort](../Topological-Sort/Theory.md) |
-| **tree** | undirected, connected and without a cycle. It has n-1 edges | [Tree DFS](../../Trees/DFS/Theory.md) |
+| **tree** | undirected, connected and without a cycle. It has n-1 edges | [Introduction to Trees](../../Trees/Intro/Theory.md) |
 | **bipartite** | nodes can be split in 2 groups, and every edge goes from one group to the other | [Bipartite](../Bipartite/Theory.md) |
 
 One graph can be many of these, like directed + weighted + acyclic.

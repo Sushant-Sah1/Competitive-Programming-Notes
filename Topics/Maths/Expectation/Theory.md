@@ -22,7 +22,7 @@ For a piece which either happens (1) or not (0), the expected value is just the 
 For 1 man and 1 woman it is 2*1*1/2 = 1, which is right.
 
 ## Answer mod a prime
-The answer is a fraction p/q, and they ask for p*binpow(q,mod-2,mod)%mod.
+The answer is a fraction p/q, and they ask for p*binpow(q,mod-2,mod)%mod, see [Binpow and Mod Inverse](../Binpow/Theory.md).
 
 ## Similar idea in counting
 For "sum over all subarrays of the number of pairs", count for each pair how many subarrays contain it. The same thinking: go piece by piece and not subarray by subarray.

@@ -26,6 +26,7 @@ On the laptop: put the file in `images/` and write `![what it shows](../images/n
 
 ### Maths
 - **Modulo and Remainders**: [Theory](Topics/Maths/Modulo/Theory.md) | [Questions](Topics/Maths/Modulo/Questions.md) (5)
+- **Binpow and Mod Inverse**: [Theory](Topics/Maths/Binpow/Theory.md)
 - **GCD**: [Theory](Topics/Maths/GCD/Theory.md) | [Questions](Topics/Maths/GCD/Questions.md) (2)
 - **Primes and Factors**: [Theory](Topics/Maths/Primes-and-Factors/Theory.md) | [Questions](Topics/Maths/Primes-and-Factors/Questions.md) (2)
 - **Combinatorics**: [Theory](Topics/Maths/Combinatorics/Theory.md) | [Questions](Topics/Maths/Combinatorics/Questions.md) (10)
@@ -41,15 +42,18 @@ On the laptop: put the file in `images/` and write `![what it shows](../images/n
 - **Constructive Algorithms**: [Theory](Topics/Greedy/Constructive/Theory.md) | [Questions](Topics/Greedy/Constructive/Questions.md) (6)
 
 ### Binary Search
-- **Binary Search**: [Theory](Topics/Binary-Search/On-Answer/Theory.md) | [Questions](Topics/Binary-Search/On-Answer/Questions.md) (5)
+- **Binary Search Basics**: [Theory](Topics/Binary-Search/Basics/Theory.md)
+- **Binary Search on the Answer**: [Theory](Topics/Binary-Search/On-Answer/Theory.md) | [Questions](Topics/Binary-Search/On-Answer/Questions.md) (5)
 
 ### Stack and Set
 - **Stack**: [Theory](Topics/Stack-and-Set/Stack/Theory.md) | [Questions](Topics/Stack-and-Set/Stack/Questions.md) (5)
+- **Set and Map**: [Theory](Topics/Stack-and-Set/Set/Theory.md)
 - **Ordered Set**: [Theory](Topics/Stack-and-Set/Ordered-Set/Theory.md) | [Questions](Topics/Stack-and-Set/Ordered-Set/Questions.md) (2)
 - **Inversion Count**: [Theory](Topics/Stack-and-Set/Inversion-Count/Theory.md) | [Questions](Topics/Stack-and-Set/Inversion-Count/Questions.md) (2)
 - **Intervals**: [Theory](Topics/Stack-and-Set/Intervals/Theory.md) | [Questions](Topics/Stack-and-Set/Intervals/Questions.md) (1)
 
 ### Subarrays
+- **Subarray, Subsequence and Subset**: [Theory](Topics/Subarrays/Intro/Theory.md)
 - **Counting Over All Subarrays**: [Theory](Topics/Subarrays/Counting-Subarrays/Theory.md) | [Questions](Topics/Subarrays/Counting-Subarrays/Questions.md) (5)
 - **Subsequences**: [Theory](Topics/Subarrays/Subsequences/Theory.md) | [Questions](Topics/Subarrays/Subsequences/Questions.md) (3)
 
@@ -67,6 +71,7 @@ On the laptop: put the file in `images/` and write `![what it shows](../images/n
 - **Keep Only the Useful Information**: [Theory](Topics/DP/Previous-Info/Theory.md) | [Questions](Topics/DP/Previous-Info/Questions.md) (1)
 
 ### Trees
+- **Introduction to Trees**: [Theory](Topics/Trees/Intro/Theory.md)
 - **Tree DFS**: [Theory](Topics/Trees/DFS/Theory.md) | [Questions](Topics/Trees/DFS/Questions.md) (6)
 - **Tree BFS (Level by Level)**: [Theory](Topics/Trees/BFS/Theory.md) | [Questions](Topics/Trees/BFS/Questions.md) (1)
 - **Tree Diameter**: [Theory](Topics/Trees/Diameter/Theory.md)
@@ -114,7 +119,7 @@ On the laptop: put the file in `images/` and write `![what it shows](../images/n
 | [Predominant Frequency Division](Questions/2242B-Predominant-Frequency-Division.md) | 1000 | [Greedy](Topics/Greedy/Greedy/Questions.md), [Change of Representation](Topics/Problem-Solving/Change-of-Representation/Questions.md), [Partition Problems](Topics/Problem-Solving/Partition/Questions.md) |
 | [Stepan and Permutation](Questions/2244C-Stepan-and-Permutation.md) | 1100 | [GCD](Topics/Maths/GCD/Questions.md) |
 | [Learning Bitwise Operations](Questions/2301C-Learning-Bitwise-Operations.md) | 1300 | [Bitwise Basics](Topics/Bitwise/Basics/Questions.md), [Divide and Conquer](Topics/Problem-Solving/Divide-and-Conquer/Questions.md) |
-| [Precision Alignment](Questions/2275D-Precision-Alignment.md) | 1300 | [Binary Search](Topics/Binary-Search/On-Answer/Questions.md) |
+| [Precision Alignment](Questions/2275D-Precision-Alignment.md) | 1300 | [Binary Search on the Answer](Topics/Binary-Search/On-Answer/Questions.md) |
 | [Rank Subsequence](Questions/2249A-Rank-Subsequence.md) | 1300 | [Subsequences](Topics/Subarrays/Subsequences/Questions.md), [DP Basics](Topics/DP/Basics/Questions.md) |
 | [Unstable Elements](Questions/2242C-Unstable-Elements.md) | 1300 | [Problem Solving Techniques](Topics/Problem-Solving/Techniques/Questions.md) |
 | [0mar and Alternating Sums](Questions/2246C-0mar-and-Alternating-Sums.md) | 1400 | [Combinatorics](Topics/Maths/Combinatorics/Questions.md), [Subsequences](Topics/Subarrays/Subsequences/Questions.md) |
@@ -124,7 +129,7 @@ On the laptop: put the file in `images/` and write `![what it shows](../images/n
 | [Masha and the Garland](Questions/2244E-Masha-and-the-Garland.md) | 1400 | [Counting Over All Subarrays](Topics/Subarrays/Counting-Subarrays/Questions.md) |
 | [XOR Problem](Questions/2271C-XOR-Problem.md) | 1400 | [XOR](Topics/Bitwise/XOR/Questions.md), [Change of Representation](Topics/Problem-Solving/Change-of-Representation/Questions.md) |
 | [Median Partition](Questions/2222C-Median-Partition.md) | 1500 | [Partition Problems](Topics/Problem-Solving/Partition/Questions.md) |
-| [Test Generator](Questions/2203C-Test-Generator.md) | 1500 | [Bitwise Basics](Topics/Bitwise/Basics/Questions.md), [Binary Search](Topics/Binary-Search/On-Answer/Questions.md) |
+| [Test Generator](Questions/2203C-Test-Generator.md) | 1500 | [Bitwise Basics](Topics/Bitwise/Basics/Questions.md), [Binary Search on the Answer](Topics/Binary-Search/On-Answer/Questions.md) |
 | [Cards Partition](Questions/2018A-Cards-Partition.md) | 1600 | [Greedy](Topics/Greedy/Greedy/Questions.md) |
 | [Jellyfish and Mex](Questions/1875D-Jellyfish-and-Mex.md) | 1600 | [DP Basics](Topics/DP/Basics/Questions.md) |
 | [Mukhammadali and the Smooth Array](Questions/2167G-Smooth-Array.md) | 1600 | [Longest Increasing Subsequence](Topics/DP/LIS/Questions.md) |
@@ -133,7 +138,7 @@ On the laptop: put the file in `images/` and write `![what it shows](../images/n
 | [Cobb](Questions/1554B-Cobb.md) | 1700 | [OR](Topics/Bitwise/OR/Questions.md), [Pruning Cases](Topics/Problem-Solving/Pruning/Questions.md) |
 | [Drama](Questions/2294D-Drama.md) | 1700 | [OR](Topics/Bitwise/OR/Questions.md), [Bitmasking](Topics/Bitwise/Bitmasking/Questions.md) |
 | [Even String](Questions/2086D-Even-String.md) | 1700 | [Combinatorics](Topics/Maths/Combinatorics/Questions.md), [Counting Ways (Knapsack)](Topics/DP/Counting/Questions.md) |
-| [Fewer Batteries](Questions/2110D-Fewer-Batteries.md) | 1700 | [Binary Search](Topics/Binary-Search/On-Answer/Questions.md), [DP on Graphs and Trees](Topics/Graphs/DP-on-Graphs/Questions.md) |
+| [Fewer Batteries](Questions/2110D-Fewer-Batteries.md) | 1700 | [Binary Search on the Answer](Topics/Binary-Search/On-Answer/Questions.md), [DP on Graphs and Trees](Topics/Graphs/DP-on-Graphs/Questions.md) |
 | [Good Schedule](Questions/2230D-Good-Schedule.md) | 1700 | [Counting Over All Subarrays](Topics/Subarrays/Counting-Subarrays/Questions.md), [DP Basics](Topics/DP/Basics/Questions.md) |
 | [Manhattan Pairs](Questions/2122C-Manhattan-Pairs.md) | 1700 | [Manhattan Distance](Topics/Geometry/Manhattan-Distance/Questions.md), [Greedy](Topics/Greedy/Greedy/Questions.md) |
 | [New Rating](Questions/2029C-New-Rating.md) | 1700 | [DP Basics](Topics/DP/Basics/Questions.md) |
@@ -154,7 +159,7 @@ On the laptop: put the file in `images/` and write `![what it shows](../images/n
 | [Wildflower](Questions/2117F-Wildflower.md) | 1800 | [Combinatorics](Topics/Maths/Combinatorics/Questions.md), [Tree DFS](Topics/Trees/DFS/Questions.md), [Tree Observations and Construction](Topics/Trees/Observation/Questions.md) |
 | [Yet Another Real Number Problem](Questions/2035D-Real-Number-Problem.md) | 1800 | [Modulo and Remainders](Topics/Maths/Modulo/Questions.md), [Precision](Topics/Maths/Precision/Questions.md), [Stack](Topics/Stack-and-Set/Stack/Questions.md) |
 | [Maple and Tree Beauty (Easy and Hard)](Questions/2138C-Maple-and-Tree-Beauty.md) | 1800, 2000 | [Subset Sum](Topics/DP/Subset-Sum/Questions.md), [Bitset](Topics/DP/Bitset/Questions.md), [Tree BFS (Level by Level)](Topics/Trees/BFS/Questions.md), [Pruning Cases](Topics/Problem-Solving/Pruning/Questions.md) |
-| [Bomb](Questions/1996F-Bomb.md) | 1900 | [Binary Search](Topics/Binary-Search/On-Answer/Questions.md) |
+| [Bomb](Questions/1996F-Bomb.md) | 1900 | [Binary Search on the Answer](Topics/Binary-Search/On-Answer/Questions.md) |
 | [Catshock](Questions/2154D-Catshock.md) | 1900 | [Constructive Algorithms](Topics/Greedy/Constructive/Questions.md), [Tree Observations and Construction](Topics/Trees/Observation/Questions.md) |
 | [Cherry Tree](Questions/2184F-Cherry-Tree.md) | 1900 | [Modulo and Remainders](Topics/Maths/Modulo/Questions.md), [Subset Sum](Topics/DP/Subset-Sum/Questions.md), [Tree DFS](Topics/Trees/DFS/Questions.md), [DP on Graphs and Trees](Topics/Graphs/DP-on-Graphs/Questions.md) |
 | [Color Rows and Columns](Questions/2000F-Color-Rows-and-Columns.md) | 1900 | [DP Basics](Topics/DP/Basics/Questions.md), [Knapsack](Topics/DP/Knapsack/Questions.md) |
@@ -191,7 +196,7 @@ On the laptop: put the file in `images/` and write `![what it shows](../images/n
 | [Edit Distance](Questions/Edit-Distance.md) | - | [Matching Two Strings](Topics/DP/Matching/Questions.md) |
 | [Explosive Slabstones Rearrangement](Questions/106084E-Explosive-Slabstones.md) | - | [Dijkstra (Shortest Path)](Topics/Graphs/Dijkstra/Questions.md) |
 | [Frog Jump](Questions/Frog-Jump.md) | - | [DP Basics](Topics/DP/Basics/Questions.md) |
-| [Gas Station](Questions/106084J-Gas-Station.md) | - | [Binary Search](Topics/Binary-Search/On-Answer/Questions.md), [Tree DFS](Topics/Trees/DFS/Questions.md) |
+| [Gas Station](Questions/106084J-Gas-Station.md) | - | [Binary Search on the Answer](Topics/Binary-Search/On-Answer/Questions.md), [Tree DFS](Topics/Trees/DFS/Questions.md) |
 | [House Robber I and II](Questions/House-Robber-I-and-II.md) | - | [DP Basics](Topics/DP/Basics/Questions.md) |
 | [Largest Divisible Subset](Questions/Largest-Divisible-Subset.md) | - | [Longest Increasing Subsequence](Topics/DP/LIS/Questions.md) |
 | [Largest Rectangle in Histogram](Questions/Largest-Rectangle-in-Histogram.md) | - | [Stack](Topics/Stack-and-Set/Stack/Questions.md) |

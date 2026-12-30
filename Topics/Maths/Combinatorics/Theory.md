@@ -11,41 +11,8 @@ Counting in how many ways something can be done, without listing all of them.
 - choose r out of n: `nCr = n!/(r!*(n-r)!)`
 - n things in a line where some are the same: n!/(c1!*c2!*...)
 
-## Binpow
-a^b with a loop is O(b). Binpow does it in O(log b), by using a^b = (a*a)^(b/2).
-
-- if b is odd, take one a out into res
-- then square a and halve b
-```cpp
-long long binpow(long long a, long long b, long long m) {
-    a %= m;
-    long long res = 1;
-    while (b > 0) {
-        if (b & 1)
-            res = res * a % m;
-        a = a * a % m;
-        b >>= 1;
-    }
-    return res;
-}
-```
-**Use case:** 3^5
-
-| b | res | a |
-|---|---|---|
-| 5 (odd) | 3 | 9 |
-| 2 | 3 | 81 |
-| 1 (odd) | 243 | |
-
-## Dividing with mod
-We can't divide after taking mod. When the mod is prime, multiply by the inverse:
-
-`x/y` becomes `x*binpow(y,mod-2,mod)`
-
-Example: 6/3 with mod 7. binpow(3,5,7) = 243%7 = 5. 6*5 = 30, and 30%7 = 2.
-
 ## nCr
-Make `fact` once in main and pass it to `f`.
+It has a division, so it needs [binpow and the mod inverse](../Binpow/Theory.md). Make `fact` once in main and pass it to `f`.
 ```cpp
 vector<ll>fact={1};
 ll mod=998244353;

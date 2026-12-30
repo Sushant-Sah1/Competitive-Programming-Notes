@@ -7,7 +7,7 @@
 <!-- used:start -->
 **Used in**
 - [Bitwise / Bitwise Basics](../Topics/Bitwise/Basics/Questions.md#each-allowed-bit-can-be-used-at-most-n-times): Each allowed bit can be used at most n times
-- [Binary Search / Binary Search](../Topics/Binary-Search/On-Answer/Questions.md#search-the-answer-check-it-from-the-biggest-part): Search the answer, check it from the biggest part
+- [Binary Search / Binary Search on the Answer](../Topics/Binary-Search/On-Answer/Questions.md#search-the-answer-check-it-from-the-biggest-part): Search the answer, check it from the biggest part
 <!-- used:end -->
 
 ## Statement

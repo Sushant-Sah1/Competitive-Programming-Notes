@@ -7,7 +7,7 @@
 
 - (a+b)%m, (a*b)%m: take mod at each step
 - (a-b): use `(a-b+m)%m`, it can be negative
-- a/b: multiply with the inverse, see [Combinatorics](../Combinatorics/Theory.md)
+- a/b: multiply with the inverse, see [Binpow and Mod Inverse](../Binpow/Theory.md)
 
 ## Use it when only the remainder matters
 "Divisible by m", "multiple of m": the actual sum doesn't matter, only sum%m. So the states are 0 to m-1.

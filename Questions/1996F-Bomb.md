@@ -6,7 +6,7 @@
 
 <!-- used:start -->
 **Used in**
-- [Binary Search / Binary Search](../Topics/Binary-Search/On-Answer/Questions.md#search-the-value-of-the-last-one-taken): Search the value of the last one taken
+- [Binary Search / Binary Search on the Answer](../Topics/Binary-Search/On-Answer/Questions.md#search-the-value-of-the-last-one-taken): Search the value of the last one taken
 <!-- used:end -->
 
 ## Statement

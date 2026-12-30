@@ -6,7 +6,7 @@
 
 <!-- used:start -->
 **Used in**
-- [Binary Search / Binary Search](../Topics/Binary-Search/On-Answer/Questions.md#fix-the-limit-then-do-the-best-under-it): Fix the limit, then do the best under it
+- [Binary Search / Binary Search on the Answer](../Topics/Binary-Search/On-Answer/Questions.md#fix-the-limit-then-do-the-best-under-it): Fix the limit, then do the best under it
 - [Graphs / DP on Graphs and Trees](../Topics/Graphs/DP-on-Graphs/Questions.md#best-value-at-each-node): Best value at each node
 <!-- used:end -->
 

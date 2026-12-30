@@ -97,7 +97,7 @@ Every idea and the questions which use it. Search this page with a word (xor, li
 
 ## Binary Search
 
-**Binary Search** ([Theory](Topics/Binary-Search/On-Answer/Theory.md))
+**Binary Search on the Answer** ([Theory](Topics/Binary-Search/On-Answer/Theory.md))
 
 - [Search the value of the last one taken](Topics/Binary-Search/On-Answer/Questions.md#search-the-value-of-the-last-one-taken): Bomb
 - [Maximise the minimum with a limited cost](Topics/Binary-Search/On-Answer/Questions.md#maximise-the-minimum-with-a-limited-cost): Precision Alignment

@@ -1,20 +1,10 @@
-# Binary Search
+# Binary Search on the Answer
 
 [Questions for this](Questions.md) | [Home](../../../README.md)
 
+New to binary search? Read the [basics](../Basics/Theory.md) first.
+
 ## What is it
-Used when there is a **trend**: as the parameter increases, the thing we look at only increases or only decreases.
-
-![trend](../../../images/binary-search.jpg)
-
-Then check the middle. One half can be thrown away. 1e9 values need only 30 checks.
-
-## In a sorted array
-`lower_bound` = first element >=x, `upper_bound` = first element >x. Both O(log n).
-
-For a set use its own function: `st.lower_bound(x)`. Writing `lower_bound(st.begin(),st.end(),x)` on a set is O(n), as a set can't jump to the middle.
-
-## Binary search on the answer
 Don't search in an array, search the answer itself.
 1. Take a possible answer m.
 2. Write a check: can we do it with m?

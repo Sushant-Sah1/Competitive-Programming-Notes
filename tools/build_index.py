@@ -13,8 +13,8 @@ errors = []
 TOPICS = ["Bitwise", "Maths", "Geometry", "Greedy", "Binary-Search", "Stack-and-Set", "Subarrays", "DP", "Trees", "Graphs", "Games",
           "Problem-Solving"]
 ORDER = ["Basics", "OR", "XOR", "XOR-0-to-n", "Bitmasking",
-         "Modulo", "GCD", "Primes-and-Factors", "Combinatorics", "Expectation", "Expression", "Precision",
-         "Greedy", "Constructive", "Stack", "Ordered-Set", "Inversion-Count", "Intervals",
+         "Modulo", "Binpow", "GCD", "Primes-and-Factors", "Combinatorics", "Expectation", "Expression", "Precision",
+         "Greedy", "Constructive", "Stack", "Set", "Ordered-Set", "Inversion-Count", "Intervals",
          "Knapsack", "Subset-Sum", "Counting", "Bitset", "LIS", "LCS", "Matching", "Grid", "Stocks", "Previous-Info",
          "Intro", "DFS", "BFS", "Diameter", "LCA", "Rerooting", "Observation",
          "Connected-Components", "Cycle-Detection", "Bipartite", "Topological-Sort", "Dijkstra", "Bellman-Ford", "Floyd-Warshall",
