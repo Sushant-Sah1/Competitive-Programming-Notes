@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 errors = []
 # reading order, anything not listed comes after these
-TOPICS = ["Bitwise", "Maths", "Greedy", "Binary-Search", "Stack-and-Set", "Subarrays", "DP", "Trees", "Graphs", "Games",
+TOPICS = ["Bitwise", "Maths", "Geometry", "Greedy", "Binary-Search", "Stack-and-Set", "Subarrays", "DP", "Trees", "Graphs", "Games",
           "Problem-Solving"]
 ORDER = ["Basics", "OR", "XOR", "XOR-0-to-n", "Bitmasking",
          "Modulo", "GCD", "Primes-and-Factors", "Combinatorics", "Expectation", "Expression", "Precision",

@@ -33,6 +33,9 @@ On the laptop: put the file in `images/` and write `![what it shows](../images/n
 - **Expression**: [Theory](Topics/Maths/Expression/Theory.md) | [Questions](Topics/Maths/Expression/Questions.md) (2)
 - **Precision**: [Theory](Topics/Maths/Precision/Theory.md) | [Questions](Topics/Maths/Precision/Questions.md) (3)
 
+### Geometry
+- **Manhattan Distance**: [Theory](Topics/Geometry/Manhattan-Distance/Theory.md) | [Questions](Topics/Geometry/Manhattan-Distance/Questions.md) (1)
+
 ### Greedy
 - **Greedy**: [Theory](Topics/Greedy/Greedy/Theory.md) | [Questions](Topics/Greedy/Greedy/Questions.md) (7)
 - **Constructive Algorithms**: [Theory](Topics/Greedy/Constructive/Theory.md) | [Questions](Topics/Greedy/Constructive/Questions.md) (6)
@@ -131,7 +134,7 @@ On the laptop: put the file in `images/` and write `![what it shows](../images/n
 | [Even String](Questions/2086D-Even-String.md) | 1700 | [Combinatorics](Topics/Maths/Combinatorics/Questions.md), [Counting Ways (Knapsack)](Topics/DP/Counting/Questions.md) |
 | [Fewer Batteries](Questions/2110D-Fewer-Batteries.md) | 1700 | [Binary Search](Topics/Binary-Search/On-Answer/Questions.md), [DP on Graphs and Trees](Topics/Graphs/DP-on-Graphs/Questions.md) |
 | [Good Schedule](Questions/2230D-Good-Schedule.md) | 1700 | [Counting Over All Subarrays](Topics/Subarrays/Counting-Subarrays/Questions.md), [DP Basics](Topics/DP/Basics/Questions.md) |
-| [Manhattan Pairs](Questions/2122C-Manhattan-Pairs.md) | 1700 | [Greedy](Topics/Greedy/Greedy/Questions.md) |
+| [Manhattan Pairs](Questions/2122C-Manhattan-Pairs.md) | 1700 | [Manhattan Distance](Topics/Geometry/Manhattan-Distance/Questions.md), [Greedy](Topics/Greedy/Greedy/Questions.md) |
 | [New Rating](Questions/2029C-New-Rating.md) | 1700 | [DP Basics](Topics/DP/Basics/Questions.md) |
 | [Problem from Yuzhnouralsk](Questions/2289D-Yuzhnouralsk.md) | 1700 | [Ordered Set](Topics/Stack-and-Set/Ordered-Set/Questions.md), [Inversion Count](Topics/Stack-and-Set/Inversion-Count/Questions.md), [Change of Representation](Topics/Problem-Solving/Change-of-Representation/Questions.md) |
 | [Reachability and Tree](Questions/2112D-Reachability-and-Tree.md) | 1700 | [Constructive Algorithms](Topics/Greedy/Constructive/Questions.md), [Tree Observations and Construction](Topics/Trees/Observation/Questions.md), [Problem Solving Techniques](Topics/Problem-Solving/Techniques/Questions.md) |

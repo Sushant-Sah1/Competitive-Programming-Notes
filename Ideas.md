@@ -71,6 +71,12 @@ Every idea and the questions which use it. Search this page with a word (xor, li
 - [Compare fractions as pairs](Topics/Maths/Precision/Questions.md#compare-fractions-as-pairs): Zhily and Barknights, Parabola Independence
 - [Number too big to store](Topics/Maths/Precision/Questions.md#number-too-big-to-store): Yet Another Real Number Problem
 
+## Geometry
+
+**Manhattan Distance** ([Theory](Topics/Geometry/Manhattan-Distance/Theory.md))
+
+- [Equal points on both sides of a partition](Topics/Geometry/Manhattan-Distance/Questions.md#equal-points-on-both-sides-of-a-partition): Manhattan Pairs
+
 ## Greedy
 
 **Greedy** ([Theory](Topics/Greedy/Greedy/Theory.md))
