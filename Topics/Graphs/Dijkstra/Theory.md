@@ -3,7 +3,7 @@
 [Questions for this](Questions.md) | [Home](../../../README.md)
 
 ## What is it
-The shortest distance from one node to all the others, when the edges have weights. It doesn't work with negative weights.
+The shortest distance from one node to all the others, when the edges have weights. It works for directed and undirected graphs, but not with negative weights.
 
 ## How to think
 Keep all the nodes we can reach in a priority queue with the smallest distance on top. Take the smallest one. Nothing can reach it cheaper anymore, since every other way is already longer. So it is final, and push its neighbours.
@@ -49,6 +49,8 @@ The cost of a path can be anything which **never gets smaller** when the path be
 It can also start from many nodes at once: push all of them with 0.
 
 ## Keep in mind
+- **why no negative weights:** "nothing can reach it cheaper anymore" is not true then, as a longer way can become cheaper later. With a negative cycle it never ends. Use [Bellman Ford](../Bellman-Ford/Theory.md)
+- all edges equal: [BFS](../BFS/Theory.md) is enough. Directed without cycles: [topological order](../Topological-Sort/Theory.md)
 - the visited or parent check isn't needed, a worse distance is just skipped
 - always use the smallest first priority queue: `greater<vector<ll>>`
 

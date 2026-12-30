@@ -5,7 +5,10 @@
 ## What is a graph
 Nodes and edges. A tree is a special graph. Here cycles are possible, there can be many paths between two nodes, and it doesn't have to be connected.
 - **degree:** number of edges of a node. Sum of all degrees = 2*edges
-- **directed:** an edge goes only one way. Then there is indegree (coming in) and outdegree (going out)
+- **directed:** an edge goes only one way. Then there is indegree (coming in) and outdegree (going out). Sum of all indegrees = edges = sum of all outdegrees
+- **path:** nodes one after another, each joined to the next by an edge
+- **cycle:** a path which comes back to its start, see [Cycle Detection](../Cycle-Detection/Theory.md)
+- **DAG:** a directed graph without cycles
 - **weighted:** each edge has a cost
 - **odd cycle:** if there is a cycle of odd length, a node can be reached in both even and odd number of steps. Without an odd cycle (like in a tree) the parity is fixed
 
@@ -40,4 +43,5 @@ TC = O(n+m).
 
 ## Keep in mind
 - mark `vis` as soon as you enter, otherwise a cycle never ends
+- in a directed graph don't use the parent at all, only `vis`
 - not connected: start a dfs from each unvisited node, see [Connected Components](../Connected-Components/Theory.md)

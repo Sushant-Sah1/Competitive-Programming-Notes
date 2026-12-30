@@ -21,4 +21,6 @@ for(int i=1;i<=n;i++){
 
 ![three components](../../../images/graph-components.png)
 
+To connect k components we need at least k-1 new edges.
+
 If edges are added one by one and we ask in between, use [DSU](../DSU/Theory.md).

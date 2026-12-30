@@ -17,7 +17,8 @@ ORDER = ["Basics", "OR", "XOR", "XOR-0-to-n", "Bitmasking",
          "Greedy", "Constructive", "Stack", "Ordered-Set", "Inversion-Count", "Intervals",
          "Knapsack", "Subset-Sum", "Counting", "Bitset", "LIS", "LCS", "Matching", "Grid", "Stocks", "Previous-Info",
          "DFS", "BFS", "Diameter", "LCA", "Rerooting", "Observation",
-         "Connected-Components", "DSU", "MST", "Dijkstra", "DP-on-Graphs", "Paths",
+         "Connected-Components", "Cycle-Detection", "Bipartite", "Topological-Sort", "Dijkstra", "Bellman-Ford", "Floyd-Warshall",
+         "DSU", "MST", "SCC", "Bridges", "Articulation-Points", "DP-on-Graphs", "Paths",
          "Techniques", "Change-of-Representation", "Partition", "Pruning", "Divide-and-Conquer"]
 place = lambda n, order: (order.index(n) if n in order else len(order), n)
 read = lambda f: f.read_text(encoding="utf-8")

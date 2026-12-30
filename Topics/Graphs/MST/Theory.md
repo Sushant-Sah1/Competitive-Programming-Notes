@@ -60,6 +60,10 @@ ll prim(ll n,vector<vector<vector<ll>>>&adj){   // adj[u] has {v,weight}
     return sum;
 }
 ```
+To get the edges also, push {weight,node,par}. When a node is taken and par is not -1, the edge par-node is in the tree.
+
+**Why `vis` is checked when taking out:** a node can be in the queue many times with different weights. The first time it comes out is the cheapest one, the others are skipped.
+
 Both are O(m log m).
 
 ## What to look for

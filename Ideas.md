@@ -235,6 +235,10 @@ Every idea and the questions which use it. Search this page with a word (xor, li
 
 ## Graphs
 
+**Dijkstra (Shortest Path)** ([Theory](Topics/Graphs/Dijkstra/Theory.md))
+
+- [Max in place of sum](Topics/Graphs/Dijkstra/Questions.md#max-in-place-of-sum): Explosive Slabstones Rearrangement
+
 **DSU (Disjoint Set)** ([Theory](Topics/Graphs/DSU/Theory.md))
 
 - [One choice decides the full group](Topics/Graphs/DSU/Questions.md#one-choice-decides-the-full-group): The Infero Selection Mystery
@@ -243,10 +247,6 @@ Every idea and the questions which use it. Search this page with a word (xor, li
 **Minimum Spanning Tree** ([Theory](Topics/Graphs/MST/Theory.md))
 
 - [Remove the useless connections](Topics/Graphs/MST/Questions.md#remove-the-useless-connections): Spellbinding Strings
-
-**Dijkstra (Shortest Path)** ([Theory](Topics/Graphs/Dijkstra/Theory.md))
-
-- [Max in place of sum](Topics/Graphs/Dijkstra/Questions.md#max-in-place-of-sum): Explosive Slabstones Rearrangement
 
 **DP on Graphs and Trees** ([Theory](Topics/Graphs/DP-on-Graphs/Theory.md))
 
