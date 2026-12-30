@@ -1,16 +1,13 @@
 # Combinatorics
 
-- **Exactly from at least:** `exactly(x) = atLeast(x) - atLeast(x+1)`.
-- **Counting something twice?** Fix one element that must be chosen (the last, the deepest) and choose the rest from the others.
-- **Forced choices don't count.** Take them out before using nCr.
-- `C(n, r)` is 0 when `r < 0` or `r > n`. Check it before touching factorial arrays.
-- When a direct count gets too messy, try dp: "ways for the first i elements with state j".
+- if f(x) is the ways to get at least x, then ways to get exactly x is `f(x)-f(x+1)`
+- if combinations are overlapping, fix one point and choose the rest from the others
 
-Code: [Templates/Maths](../Templates/Maths.md)
+Templates: [Binpow](../Templates/BinPow.md), [nCr](../Templates/nCr.md)
 
 ## Questions
 <!-- questions:start -->
 | Question | Rating | How it is used there |
 |---|---|---|
-| [Reverse Partition](../Problems/2285D-Reverse-Partition.md) | 1800 | the last cut is forced, so choose m-1 from x-1 |
+| [Reverse Partition](../Problems/2285D-Reverse-Partition.md) | 1800 | choose m-1 boundaries out of x-1 |
 <!-- questions:end -->

@@ -1,24 +1,16 @@
 # Trees
 
-Two kinds of tree questions:
+- a tree with n nodes always has n-1 edges
+- there is only 1 path between any 2 nodes and it is the shortest path
+- distance between 2 nodes doesn't depend on the root
+- most tree questions are dfs, bfs, construction, some observation, or interactive
+- be careful in finding the leaf, and in the return value
 
-**Pass information with DFS**
-- Child to parent: sizes, best path down, counts.
-- Parent to child: depth, path sums, rerooting.
-
-**Use a property of trees**
-- n nodes, n-1 edges, exactly one path between two nodes.
-- Group nodes by level when only depth matters.
-- Odd and even depth split the tree into two colours.
-- Leaf check with an adjacency list: `adj[v].size() == 1` and `v` is not the root.
-
-If the input gives `parent[i] < i`, a simple loop from 2 to n replaces the DFS.
-
-Code: [Templates/Trees](../Templates/Trees.md)
+Templates: [DFS](../Templates/Tree-DFS.md), [BFS](../Templates/Tree-BFS.md), [BFS with levels](../Templates/Tree-BFS-Levels.md), [Diameter](../Templates/Tree-Diameter.md), [LCA](../Templates/LCA.md)
 
 ## Questions
 <!-- questions:start -->
 | Question | Rating | How it is used there |
 |---|---|---|
-| [Maple and Tree Beauty (Easy and Hard)](../Problems/2138C-Maple-and-Tree-Beauty.md) | 1800, 2000 | group nodes by level, only levels up to the nearest leaf matter |
+| [Maple and Tree Beauty (Easy and Hard)](../Problems/2138C-Maple-and-Tree-Beauty.md) | 1800, 2000 | group the nodes at the same level |
 <!-- questions:end -->

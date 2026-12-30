@@ -1,90 +1,136 @@
 # Goods on the Shelf
-[2233D](https://codeforces.com/problemset/problem/2233/D) | Rating: 1900 | Status: solved after contest | `#start-from-the-end` `#pruning`
+[2233D](https://codeforces.com/problemset/problem/2233/D) | Rating: 1900 | Status: solved after contest | `#problem-solving-techniques`
 
 **Topics**
-- [Start From The End](../Topics/Start-From-The-End.md): ask what one swap does to a finished shelf, not which shelves can be fixed
-- [Pruning](../Topics/Pruning.md): only a few swaps can help, so try them all
+- [Problem Solving Techniques](../Topics/Problem-Solving-Techniques.md): see what a swap does to the finished array, not what all arrays can be fixed
 
 ## Problem
-You may swap two elements at most once. Can every value end up in one continuous block? n <= 2e5.
+With at most 1 swap, can all equal elements be in one continuous segment?
 
 ## Logic flow
-1. Start from a finished shelf (each value is one block) and do one swap. A value can break into at most 3 blocks.
-2. A swap can be undone, so in the given array: any value with more than 3 blocks means NO.
-3. No value with 2 or 3 blocks: already YES.
-4. Otherwise take one broken value `e`. A good swap must move an `e`.
-5. The `e` that moves is the outermost one, first or last. It goes right next to some block of `e`.
-6. Try both movers with every place next to a block of `e`, and check the array in O(n log n). That is at most 12 tries.
-
-```
-. . e e . e . . e e e . .
-  ^     ^   ^ ^       ^      places next to a block of e
-    M               M        the two movers: first e and last e
-```
+- take the required continuous array and apply a swap on it. An element can have at most 3 segments
+- so if any element has more than 3 segments -> No. If all have 1 -> Yes
+- the swapped element must be the furthest from the main body
+- it can go in the places `^` next to the main body: `...^||||^..^|||^...` (| are the main body, . are other elements)
+- so take the 2 furthest elements, swap them in these places and check if it is correct
 
 ## What went wrong
-- **In contest, 3 WAs on test 2:** listed every pattern by hand (`bcbc`, `bcbcb`, `bcbcbc`, `a x a`...). Too many cases to get right.
-- **After contest, WA on test 3:** the place just left of a block was saved only for the first block. Saving it for every block gave AC.
+- **in contest, 3 WA on test 2:** was looking at all the arrangements that can work, like bcbc, bcbcb, bcbcbc, axa. Too many cases, too complex code
+- **after contest, WA on test 3:** stored the place on the left only for the first segment. It is needed for every segment
 
 ## Keep in mind
-Too many cases from one side? Look from the other side: take the finished state and apply the operation to it.
+If you get too many cases from one side, try solving from the other end.
 
 ## Editorial
-[Tutorial](https://codeforces.com/blog/entry/154371): same idea. For each block [l, r] of the broken value it collects `l-1, l, r, r+1` and tries every pair, so you don't need to prove which `e` moves.
+[Tutorial](https://codeforces.com/blog/entry/154371): same idea, it tries every pair of places around the segments.
 
-<details><summary><b>Code</b> (your accepted solution, shortened)</summary>
+<details><summary><b>Code</b> (your accepted code, debug lines removed)</summary>
 
 ```cpp
 #include <bits/stdc++.h>
+#include<ext/pb_ds/assoc_container.hpp>
+#include<ext/pb_ds/tree_policy.hpp>
 using namespace std;
-using ll = long long;
+using namespace __gnu_pbds;
+using ll=long long;
 
-// is every value one block?
-bool good(const vector<ll>& a) {
-    set<ll> seen;
-    for (size_t i = 0; i < a.size(); i++)
-        if (i == 0 || a[i] != a[i - 1])
-            if (!seen.insert(a[i]).second) return false;
+typedef tree<long long, null_type, less<long long>, rb_tree_tag, tree_order_statistics_node_update> pbds; // find_by_order, order_of_key
+
+bool func(ll findx,ll sindx,vector<ll>&a){
+    ll n=a.size();
+    if(!(sindx>=0 && sindx<n)){
+        return false;
+    }
+    swap(a[sindx],a[findx]);
+    map<ll,ll>mp;
+    mp[a[0]]++;
+    for(int i=1;i<n;i++){
+        if(a[i]!=a[i-1]){
+            if(mp[a[i]]>0){
+                swap(a[sindx],a[findx]);
+                return false;
+            }
+            mp[a[i]]++;
+        }
+    }
+    swap(a[sindx],a[findx]);
     return true;
 }
 
-void f() {
-    int n; cin >> n;
-    vector<ll> a(n);
-    for (auto &x : a) cin >> x;
-
-    map<ll, vector<pair<int,int>>> blocks;     // value -> its blocks [l, r]
-    for (int i = 0; i < n; ) {
-        int j = i;
-        while (j + 1 < n && a[j + 1] == a[i]) j++;
-        blocks[a[i]].push_back({i, j});
-        i = j + 1;
+void f(){
+    long long n;cin>>n;
+    vector<ll>a;
+    for(int i=0;i<n;i++){
+        ll x;cin>>x;
+        a.push_back(x);
     }
-    ll e = -1;
-    for (auto &[val, b] : blocks) {
-        if (b.size() > 3) { cout << "NO\n"; return; }
-        if (b.size() > 1) e = val;
+    vector<vector<ll>>v;
+    ll prev=0,cur=a[0];
+    for(auto i:a){
+        if(cur==i){
+            prev++;
+        }else{
+            v.push_back({cur,prev});
+            prev=1;
+            cur=i;
+        }
     }
-    if (e == -1) { cout << "YES\n"; return; }
-
-    auto &b = blocks[e];
-    for (int from : {b.front().first, b.back().second})
-        for (auto &[l, r] : b)
-            for (int to : {l - 1, r + 1}) {
-                if (to < 0 || to >= n) continue;
-                swap(a[from], a[to]);
-                bool ok = good(a);
-                swap(a[from], a[to]);
-                if (ok) { cout << "YES\n"; return; }
-            }
-    cout << "NO\n";
+    v.push_back({cur,prev});
+    map<ll,ll>mp;
+    for(auto i:v){
+        mp[i[0]]++;
+    }
+    ll e=-1;
+    for(auto i:mp){
+        if(i.second>3){
+            cout<<"No"<<endl;
+            return;
+        }else if(i.second==3 || i.second==2){
+            e=i.first;
+        }
+    }
+    if(e==-1){
+        cout<<"Yes"<<endl;
+        return;
+    }
+    vector<ll>indx;
+    ll c=0;
+    for(auto i:v){
+        if(i[0]==e){
+            indx.push_back(c-1);
+            c+=i[1];
+            indx.push_back(c);
+        }else{
+            c+=i[1];
+        }
+    }
+    for(int i=0;i<indx.size();i++){
+        if(func(indx[0]+1,indx[i],a)){
+            cout<<"Yes"<<endl;
+            return;
+        }
+    }
+    for(int i=0;i<indx.size();i++){
+        if(func(indx.back()-1,indx[i],a)){
+            cout<<"Yes"<<endl;
+            return;
+        }
+    }
+    cout<<"No"<<endl;
 }
 
-int main() {
+int main(){ 
+   #ifndef ONLINE_JUDGE
+       freopen("C:/dev/cp/input.txt", "r", stdin);
+       freopen("C:/dev/cp/output.txt", "w", stdout);
+   #endif
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
-    int t; cin >> t;
-    while (t--) f();
+    long long k;
+    cin>>k;
+    for(int i=0;i<k;i++){
+        f();
+    }
 }
 ```
 </details>

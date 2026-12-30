@@ -1,90 +1,111 @@
 # Zhily and Barknights
-[2224D / 2223B](https://codeforces.com/problemset/problem/2224/D) | Rating: 1600 | Status: to submit | `#precision` `#expectation` `#two-pointers`
+[2224D / 2223B](https://codeforces.com/problemset/problem/2224/D) | Rating: 1600 | Status: to submit | `#precision` `#expectation`
 
 **Topics**
-- [Precision](../Topics/Precision.md): compare b_x/b_y with a_j/a_i as pairs, never as decimals
-- [Expectation](../Topics/Expectation.md): add up the chance of each pair instead of counting arrangements
-- [Two Pointers](../Topics/Two-Pointers.md): two sorted lists of fractions, one pointer that only moves forward
+- [Precision](../Topics/Precision.md): compare b_x/b_y with a_j/a_i as pairs, not decimals
+- [Expectation](../Topics/Expectation.md): find the expectation of each inverse pair and add
 
 ## Problem
-`a` is fixed and `b` is shuffled randomly. `c[i] = a[i] * b[i]`. Find the expected number of inversions of `c`, mod 998244353. n <= 2000, values <= 1e9.
+`a` is fixed, `b` is shuffled randomly, `c[i]=a[i]*b[i]`. Find the expected number of inversions of c, mod 998244353. n<=2000.
 
 ## Logic flow
-1. Expected inversions = sum over pairs i < j of the chance that `c[i] > c[j]`.
-2. For a fixed (i, j), every ordered pair (b_x, b_y) with x != y lands there with the same chance: `1 / (n(n-1))`.
-3. `a_i * b_x > a_j * b_y` is the same as `b_x / b_y > a_j / a_i`.
-4. So make one list of all `b_x / b_y` and one list of all `a_j / a_i` (i < j), and sort both.
-5. For each a-fraction, count the b-fractions above it. Two pointers do this in one pass.
-6. Answer = total count * inverse(n(n-1)).
+- for each pair i<j find its chance of being an inversion and add them all
+- `a[i]*b[x]>a[j]*b[y]` is the same as `b[x]/b[y]>a[j]/a[i]`
+- each ordered pair (b[x],b[y]) comes at (i,j) in (n-2)! out of n! ways
+- so store all the b fractions and sort them. For each a[j]/a[i], count the b fractions greater than it with upper_bound
+- answer = count*(n-2)!/n!
 
 ## What went wrong
-- **6 May, TLE on test 3:** counted distinct arrangements with factorials and looped over all values for every fraction. It also had a hidden WA: 1/2 and 2/4 became the same map key, so the second one was skipped. Fails on `a = 6 8 3`, `b = 8 4 2`.
-- **4 Dec, TLE on test 3:** the counting was right. The likely cause is a map of up to 4 million pairs, plus two `binpow` calls inside the n*n loop.
-
-## Keep in mind
-- Repeated values in `b` don't matter: count positions (x, y), not values.
-- 1e9 * 1e9 = 1e18 still fits in `long long`.
-- n = 1: no pairs, answer 0.
+- **6 May, TLE on test 3:** counted the distinct arrangements with factorials for every fraction. Also 1/2 and 2/4 became the same key in the map, so one was skipped (would be WA)
+- **4 Dec, TLE on test 3:** the logic was right. Most likely the map with n*n pairs and binpow inside the n*n loop were too slow
 
 ## Editorial
-[Tutorial](https://codeforces.com/blog/entry/153567). Its first solution is the one above. The second uses no fractions: sort all products `a_i * b_k`, count the good pairs with a Fenwick tree, then remove the cases that use the same `b_k` twice, which are `n * inversions(a)`.
+[Tutorial](https://codeforces.com/blog/entry/153567): same idea, with 2 pointers in place of upper_bound.
 
-<details><summary><b>Code</b> (new version, passes the samples and brute force, not submitted yet)</summary>
+<details><summary><b>Code</b> (your 4 Dec code, map replaced by a vector and binpow moved out of the loop. Not submitted yet)</summary>
 
 ```cpp
 #include <bits/stdc++.h>
+#include<ext/pb_ds/assoc_container.hpp>
+#include<ext/pb_ds/tree_policy.hpp>
 using namespace std;
-using ll = long long;
-const ll mod = 998244353;
+using namespace __gnu_pbds;
+using ll=long long;
 
-ll binpow(ll a, ll b) {
-    a %= mod;
-    ll res = 1;
+typedef tree<long long, null_type, less<long long>, rb_tree_tag, tree_order_statistics_node_update> pbds; // find_by_order, order_of_key
+
+long long binpow(long long a, long long b, long long m) {
+    a %= m;
+    long long res = 1;
     while (b > 0) {
-        if (b & 1) res = res * a % mod;
-        a = a * a % mod;
+        if (b & 1)
+            res = res * a % m;
+        a = a * a % m;
         b >>= 1;
     }
     return res;
 }
 
-// first/second as a fraction
-bool cmp(const pair<int,int>& x, const pair<int,int>& y) {
-    return 1LL * x.first * y.second < 1LL * y.first * x.second;
+bool cmp(pair<ll,ll>a,pair<ll,ll>b){
+    return a.first*b.second<a.second*b.first;
 }
 
-void f() {
-    int n; cin >> n;
-    vector<int> a(n), b(n);
-    for (auto &x : a) cin >> x;
-    for (auto &x : b) cin >> x;
-    if (n == 1) { cout << 0 << "\n"; return; }
-
-    vector<pair<int,int>> A, B;
-    A.reserve(n * (n - 1) / 2);
-    B.reserve(n * (n - 1));
-    for (int i = 0; i < n; i++)
-        for (int j = i + 1; j < n; j++) A.push_back({a[j], a[i]});
-    for (int x = 0; x < n; x++)
-        for (int y = 0; y < n; y++)
-            if (x != y) B.push_back({b[x], b[y]});
-    sort(A.begin(), A.end(), cmp);
-    sort(B.begin(), B.end(), cmp);
-
-    ll cnt = 0;
-    size_t p = 0;
-    for (auto &x : A) {
-        while (p < B.size() && !cmp(x, B[p])) p++;   // skip B[p] <= x
-        cnt += B.size() - p;
+void f(vector<ll>&fact){
+    long long n;cin>>n;
+    vector<ll>a;
+    vector<ll>b;
+    for(int i=0;i<n;i++){
+        ll x;cin>>x;
+        a.push_back(x);
     }
-    cout << cnt % mod * binpow(1LL * n * (n - 1), mod - 2) % mod << "\n";
+    for(int i=0;i<n;i++){
+        ll x;cin>>x;
+        b.push_back(x);
+    }
+    if(n==1){
+        cout<<0<<endl;
+        return;
+    }
+    ll mod=998244353;
+    vector<pair<ll,ll>>bf;
+    for(int i=0;i<n;i++){
+        for(int j=i+1;j<n;j++){
+            bf.push_back({b[i],b[j]});
+            bf.push_back({b[j],b[i]});
+        }
+    }
+    sort(bf.begin(),bf.end(),cmp);
+    ll ans=0;
+    for(int i=0;i<n;i++){
+        for(int j=i+1;j<n;j++){
+            pair<ll,ll>x={a[j],a[i]};
+            ll indx=upper_bound(bf.begin(),bf.end(),x,cmp)-bf.begin();
+            ans+=((ll)bf.size()-indx);
+        }
+    }
+    ans=ans%mod;
+    ans=(ans*fact[n-2])%mod;
+    ans=(ans*binpow(fact[n],mod-2,mod))%mod;
+    cout<<ans<<endl;
 }
 
-int main() {
+int main(){ 
+   #ifndef ONLINE_JUDGE
+       freopen("C:/dev/cp/input.txt", "r", stdin);
+       freopen("C:/dev/cp/output.txt", "w", stdout);
+   #endif
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
-    int t; cin >> t;
-    while (t--) f();
+    long long k;
+    cin>>k;
+    vector<ll>fact={1};
+    ll mod=998244353;
+    for(ll i=1;i<=2000;i++){
+        fact.push_back((fact.back()*i)%mod);
+    }
+    for(int i=0;i<k;i++){
+        f(fact);
+    }
 }
 ```
 </details>

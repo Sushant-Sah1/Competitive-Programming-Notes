@@ -2,81 +2,106 @@
 [2138C1](https://codeforces.com/problemset/problem/2138/C1), [2138C2](https://codeforces.com/problemset/problem/2138/C2) | Rating: 1800, 2000 | Status: solved | `#trees` `#knapsack` `#pruning`
 
 **Topics**
-- [Trees](../Topics/Trees.md): group nodes by level, only levels up to the nearest leaf matter
-- [Knapsack](../Topics/Knapsack.md): can some level sizes add up to the number of zeros? Bitset for the hard version
-- [Pruning](../Topics/Pruning.md): the answer is only `dmin` or `dmin - 1`, so one check is enough
+- [Trees](../Topics/Trees.md): group the nodes at the same level
+- [Knapsack](../Topics/Knapsack.md): check which level sizes add up to k, bitset for the hard version
+- [Pruning](../Topics/Pruning.md): answer can only be dmin or dmin-1
 
 ## Problem
-Label a rooted tree with exactly `k` zeros and `n-k` ones. Each leaf gives the string of labels from the root to it. Make the longest common subsequence of all these strings as long as possible.
+Label the tree with exactly k zeros and n-k ones. Each leaf gives the string from root to it. Maximise the longest common subsequence of all these strings.
 
 ## Logic flow
-1. The answer can't be longer than the shortest string: `dmin`, the depth of the nearest leaf (root has depth 1).
-2. To reach `dmin`, every level from 1 to `dmin` must have one single label.
-3. Nodes below level `dmin` can take any label.
-4. So some levels take label 0 and the rest take label 1. Pick levels with total size `z <= k` and make `z` as big as possible (subset sum).
-5. The other levels need `total - z` ones. If that is at most `n - k`, the answer is `dmin`. Otherwise it is `dmin - 1`.
+- the least length string is of the leaf with least depth, so the answer is at most dmin
+- all the nodes at the same level (till dmin) must have the same value, all 0 or all 1
+- so it becomes knapsack: pick levels with total as big as possible but <=k for one value
+- if the rest of the levels fit in n-k then answer is dmin, else dmin-1
 
-```mermaid
-graph TD
-  A["1"] --> B["2"]
-  A --> C["3"]
-  B --> D["4"]
-  B --> E["5"]
-  C --> F["6"]
-  C --> G["7"]
-```
-Level sizes are 1, 2, 4. With k = 3 zeros: 1 + 2 = 3, so levels 1 and 2 are all 0, level 3 is all 1, and the answer is 3.
-
-## Why at most one level is lost
-Colour the nodes level by level: all `k` zeros first, then the ones. Only the level where the zeros run out can be mixed. Drop that level and `dmin - 1` levels are still clean.
-
-## Hard version
-Same solution, but the subset sum uses a bitset: `dp |= dp << size`.
+## Why only 1 level is removed
+Go top to bottom and left to right and colour with 1. When 1 is finished colour with 0. At most 1 level has both 0 and 1, so just remove that level.
 
 ## Editorial
-[Tutorial](https://codeforces.com/blog/entry/146172): same solution. Your proof above is simpler than the one there. Worth knowing: level sizes add up to at most n, so there are only about sqrt(n) different sizes. Group equal sizes and split the counts into 1, 2, 4... to get O(n sqrt n).
+[Tutorial](https://codeforces.com/blog/entry/146172): same idea.
 
-<details><summary><b>Code</b> (your accepted hard version, shortened)</summary>
+<details><summary><b>Code</b> (your accepted hard version, unused lines removed)</summary>
 
 ```cpp
 #include <bits/stdc++.h>
+#include<ext/pb_ds/assoc_container.hpp>
+#include<ext/pb_ds/tree_policy.hpp>
 using namespace std;
+using namespace __gnu_pbds;
+using ll=long long;
 
-const int MAXK = 200001;
+typedef tree<long long, null_type, less<long long>, rb_tree_tag, tree_order_statistics_node_update> pbds; // find_by_order, order_of_key
 
-void f() {
-    int n, k; cin >> n >> k;
-    vector<int> par(n + 1), depth(n + 1), level(n + 1);
-    vector<bool> leaf(n + 1, true);
-    depth[1] = 1;
-    for (int i = 2; i <= n; i++) {
-        cin >> par[i];                       // par[i] < i, so its depth is known
-        depth[i] = depth[par[i]] + 1;
-        leaf[par[i]] = false;
-    }
-    int dmin = n;
-    for (int i = 1; i <= n; i++) {
-        level[depth[i]]++;
-        if (leaf[i]) dmin = min(dmin, depth[i]);
-    }
+const ll MAXK = 2*1e5+1;
 
-    bitset<MAXK> dp;
-    dp[0] = 1;
-    int total = 0;
-    for (int d = 1; d <= dmin; d++) {
-        dp |= dp << level[d];
-        total += level[d];
+ll dfs(vector<vector<ll>>&adj,ll cur,ll par,ll d,vector<ll>&depth){
+    if(depth.size()<d){
+        depth.push_back(1);
+    }else{
+        depth[d-1]++;
     }
-    int z = k;
-    while (!dp[z]) z--;                      // biggest reachable sum <= k
-    cout << (total - z <= n - k ? dmin : dmin - 1) << "\n";
+    ll mind=LLONG_MAX;
+    for(auto i:adj[cur]){
+        if(i!=par){
+            mind=min(mind,dfs(adj,i,cur,d+1,depth));
+        }
+    }
+    if(mind==LLONG_MAX){
+        return d;
+    }else{
+        return mind;
+    }
 }
 
-int main() {
+void f(){
+    long long n;cin>>n;
+    ll k;cin>>k;
+    vector<vector<ll>>adj(n+1);
+    for(int i=0;i<n-1;i++){
+        ll x;cin>>x;
+        adj[i+2].push_back(x);
+        adj[x].push_back(i+2);
+    }
+    vector<ll>depth;
+    ll mind=dfs(adj,1,-1,1,depth);
+    while(depth.size()>mind){
+        depth.pop_back();
+    }
+    ll tr=0;
+    for(auto i:depth){
+        tr+=i;
+    }
+    bitset<MAXK>dp;
+    dp[0]=1;
+    for(auto i:depth){
+        dp=(dp|(dp<<i));
+    }
+    ll maxic=0;
+    for(ll i=0;i<=k;i++){
+        if(dp[i]){
+            maxic=i;
+        }
+    }
+    if((tr-maxic)<=(n-k)){
+        cout<<mind<<endl;
+    }else{
+        cout<<(mind-1)<<endl;
+    }
+}
+
+int main(){ 
+   #ifndef ONLINE_JUDGE
+       freopen("C:/dev/cp/input.txt", "r", stdin);
+       freopen("C:/dev/cp/output.txt", "w", stdout);
+   #endif
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
-    int t; cin >> t;
-    while (t--) f();
+    long long k;
+    cin>>k;
+    for(int i=0;i<k;i++){
+        f();
+    }
 }
 ```
 </details>
