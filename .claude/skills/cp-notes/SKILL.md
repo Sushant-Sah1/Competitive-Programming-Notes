@@ -5,14 +5,14 @@ description: "Adds anything to the owner's own CP notes on GitHub, or edits what
 
 # CP notes
 
-The notes are on GitHub, repo `Sushant-Sah1/Competitive-Programming-Notes`, branch **`cp-notes-v2`**. The branch `main` holds the old notes: read them if useful, never change them.
+The notes are on GitHub, repo `Sushant-Sah1/Competitive-Programming-Notes`, branch **`main`**. The branch `old` holds the old notes: read them if useful, never change them.
 
 The owner is short on time and doesn't like typing. They send a photo, some code or one rough line, and you do the rest. So don't ask them to recall details or fill a form. Decide from what they sent, and say what you guessed. Ask only if you can't tell what they are talking about.
 
 ## 1. Get the notes and the rules
 
-- **The repo is open (Code tab, Claude Code):** check that you are on the new notes. If there is no `Questions/` folder, you are on `main`, so run `git fetch origin cp-notes-v2` and `git checkout cp-notes-v2`. If you are on another branch made from it, first bring in the newest `origin/cp-notes-v2`.
-- **Normal chat:** get a copy to read with `git clone --depth 1 --branch cp-notes-v2 https://github.com/Sushant-Sah1/Competitive-Programming-Notes.git`. If that is not possible, use the shapes at the end of this file and say that you couldn't look at the existing notes.
+- **The repo is open (Code tab, Claude Code):** check that you are on the new notes. If there is no `Questions/` folder, you are on the old notes, so run `git fetch origin main` and `git checkout main`. If you are on another branch made from it, first bring in the newest `origin/main`.
+- **Normal chat:** get a copy to read with `git clone --depth 1 --branch main https://github.com/Sushant-Sah1/Competitive-Programming-Notes.git`. If that is not possible, use the shapes at the end of this file and say that you couldn't look at the existing notes.
 
 Then **read `CLAUDE.md` in the repo**. It has the layout, how to write each page, the image rules and the owner's coding style. If it says something different from this file, `CLAUDE.md` wins, as it is the newer one.
 
@@ -29,6 +29,8 @@ Search the notes before writing: the question's id and name, or the words of the
 | a mistake they made, or a contest or debugging tip | the "What went wrong" of that question, or `Contest-Page.md` if it is general |
 | only a name or link, nothing done on it yet | one row in `TODO.md`, no hints, because they want to solve it themselves |
 | a change to something in the notes | edit it (part 5) |
+| "preview", "show me first", "don't push" | show the finished text in chat, with the page and heading where each part goes. Change nothing on GitHub until they say ok, then save it (part 6) |
+| a rule for the future, like "always do this" or "never write that" | add it to `CLAUDE.md` in the section where it fits, in one line, and push. A new chat remembers only what is in the repo. If it goes against an older rule, replace that one and say so |
 | "take my inbox" | do part 3, 4 or 5 for each waiting draft in the Drive folder `CP Notes Inbox`. After the push, rename the draft to start with `DONE - ` |
 
 One message can have many of these, like a question with a new trick and a template. Put each part in its own place and link them.
@@ -58,7 +60,7 @@ If the question is from a contest that is still running, stop and say so. It can
 
 **A template** goes inside `Theory.md`, never in a separate folder: the clean code with its TC, how to use it, and a small use case with input and result. Start from their code. Compile it and compare it with a brute force. If there is already a template for the same thing, improve that one and don't keep two.
 
-**They only name a topic** ("add theory of segment tree") and send nothing: asking for it is enough, so write it. Use what they have first: the old notes on `main`, and on the laptop anything in `C:\dev\cp` (also `DSA`). If they have no code for it, write the plain standard version in their style, only the basic one, and say in the reply that it is not from their code.
+**They only name a topic** ("add theory of segment tree") and send nothing: asking for it is enough, so write it. Use what they have first: the old notes on the branch `old`, and on the laptop anything in `C:\dev\cp` (also `DSA`). If they have no code for it, write the plain standard version in their style, only the basic one, and say in the reply that it is not from their code.
 
 **A new topic** is a folder `Topics/<Topic>/<Subtopic>/` with `Theory.md`, and `Questions.md` once there is an idea or question. Add the folder name to `ORDER` (and a new big topic to `TOPICS`) in `tools/build_index.py` at the place where it should be read. First check that it isn't just a section of a topic which is there.
 
@@ -73,8 +75,8 @@ If you changed code, compile it with `g++ -std=c++20 -O2 -DONLINE_JUDGE` and run
 **When you can push (Code tab, Claude Code)**
 1. `python tools/build_index.py`. It rebuilds the lists and must show no errors.
 2. The repo is public: look through the diff for emails, account details or anything private.
-3. Commit with a short message and push: `git push origin HEAD:cp-notes-v2`. The owner has already approved pushes to this branch for things they send, so don't ask again. Never force push, and never push to `main`.
-4. If that push is refused, push your own branch, and give the link to merge it **into `cp-notes-v2`**, not into `main`.
+3. Commit with a short message and push: `git push origin HEAD:main`. The owner has already approved pushes to this branch for things they send, so don't ask again. Never force push, and never push to `old`.
+4. If that push is refused, push your own branch, and give the link to merge it into `main`.
 
 **When you can't push (normal chat)**
 Never ask for a GitHub password or token. Instead:
@@ -85,7 +87,7 @@ Never ask for a GitHub password or token. Instead:
 
 ## 7. Reply
 
-Short, they may be on the phone: what was added or changed, the link to the page, what you guessed, and anything left for them (like a photo to paste). Page link: `https://github.com/Sushant-Sah1/Competitive-Programming-Notes/blob/cp-notes-v2/<path of the page>`
+Short, they may be on the phone: what was added or changed, the link to the page, what you guessed, and anything left for them (like a photo to paste). Page link: `https://github.com/Sushant-Sah1/Competitive-Programming-Notes/blob/main/<path of the page>`
 
 ## Shapes
 

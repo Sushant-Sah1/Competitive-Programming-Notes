@@ -1,6 +1,6 @@
 # How these notes work
 
-Competitive programming notes and question bank. Work on the branch `cp-notes-v2`. The old notes are on `main`: read them, don't change them.
+Competitive programming notes and question bank. Work on the branch `main`. The old notes are on the branch `old`: read them, don't change them.
 
 When the owner sends a question, idea, theory, template or change, follow the skill `.claude/skills/cp-notes/SKILL.md`. A copy of it is saved in their Claude account for normal chats, so after changing it here, save it there again too.
 
