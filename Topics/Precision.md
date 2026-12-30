@@ -10,5 +10,5 @@ Template: [Fraction](../Templates/Fraction.md)
 <!-- questions:start -->
 | Question | Rating | How it is used there |
 |---|---|---|
-| [Zhily and Barknights](../Problems/2224D-Zhily-and-Barknights.md) | 1600 | compare b_x/b_y with a_j/a_i as pairs, not decimals |
+| [Zhily and Barknights](../Questions/2224D-Zhily-and-Barknights.md) | 1600 | compare b_x/b_y with a_j/a_i as pairs, not decimals |
 <!-- questions:end -->

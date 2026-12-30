@@ -12,5 +12,5 @@ Templates: [DFS](../Templates/Tree-DFS.md), [BFS](../Templates/Tree-BFS.md), [BF
 <!-- questions:start -->
 | Question | Rating | How it is used there |
 |---|---|---|
-| [Maple and Tree Beauty (Easy and Hard)](../Problems/2138C-Maple-and-Tree-Beauty.md) | 1800, 2000 | group the nodes at the same level |
+| [Maple and Tree Beauty (Easy and Hard)](../Questions/2138C-Maple-and-Tree-Beauty.md) | 1800, 2000 | group the nodes at the same level |
 <!-- questions:end -->

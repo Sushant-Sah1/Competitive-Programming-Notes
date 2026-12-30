@@ -3,23 +3,45 @@
 Competitive programming notes and question bank. Work on the branch `cp-notes-v2`. The old notes are on `main`: read them, don't change them.
 
 ## Layout
-- `Problems/`: exactly one file per question. Easy and hard versions share a file.
-- `Topics/`: one page per topic or way of thinking. Short theory, then a question table made by the script. Never copy a question here.
-- `Templates/`: one small file per snippet, only things the owner already wrote. `images/`: named by question, like `2285D-1.png`.
+```
+Ideas.md                      every idea with its questions (made by the script)
+Topics/<Topic>/<Subtopic>/
+    Theory.md                 full tutorial: from zero, template, use case, what to look for
+    Questions.md              question bank, grouped by idea
+Questions/                    exactly one file per question, easy and hard versions together
+images/                       named by question or topic, like 2285D-1.png
+```
+- The old single pages `Topics/*.md` and the folder `Templates/` are being moved into this layout topic by topic. Templates go inside Theory.md.
+- A standalone idea (like XOR from 0 to n) is a subtopic of its own.
 - `TODO.md`: questions left to write. `BACKLOG.md`: unsolved questions, no hints or spoilers.
 
+## Writing Theory.md
+Copy the shape of `Topics/DP/Bitset/Theory.md`. Write it for someone who knows nothing about it.
+- what it is, how to think of it, clean template, **a small use case with real numbers and the result**, keep in mind, what to look for.
+- Not every topic needs all of these. Leave out what has nothing to say.
+- If the owner has nothing on a subtopic, don't make the page. They add it when they reach it.
+
+## Writing Questions.md
+Copy the shape of `Topics/DP/Subset-Sum/Questions.md`.
+- `## idea name`, then `**Idea:**` with a small definition
+- `### question name` (same as the title in its file), then only the logic for this subtopic, then `[Open the question](...)`
+- A question with many topics gets an entry in each of them, each with only its own part.
+
 ## Writing a question
-Copy the shape of `Problems/2285D-Reverse-Partition.md`. The script reads the line under the title and the **Topics** list, so keep their format.
-- Always: problem in about 2 lines, logic flow, code inside `<details>`.
-- Only when there is something real to say: what went wrong, keep in mind, key idea, editorial. Otherwise leave the section out.
-- "What went wrong" comes from the old notes or from comparing failed and accepted submissions. Never invent it. Say so when something is a guess.
-- Read the statement and the tutorial. Explain the tutorial in your own words with a link, and never copy it.
-- Use the owner's own photos and drawings where they help.
+Copy the shape of `Questions/2138C-Maple-and-Tree-Beauty.md`. The script reads the line under the title and fills the "Used in" list.
+1. **Main object** in the box: what this question teaches or wants you to remember
+2. Statement in simple words, with constraints
+3. How to identify, what went wrong: only when there is something real to say
+4. **Full logic**: the complete solution in steps with all the topics joined together, so it can be understood without opening any other page. Proof, small example and images where they help.
+5. Editorial in your own words with a link, never copied
+6. Code inside `<details>`
+- "What went wrong" comes from the old notes or from comparing failed and accepted submissions. Never invent it.
+- Use the owner's own photos and drawings.
 - Simple words, short lines.
 
 ## Only the owner's own work
-- The owner gives the content, you polish it. Don't add topics, theory, algorithms or templates that are not in their notes or code. Suggest it in chat instead.
-- Topic pages match their original folders and use their own points.
+- The owner gives the content, you polish it. Anything in their cp folder can be used, including DSA. Don't add topics, algorithms or templates that are nowhere in their notes or code. Suggest it in chat instead.
+- Explaining their own template properly is fine, adding a new one is not.
 - Start from their accepted code. Remove debug prints and unused lines, and keep their logic and names. If something must change, say what in the note.
 
 ## Their coding style
@@ -32,7 +54,7 @@ Copy the shape of `Problems/2285D-Reverse-Partition.md`. The script reads the li
 
 ## Before each commit
 1. Compile the code, run the samples, and compare with a brute force where practical. Say in the note if the code was not submitted.
-2. Run `python tools/build_index.py`. It rebuilds the tables and finds broken links.
-3. New topic page: add it to the README topic table.
+2. Run `python tools/build_index.py`. It rebuilds the lists and finds broken links.
+3. New subtopic: add its folder name to `ORDER` in the script if the reading order matters.
 
 This repo is public: no emails, account details or other private information.

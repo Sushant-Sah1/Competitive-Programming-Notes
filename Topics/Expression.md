@@ -8,5 +8,5 @@
 <!-- questions:start -->
 | Question | Rating | How it is used there |
 |---|---|---|
-| [Strange Test](../Problems/1632C-Strange-Test.md) | 1600 | write total operations as an expression and minimize it |
+| [Strange Test](../Questions/1632C-Strange-Test.md) | 1600 | write total operations as an expression and minimize it |
 <!-- questions:end -->

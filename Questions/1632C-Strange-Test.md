@@ -1,24 +1,41 @@
 # Strange Test
-[1632C](https://codeforces.com/problemset/problem/1632/C) | Rating: 1600 | Status: solved | `#expression` `#bit-manipulation`
+[1632C](https://codeforces.com/problemset/problem/1632/C) | Rating: 1600 | Status: solved
 
-**Topics**
+> [!IMPORTANT]
+> **Main object:** OR never makes a number smaller, so the OR operation is used at most once. Then write the total operations as an expression and make it minimum.
+
+<!-- used:start -->
+**Used in**
+- [Bitwise / Bitwise Basics](../Topics/Bitwise/Basics/Questions.md#build-the-number-bit-by-bit-from-the-highest-bit): Build the number bit by bit from the highest bit
+- [Bitwise / OR](../Topics/Bitwise/OR/Questions.md#or-never-makes-a-number-smaller): OR never makes a number smaller
+<!-- used:end -->
 - [Expression](../Topics/Expression.md): write total operations as an expression and minimize it
-- [Bit Manipulation](../Topics/Bit-Manipulation.md): make B bit by bit from the highest bit
 
-## Problem
-Given a<b. Operations: a++, b++, a=a|b. Minimum operations to make them equal. b<=1e6.
+## Statement
+Given a<b. Operations: a++, b++, a=a|b. Find the minimum operations to make them equal.
 
-## Logic flow
-- without the 3rd operation answer is b-a
-- c=a|b gives c>=a and c>=b, so after it only b++ is useful. So the 3rd operation is used at most 1 time
-- let a become A and b become B before the 3rd operation, then
+b<=1e6
+
+## Full logic
+1. Without the OR operation the answer is b-a.
+2. After a=a|b we have a>=b, and only b++ is useful. So OR is used at most 1 time.
+3. Let a become A and b become B before using OR. Then
     - total = (A-a)+(B-b)+1+((A|B)-B) = (A+(A|B))+(1-a-b)
-- (1-a-b) is constant, so minimize (A+(A|B))
-- iterate A from a to b. For each A make B from highest to lowest bit:
-    - A is 0 and b is 1, set B 1
-    - A is 1 and b is 1, set B 1
-    - A is 0 and b is 0, set B 0
-    - A is 1 and b is 0, set B 1 and stop
+4. (1-a-b) is constant, so minimize `A+(A|B)`.
+5. Try every A from a to b. A does not need to cross b, as both terms only become bigger.
+6. For each A make the best B (B>=b) bit by bit, from highest to lowest:
+
+    | A | b | B |
+    |---|---|---|
+    | 0 | 1 | 1 |
+    | 1 | 1 | 1 |
+    | 0 | 0 | 0 |
+    | 1 | 0 | 1 and stop |
+
+    In the last case B is already bigger than b, so the lower bits can be 0. And that bit is free, because A has it on already.
+7. Answer = minimum of b-a and all of these.
+
+**Example:** a=4, b=6. 4|6=6=b, so just 1 operation. Without OR it is 2.
 
 ## Another way, O(b)
 Answer is the minimum of
@@ -26,10 +43,10 @@ Answer is the minimum of
 - (operations to make a a submask of b)+1, iterate i from a to b and check `(i&b)==i`
 - (operations to make b a supermask of a)+1, iterate i from b to 2*b and check `(i&a)==a`
 
-Fixed: the old note had `i&b==i` in the last one also.
+Fixed from the old note: it had `i&b==i` in the last one also.
 
 ## What went wrong
-2 WA on test 2: only compared the lower bits of a and b. For a=4, b=6 it gives 2, but answer is 1.
+2 WA on test 2: only compared the lower bits of a and b. For a=4, b=6 it gives 2, but the answer is 1.
 
 ## Editorial
 [Tutorial](https://codeforces.com/blog/entry/99442): same expression and same bit cases.

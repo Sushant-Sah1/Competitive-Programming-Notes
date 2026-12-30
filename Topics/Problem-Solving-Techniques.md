@@ -8,5 +8,5 @@
 <!-- questions:start -->
 | Question | Rating | How it is used there |
 |---|---|---|
-| [Goods on the Shelf](../Problems/2233D-Goods-on-the-Shelf.md) | 1900 | see what a swap does to the finished array, not what all arrays can be fixed |
+| [Goods on the Shelf](../Questions/2233D-Goods-on-the-Shelf.md) | 1900 | see what a swap does to the finished array, not what all arrays can be fixed |
 <!-- questions:end -->

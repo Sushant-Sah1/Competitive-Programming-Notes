@@ -1,0 +1,59 @@
+# Counting Ways: Questions
+
+[Theory](Theory.md) | [Home](../../../README.md)
+
+<!-- ideas:start -->
+- [Ways with it + ways without it](#ways-with-it--ways-without-it): Count Subsets With Sum K, Even String
+- [Sum and difference fix one part](#sum-and-difference-fix-one-part): Count Partitions With Given Difference, Target Sum
+- [Loop order: combinations or permutations](#loop-order-combinations-or-permutations): Coin Change II
+- [Boil many cases down to a few remainders](#boil-many-cases-down-to-a-few-remainders): Abhinav's Lost Array
+<!-- ideas:end -->
+
+## Ways with it + ways without it
+**Idea:** dp[j] = ways to make j. A new item x adds the ways of j-x to it.
+
+### Count Subsets With Sum K
+- the base question, directly the template
+
+[Open the question](../../../Questions/Count-Subsets-With-Sum-K.md)
+
+### Even String
+- each letter goes fully on the odd places or fully on the even places, so choose the letters whose counts add up to sum/2
+- number of choices = dp[sum/2]
+- arrangements are the same for every choice, so just multiply once
+- skip the letters with count 0, otherwise the ways double
+
+[Open the question](../../../Questions/2086D-Even-String.md)
+
+## Sum and difference fix one part
+**Idea:** from `s1-s2=diff` and `s1+s2=sum` we get `s1=(diff+sum)/2`. So counting partitions becomes counting subsets with a fixed sum.
+
+### Count Partitions With Given Difference
+- count subsets with sum (diff+sum)/2, and it is 0 if diff+sum is odd
+
+[Open the question](../../../Questions/Count-Partitions-With-Given-Difference.md)
+
+### Target Sum
+- + numbers are s1, - numbers are s2, so s1-s2=target
+- or keep a map of all the values which can be made with their ways
+
+[Open the question](../../../Questions/Target-Sum.md)
+
+## Loop order: combinations or permutations
+**Idea:** items outside and sum inside counts each group once. Sum outside and items inside counts every order separately.
+
+### Coin Change II
+- 1+1+2 and 1+2+1 must be counted once, so coins are in the outer loop
+- infinite supply so the inner loop goes up
+
+[Open the question](../../../Questions/Coin-Change-II.md)
+
+## Boil many cases down to a few remainders
+**Idea:** when values are huge but only the remainder of the sum matters, group the values by remainder. dp has only m states, and each group multiplies the ways by its size.
+
+### Abhinav's Lost Array
+- values are till 1e9, but only the sum mod 3 matters
+- cnt[t] = how many values in [l,r] have remainder t
+- go place by place: `cur[j]+=dp[(j-t+3)%3]*cnt[t]`
+
+[Open the question](../../../Questions/696453G-Abhinavs-Lost-Array.md)

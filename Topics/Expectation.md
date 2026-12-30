@@ -7,5 +7,5 @@
 <!-- questions:start -->
 | Question | Rating | How it is used there |
 |---|---|---|
-| [Zhily and Barknights](../Problems/2224D-Zhily-and-Barknights.md) | 1600 | find the expectation of each inverse pair and add |
+| [Zhily and Barknights](../Questions/2224D-Zhily-and-Barknights.md) | 1600 | find the expectation of each inverse pair and add |
 <!-- questions:end -->
