@@ -2,7 +2,7 @@
 
 [Home](../../../README.md)
 
-All of graphs on one page, to go over quickly after reading the topics. Open a topic if you don't remember it.
+All of graphs on one page, to go over quickly after reading the topics. Open a topic if you don't remember it. Words and types of graphs are in the [introduction](../Intro/Theory.md).
 
 ## 1. Go through a graph
 | | Uses | Remember |

@@ -75,6 +75,7 @@ On the laptop: put the file in `images/` and write `![what it shows](../images/n
 - **Tree Observations and Construction**: [Theory](Topics/Trees/Observation/Theory.md) | [Questions](Topics/Trees/Observation/Questions.md) (5)
 
 ### Graphs
+- **Introduction to Graphs**: [Theory](Topics/Graphs/Intro/Theory.md)
 - **Graph DFS**: [Theory](Topics/Graphs/DFS/Theory.md)
 - **Graph BFS**: [Theory](Topics/Graphs/BFS/Theory.md)
 - **Connected Components**: [Theory](Topics/Graphs/Connected-Components/Theory.md)

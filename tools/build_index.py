@@ -16,7 +16,7 @@ ORDER = ["Basics", "OR", "XOR", "XOR-0-to-n", "Bitmasking",
          "Modulo", "GCD", "Primes-and-Factors", "Combinatorics", "Expectation", "Expression", "Precision",
          "Greedy", "Constructive", "Stack", "Ordered-Set", "Inversion-Count", "Intervals",
          "Knapsack", "Subset-Sum", "Counting", "Bitset", "LIS", "LCS", "Matching", "Grid", "Stocks", "Previous-Info",
-         "DFS", "BFS", "Diameter", "LCA", "Rerooting", "Observation",
+         "Intro", "DFS", "BFS", "Diameter", "LCA", "Rerooting", "Observation",
          "Connected-Components", "Cycle-Detection", "Bipartite", "Topological-Sort", "Dijkstra", "Bellman-Ford", "Floyd-Warshall",
          "DSU", "MST", "SCC", "Bridges", "Articulation-Points", "DP-on-Graphs", "Paths", "Revision",
          "Techniques", "Change-of-Representation", "Partition", "Pruning", "Divide-and-Conquer"]
