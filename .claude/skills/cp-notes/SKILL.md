@@ -1,13 +1,13 @@
 ---
 name: cp-notes
-description: "Puts a competitive programming question into the owner's own CP notes on GitHub, or edits what is already there. Use it whenever they want something saved or changed in their notes: 'add this to my notes', 'put this question in cp notes', 'save this idea', 'note this', 'change / fix / remove this line in Maple tree', 'add this image', 'put it in to do', 'take my inbox', or when they send a photo of handwritten logic, a doubt or accepted code and mention notes. Works from a one line message with typos. To only understand, debug or get hints on a problem, use a breakdown skill instead; if they then say to save it, use this one."
+description: "Adds anything to the owner's own CP notes on GitHub, or edits what is there: questions, ideas, theory, templates, facts, tricks, mistakes, contest tips, images, to do. Use it whenever they want something saved or changed in their notes: 'add this to my notes', 'put this question in cp notes', 'add this idea', 'add theory of segment tree', 'put my dsu template', 'note this trick', 'new topic', 'fix / remove this line in Maple tree', 'put it in to do', 'take my inbox', or when they send a photo of handwritten notes, a doubt or accepted code and mention notes. Works from a one line message with typos. To only understand, debug or get hints on a problem, use a breakdown skill instead; if they then say to save it, use this one."
 ---
 
 # CP notes
 
 The notes are on GitHub, repo `Sushant-Sah1/Competitive-Programming-Notes`, branch **`cp-notes-v2`**. The branch `main` holds the old notes: read them if useful, never change them.
 
-The owner is short on time and doesn't like typing. They send a photo, some code or one rough line, and you do the rest. So don't ask them to recall details or fill a form. Decide from what they sent, and say what you guessed. Ask only if you can't tell which question it is.
+The owner is short on time and doesn't like typing. They send a photo, some code or one rough line, and you do the rest. So don't ask them to recall details or fill a form. Decide from what they sent, and say what you guessed. Ask only if you can't tell what they are talking about.
 
 ## 1. Get the notes and the rules
 
@@ -16,18 +16,24 @@ The owner is short on time and doesn't like typing. They send a photo, some code
 
 Then **read `CLAUDE.md` in the repo**. It has the layout, how to write each page, the image rules and the owner's coding style. If it says something different from this file, `CLAUDE.md` wins, as it is the newer one.
 
-Search the notes for the question's id and name before writing. One question has one file, so if it is already there, it is an edit.
+Search the notes before writing: the question's id and name, or the words of the idea or topic. Each question, idea and template lives in one place, so if it is already there, improve that place and don't write it twice.
 
 ## 2. What to do with what they sent
 
 | They send | Do |
 |---|---|
 | a question with their logic, code, photo or doubt | add it (part 3) |
+| an idea, trick or observation | under its topic, in `Questions.md` (part 4) |
+| theory, a fact, a proof, a template or snippet | in the `Theory.md` of its topic (part 4) |
+| a new topic | its own folder (part 4) |
+| a mistake they made, or a contest or debugging tip | the "What went wrong" of that question, or `Contest-Page.md` if it is general |
 | only a name or link, nothing done on it yet | one row in `TODO.md`, no hints, because they want to solve it themselves |
-| a change to something in the notes | edit it (part 4) |
-| "take my inbox" | do part 3 or 4 for each waiting draft in the Drive folder `CP Notes Inbox`. After the push, rename the draft to start with `DONE - ` |
+| a change to something in the notes | edit it (part 5) |
+| "take my inbox" | do part 3, 4 or 5 for each waiting draft in the Drive folder `CP Notes Inbox`. After the push, rename the draft to start with `DONE - ` |
 
-Only add what they sent. No similar questions, extra algorithms or templates of your own: these are their notes, and they add a topic when they reach it. Suggest it in chat if it is really useful.
+One message can have many of these, like a question with a new trick and a template. Put each part in its own place and link them.
+
+Add what they sent or asked for, and nothing more. No similar questions, extra algorithms or side topics of your own: these are their notes, and they add a topic when they reach it. Suggest it in chat if it is really useful.
 
 If the question is from a contest that is still running, stop and say so. It can be added after the contest.
 
@@ -42,11 +48,25 @@ If the question is from a contest that is still running, stop and say so. It can
 
 "What went wrong" and "Keep in mind" only if they said it, or if their failed and accepted code show it. Otherwise leave the section out.
 
-## 4. Edit something
+## 4. Add an idea, theory or template
+
+**Where:** pick the topic by what the idea is really about, not by the question it came from. If two topics fit, write it in the main one and link it from the other. Tell them where you put it.
+
+**An idea** goes in `Topics/<Topic>/<Subtopic>/Questions.md` as `## idea name`, then `**Idea:**` with one or two lines on what it is and when it works. Name it by what it says ("OR never makes a number smaller"), so it can be found in `Ideas.md`. If it came from a question in the notes, add that question under it. Without any question it is fine too, the index shows "no question yet".
+
+**Theory** goes in `Theory.md`. Write it from zero, for someone who knows nothing about it: what it is, how to think of it, why it works, a small example with real numbers, what to look for. Look at `Topics/DP/Bitset/Theory.md` for how full it should be. A single fact or proof is only a small section on the page which is already there, not a page of its own.
+
+**A template** goes inside `Theory.md`, never in a separate folder: the clean code with its TC, how to use it, and a small use case with input and result. Start from their code. Compile it and compare it with a brute force. If there is already a template for the same thing, improve that one and don't keep two.
+
+**They only name a topic** ("add theory of segment tree") and send nothing: asking for it is enough, so write it. Use what they have first: the old notes on `main`, and on the laptop anything in `C:\dev\cp` (also `DSA`). If they have no code for it, write the plain standard version in their style, only the basic one, and say in the reply that it is not from their code.
+
+**A new topic** is a folder `Topics/<Topic>/<Subtopic>/` with `Theory.md`, and `Questions.md` once there is an idea or question. Add the folder name to `ORDER` (and a new big topic to `TOPICS`) in `tools/build_index.py` at the place where it should be read. First check that it isn't just a section of a topic which is there.
+
+## 5. Edit something
 
 Change only what they asked, and keep everything else on the page as it is. Rough words from them become simple clean lines with the same meaning. If the same fact is also on a topic page, change it there too, so that the pages agree. If they ask to delete a whole question or topic, say what will go and wait for a yes.
 
-## 5. Check and save
+## 6. Check and save
 
 If you changed code, compile it with `g++ -std=c++20 -O2 -DONLINE_JUDGE` and run the samples. Compare with a small brute force where practical. If it couldn't be tested, say so in the line above the code.
 
@@ -58,14 +78,14 @@ If you changed code, compile it with `g++ -std=c++20 -O2 -DONLINE_JUDGE` and run
 
 **When you can't push (normal chat)**
 Never ask for a GitHub password or token. Instead:
-1. Make a draft: the full question file, then "Topic entries" with the page and idea for each one. For an edit: the file, the old lines and the new lines.
-2. If Google Drive is connected, save it as one text file in the folder `CP Notes Inbox` (make the folder if it isn't there, and don't share it). Name it like `2285D Reverse Partition`.
+1. Make a draft of the finished text, with the page and heading where each part goes. For a question that is the full question file, then its topic entries. For an edit: the page, the old lines and the new lines.
+2. If Google Drive is connected, save it as one text file in the folder `CP Notes Inbox` (make the folder if it isn't there, and don't share it). Name it by what it is, like `2285D Reverse Partition` or `Theory - Segment Tree`.
 3. If not, give the draft in one block that they can copy.
 4. Say clearly that it is **not in the notes yet**, and that "take my inbox" in the Code tab or on the laptop puts it in.
 
-## 6. Reply
+## 7. Reply
 
-Short, they may be on the phone: what was added or changed, the link to the page, what you guessed, and anything left for them (like a photo to paste). Page link: `https://github.com/Sushant-Sah1/Competitive-Programming-Notes/blob/cp-notes-v2/Questions/<file>.md`
+Short, they may be on the phone: what was added or changed, the link to the page, what you guessed, and anything left for them (like a photo to paste). Page link: `https://github.com/Sushant-Sah1/Competitive-Programming-Notes/blob/cp-notes-v2/<path of the page>`
 
 ## Shapes
 
@@ -110,4 +130,24 @@ An entry on a topic page. The `###` line must be the same as the title in the qu
 - only the part of the logic which belongs to this topic
 
 [Open the question](../../../Questions/2285D-Reverse-Partition.md)
+```
+
+A theory page. Leave out any heading which has nothing to say. The script adds the list of ideas at the end by itself. The first link is only for when `Questions.md` exists.
+
+```markdown
+# Topic Name
+
+[Questions for this](Questions.md) | [Home](../../../README.md)
+
+## What is it
+From zero, in simple words.
+
+## How to think
+The main idea, with an image if they gave one.
+
+## Template
+TC = O(...). The code, then **Use case:** with real numbers and the result.
+
+## Keep in mind
+## What to look for
 ```

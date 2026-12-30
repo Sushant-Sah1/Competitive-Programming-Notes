@@ -67,7 +67,7 @@ for theory in sorted((ROOT / "Topics").glob("*/*/Theory.md"),
             found.append((title, link[1]))
         sub["ideas"].append((idea, found))
 
-names = lambda found: ", ".join(t for t, _ in found)
+names = lambda found: ", ".join(t for t, _ in found) or "no question yet"
 ideas_page = ["# Find an idea", "", "Every idea and the questions which use it. Search this page with a word (xor, limit, remainder...).", "",
               "[Home](README.md)"]
 home = []

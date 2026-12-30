@@ -2,7 +2,7 @@
 
 Competitive programming notes and question bank. Work on the branch `cp-notes-v2`. The old notes are on `main`: read them, don't change them.
 
-When the owner sends a question or a change, follow the skill `.claude/skills/cp-notes/SKILL.md`. A copy of it is saved in their Claude account for normal chats, so after changing it here, save it there again too.
+When the owner sends a question, idea, theory, template or change, follow the skill `.claude/skills/cp-notes/SKILL.md`. A copy of it is saved in their Claude account for normal chats, so after changing it here, save it there again too.
 
 ## Layout
 ```
@@ -22,7 +22,7 @@ images/                       named by question or topic, like 2285D-1.png
 Copy the shape of `Topics/DP/Bitset/Theory.md`. Write it for someone who knows nothing about it.
 - what it is, how to think of it, clean template, **a small use case with real numbers and the result**, keep in mind, what to look for.
 - Not every topic needs all of these. Leave out what has nothing to say.
-- If the owner has nothing on a subtopic, don't make the page. They add it when they reach it.
+- If the owner has nothing on a subtopic, don't make the page. They add it when they reach it. Asking for it ("add theory of ...") counts as reaching it.
 
 ## Writing Questions.md
 Copy the shape of `Topics/DP/Subset-Sum/Questions.md`.
@@ -49,9 +49,9 @@ Copy the shape of `Questions/2138C-Maple-and-Tree-Beauty.md`. The script reads t
 - No images from editorials, videos or other sites.
 
 ## Only the owner's own work
-- The owner gives the content, you polish it. Anything in their cp folder can be used, including DSA. Don't add topics, algorithms or templates that are nowhere in their notes or code. Suggest it in chat instead.
+- The owner gives the content, you polish it. Anything in their cp folder can be used, including DSA. Don't add topics, algorithms or templates that are nowhere in their notes or code, unless they ask for that one. Otherwise suggest it in chat.
 - **Only questions which are in the old cpnotes.** Don't add any other question until the owner asks for it, not even solved ones or ones from DSA. Sending a question to put in the notes counts as asking, for that one question. If nothing is done on a question yet, it goes in `TODO.md`.
-- Explaining their own template properly is fine, adding a new one is not.
+- Explaining their own template properly is fine. Adding a new one is only for when they ask for it.
 - Start from their accepted code. Remove debug prints and unused lines, and keep their logic and names. If something must change, say what in the note.
 
 ## Their coding style
