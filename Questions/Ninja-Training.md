@@ -41,3 +41,72 @@ int ninjaTraining(int n, vector<vector<int>> &points)
 }
 ```
 </details>
+
+<details><summary><b>Code</b> (recursion, memo and table)</summary>
+
+```cpp
+// recursion. tt = training done on the next day, i = day
+int f(int tt,int i,vector<vector<int>>&v){
+    if(i==-1){
+        return 0;
+    }
+    int m=0;
+    if(tt!=0){
+        m=max(v[i][0]+f(0,i-1,v),m);
+    }
+    if(tt!=1){
+        m=max(v[i][1]+f(1,i-1,v),m);
+    }
+    if(tt!=2){
+        m=max(v[i][2]+f(2,i-1,v),m);
+    }
+    return m;
+}
+// memo
+int f(int tt,int i,vector<vector<int>>&v,vector<vector<int>>&dp){
+    if(i==-1){
+        return 0;
+    }
+    if(i<dp.size()){
+        if(dp[i][tt]!=-1){
+            return dp[i][tt];
+        }
+    }
+    int m=0;
+    if(tt!=0){
+        m=max(v[i][0]+f(0,i-1,v,dp),m);
+    }
+    if(tt!=1){
+        m=max(v[i][1]+f(1,i-1,v,dp),m);
+    }
+    if(tt!=2){
+        m=max(v[i][2]+f(2,i-1,v,dp),m);
+    }
+    if(i<dp.size()){
+        dp[i][tt]=m;
+    }
+    return m;
+}
+int ninjaRecursion(int n,vector<vector<int>>&points){
+    return f(-1,n-1,points);
+}
+int ninjaMemo(int n,vector<vector<int>>&points){
+    // the last day has tt=-1, so it isn't stored. That is why n-1 rows
+    vector<vector<int>>dp(n-1,vector<int>(3,-1));
+    return f(-1,n-1,points,dp);
+}
+// table
+int ninjaTable(int n,vector<vector<int>>&points){
+    vector<vector<int>>dp(n,vector<int>(3,-1));
+    dp[0][0]=points[0][0];
+    dp[0][1]=points[0][1];
+    dp[0][2]=points[0][2];
+    for(int i=1;i<n;i++){
+        dp[i][0]=points[i][0]+max(dp[i-1][1],dp[i-1][2]);
+        dp[i][1]=points[i][1]+max(dp[i-1][0],dp[i-1][2]);
+        dp[i][2]=points[i][2]+max(dp[i-1][1],dp[i-1][0]);
+    }
+    return max(dp[n-1][0],max(dp[n-1][1],dp[n-1][2]));
+}
+```
+</details>

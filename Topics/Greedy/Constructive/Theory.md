@@ -11,6 +11,7 @@ The problem asks for an object which satisfies some conditions, and you give one
 3. **Think of non trivial cases and combinations**, like keeping all the multiples of the same number together.
 4. **Join the pieces:** two dominos as a square is easier than one domino.
 5. Look at the special element (degree 2, the odd one, the middle), and start from it.
+6. **Can something already made be used to create something else?** Like joining two ready groups of children to make a bigger tree in [Tree Colorings](../../../Questions/2112E-Tree-Colorings.md).
 
 ## Check it
 - a rough proof is enough. See if small mistakes pile up and break a big case.

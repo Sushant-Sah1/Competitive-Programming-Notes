@@ -22,6 +22,8 @@ n stairs with heights. The frog is at the first stair and wants to reach the las
 
 **Example:** heights 10 20 30 10. dp = 0, 10, 20, 20. For the last one: from stair 3 it is 20+20=40, from stair 2 it is 10+10=20. Answer 20.
 
+The recursion, memo and table versions are explained with this same question in [DP Basics](../Topics/DP/Basics/Theory.md).
+
 <details><summary><b>Code</b></summary>
 
 ```cpp

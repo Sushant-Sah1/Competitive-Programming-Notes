@@ -62,7 +62,7 @@ cout<<endl;
 - **Adding numbers** goes bit by bit with a carry. If many ones come at the same place, the carry can go many places ahead: 1+1+1+1 = 4 = 100, so this bit is 0, the next one gets nothing, and the one after that gets 1.
 - **To make a bitwise value maximum,** get as many higher bits on as possible. A higher bit is always worth more than all the lower ones together.
 - **Every number from 0 to x** can be made from the powers of 2 and the remainder. 13 = 1,2,4,6, and any number from 0 to 13 is a sum of some of these. Used in [multiple knapsack](../../DP/Knapsack/Theory.md).
-- **Break the target into parts.** To make 11001 from f(x)+f(y)+f(z), give each one a part: f(x)=10000, f(y)=1000, f(z)=1.
+- **Break the target into parts.** To make 11001 from f(x)+f(y)+f(z), give each one a part: f(x)=10000, f(y)=1000, f(z)=1. Also a part can be repeated and use the carry: to make 1101+1100, take f(x)=1100, f(y)=1100, f(z)=1.
 
 ## What to look for
 - see the cases **bit by bit**, for each bit there are only 4 cases: 0 0, 0 1, 1 0, 1 1

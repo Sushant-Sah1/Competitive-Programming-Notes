@@ -74,3 +74,33 @@ public:
 };
 ```
 </details>
+
+<details><summary><b>Code</b> (recursion with memo)</summary>
+
+```cpp
+int recur(vector<vector<int>>&grid,int ai,int aj,int bi,int bj,vector<vector<int>>&memo){
+    int n=grid.size(),m=grid[0].size();
+    if(ai<0 || bi<0 || aj<0 || bj<0 || ai>=n || bi>=n || aj>=m || bj>=m){
+        return -1;
+    }
+    if(memo[ai*m+aj][bi*m+bj]!=-1){
+        return memo[ai*m+aj][bi*m+bj];
+    }
+    int ans=0;
+    vector<int>v={-1,0,1};
+    for(int i=0;i<3;i++){
+        for(int j=0;j<3;j++){
+            ans=max(ans,recur(grid,ai+1,aj+v[i],bi+1,bj+v[j],memo));
+        }
+    }
+    if(ai==bi && aj==bj){
+        memo[ai*m+aj][bi*m+bj]=grid[ai][aj]+ans;
+        return grid[ai][aj]+ans;
+    }else{
+        memo[ai*m+aj][bi*m+bj]=grid[ai][aj]+grid[bi][bj]+ans;
+        return grid[ai][aj]+grid[bi][bj]+ans;
+    }
+}
+// call: vector<vector<int>>memo(n*m,vector<int>(n*m,-1)); recur(grid,0,0,0,m-1,memo)
+```
+</details>

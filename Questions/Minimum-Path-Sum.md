@@ -47,3 +47,57 @@ public:
 };
 ```
 </details>
+
+<details><summary><b>Code</b> (recursion, memo and table)</summary>
+
+```cpp
+// recursion
+int f(int i,int j,vector<vector<int>>&grid){
+    if(i==0 && j==0){
+        return grid[i][j];
+    }else if(i==0){
+        return grid[i][j]+f(i,j-1,grid);
+    }else if(j==0){
+        return grid[i][j]+f(i-1,j,grid);
+    }
+    return grid[i][j]+min(f(i-1,j,grid),f(i,j-1,grid));
+}
+// memo
+int f(int i,int j,vector<vector<int>>&grid,vector<vector<int>>&dp){
+    if(dp[i][j]!=-1){
+        return dp[i][j];
+    }
+    if(i==0 && j==0){
+        dp[i][j]=grid[i][j];
+    }else if(i==0){
+        dp[i][j]=grid[i][j]+f(i,j-1,grid,dp);
+    }else if(j==0){
+        dp[i][j]=grid[i][j]+f(i-1,j,grid,dp);
+    }else{
+        dp[i][j]=grid[i][j]+min(f(i-1,j,grid,dp),f(i,j-1,grid,dp));
+    }
+    return dp[i][j];
+}
+// both are called with the last cell: f(n-1,m-1,grid) and f(n-1,m-1,grid,dp)
+
+// table
+int minPathTable(vector<vector<int>>&grid){
+    int n=grid.size(),m=grid[0].size();
+    vector<vector<int>>dp(n,vector<int>(m,-1));
+    for(int i=0;i<n;i++){
+        for(int j=0;j<m;j++){
+            if(i==0 && j==0){
+                dp[i][j]=grid[i][j];
+            }else if(i==0){
+                dp[i][j]=dp[i][j-1]+grid[i][j];
+            }else if(j==0){
+                dp[i][j]=dp[i-1][j]+grid[i][j];
+            }else{
+                dp[i][j]=grid[i][j]+min(dp[i-1][j],dp[i][j-1]);
+            }
+        }
+    }
+    return dp[n-1][m-1];
+}
+```
+</details>

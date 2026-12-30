@@ -128,3 +128,78 @@ int main(){
 }
 ```
 </details>
+
+<details><summary><b>Code</b> (easy version, normal subset sum)</summary>
+
+```cpp
+#include <bits/stdc++.h>
+#include<ext/pb_ds/assoc_container.hpp>
+#include<ext/pb_ds/tree_policy.hpp>
+using namespace std;
+using namespace __gnu_pbds;
+using ll=long long;
+typedef tree<long long, null_type, less<long long>, rb_tree_tag, tree_order_statistics_node_update> pbds;
+ll dfs(vector<vector<ll>>&adj,ll cur,ll par,ll d,vector<ll>&depths){
+    if(d>(ll)depths.size()){
+        depths.push_back(0);
+    }
+    depths[d-1]++;
+    ll mini=1e9;
+    for(auto i:adj[cur]){
+        if(i!=par){
+            mini=min(mini,dfs(adj,i,cur,d+1,depths));
+        }
+    }
+    if(mini==1e9){
+        return 1;
+    }
+    return mini+1;
+}
+void f(){
+    long long n;cin>>n;
+    ll k;cin>>k;
+    vector<vector<ll>>adj(n+1);
+    for(int i=2;i<=n;i++){
+        ll p;cin>>p;
+        adj[p].push_back(i);
+        adj[i].push_back(p);
+    }
+    vector<ll>depths;
+    ll md=dfs(adj,1,-1,1,depths);
+    ll t=0;
+    for(int i=0;i<md;i++){
+        t+=depths[i];
+    }
+    vector<ll>dp(k+1,false);
+    dp[0]=true;
+    ll maxc=0;
+    for(ll i=0;i<md;i++){
+        ll v=depths[i];
+        for(ll j=k;j>=v;j--){
+            if(dp[j-v]){
+                dp[j]=dp[j-v];
+                maxc=max(maxc,j);
+            }
+        }
+    }
+    if((t-maxc)<=(n-k)){
+        cout<<md<<endl;
+    }else{
+        cout<<(md-1)<<endl;
+    }
+}
+int main(){
+   #ifndef ONLINE_JUDGE
+       freopen("C:/dev/cp/input.txt", "r", stdin);
+       freopen("C:/dev/cp/output.txt", "w", stdout);
+   #endif
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    long long k;
+    cin>>k;
+    for(int i=0;i<k;i++){
+        f();
+    }
+}
+```
+</details>

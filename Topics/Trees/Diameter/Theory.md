@@ -50,6 +50,7 @@ Call: `ll ans=0; treediameter(adj,1,-1,ans);`
 Diameter = 3 (the path 3-2-4-5, counted in edges). The return value of the root isn't used.
 
 ## Keep in mind
+- m1 and m2 start from 0. No child means the longest way down is 0. (You got this initialisation wrong in the Infernos internship contest)
 - this counts edges. The number of nodes on it is ans+1
 - the diameter doesn't have to go through the root
 - same idea as maximum path sum: use both sides for the answer, return only one side

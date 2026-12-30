@@ -22,7 +22,7 @@ Return the shortest string which has both str1 and str2 as subsequences.
 **Example:** abac and cab. LCS = ab. Before a: nothing from str1, c from str2. Then a, b. Left: ac from str1. Result cabac.
 
 ## What went wrong
-Keeping the whole supersequence string in every dp cell gives MLE. Find the LCS first and build the answer only once at the end.
+First did it directly: dp[i][j] = the shortest string itself. Match: add the character once. No match: add the last character of str1 to dp[i-1][j], or of str2 to dp[i][j-1], whichever is shorter. It is correct, but keeping the whole string in every dp cell gives MLE. Find the LCS first and build the answer only once at the end.
 
 <details><summary><b>Code</b></summary>
 
@@ -84,6 +84,41 @@ public:
             j++;
         }
         return ans;
+    }
+};
+```
+</details>
+
+<details><summary><b>Code</b> (first try, strings in the dp, gives MLE)</summary>
+
+```cpp
+class Solution {
+public:
+    string shortestCommonSupersequence(string str1, string str2) {
+        vector<string>dp(str2.size()+1,"");
+        for(int i=1;i<=str2.size();i++){
+            dp[i]=dp[i-1]+str2[i-1];
+        }
+        for(int i=1;i<=str1.size();i++){
+            vector<string>cur(str2.size()+1,"");
+            cur[0]=dp[0]+str1[i-1];
+            for(int j=1;j<=str2.size();j++){
+                if(str1[i-1]==str2[j-1]){
+                    cur[j]=dp[j-1]+str1[i-1];
+                }else{
+                    if(((2+dp[j-1].size())<=(1+dp[j].size())) && ((2+dp[j-1].size())<=(1+cur[j-1].size()))){
+                        cur[j]=dp[j-1]+str1[i-1];
+                        cur[j]+=str2[j-1];
+                    }else if((1+dp[j].size())<=(2+dp[j-1].size()) && ((1+dp[j].size()))<=(1+cur[j-1].size())){
+                        cur[j]=dp[j]+str1[i-1];
+                    }else if((1+cur[j-1].size())<=(2+dp[j-1].size()) && ((1+dp[j].size()))>=(1+cur[j-1].size())){
+                        cur[j]=cur[j-1]+str2[j-1];
+                    }
+                }
+            }
+            dp=cur;
+        }
+        return dp[str2.size()];
     }
 };
 ```

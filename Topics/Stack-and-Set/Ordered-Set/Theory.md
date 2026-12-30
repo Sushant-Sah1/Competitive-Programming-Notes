@@ -2,6 +2,29 @@
 
 [Questions for this](Questions.md) | [Home](../../../README.md)
 
+## Normal set first
+| Need | Write | |
+|---|---|---|
+| first >=x | `st.lower_bound(x)` | O(log n) |
+| first >x | `st.upper_bound(x)` | O(log n) |
+| biggest one <x | `lower_bound(x)`, then one step back | O(log n) |
+| biggest one <=x | `upper_bound(x)`, then one step back | O(log n) |
+
+```cpp
+auto it=st.lower_bound(x);
+if(it!=st.begin()){
+    it--;
+    cout<<*it<<endl;      // biggest one smaller than x
+}else{
+    cout<<"none"<<endl;
+}
+```
+**Use case:** st = 1 4 9. For x=4 or x=3 it gives 1, for x=10 it gives 9, for x=1 there is none.
+
+- use the set's own function. `lower_bound(st.begin(),st.end(),x)` is **O(n)** on a set, because it can't jump to the middle, it goes one by one
+- `it-1` doesn't compile on a set. Use `it--`, and check `it!=st.begin()` before it
+- `distance(st.begin(),it)` gives the index, but it also goes one by one, so O(n). If the index is needed many times, use an ordered set
+
 ## What is it
 A normal set can't tell "which is the 5th smallest" or "how many are smaller than x" fast. An ordered set (pbds) can, both in O(log n). Everything else works like a set.
 

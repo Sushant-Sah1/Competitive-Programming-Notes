@@ -7,6 +7,7 @@ Nodes and edges. A tree is a special graph. Here cycles are possible, there can 
 - **degree:** number of edges of a node. Sum of all degrees = 2*edges
 - **directed:** an edge goes only one way. Then there is indegree (coming in) and outdegree (going out)
 - **weighted:** each edge has a cost
+- **odd cycle:** if there is a cycle of odd length, a node can be reached in both even and odd number of steps. Without an odd cycle (like in a tree) the parity is fixed
 
 ## Taking the input
 ```cpp

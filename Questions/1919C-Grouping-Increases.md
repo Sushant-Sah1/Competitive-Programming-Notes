@@ -23,6 +23,46 @@ n<=2e5
 3. **Why a bigger last element is never worse:** everything which is free on a smaller one is also free on a bigger one. And after one element is put on it, the old value is gone.
 4. **Why taking the free one in case 2 is right:** a bad last element can cost at most 1 extra later, because it is used only once. Paying 1 now saves at most 1 later, so it can't be better.
 
+<details><summary><b>Full proof</b></summary>
+
+**Setup.** Putting b on a group whose last element is t costs c(t,b) = 1 if t<b, otherwise 0. After that the last element is b, no matter what t was.
+
+F(p,q) = least cost for the elements which are still left, when the last elements are p and q. F(p,q)=F(q,p), and the answer is F(inf,inf).
+
+**A last element matters only once.** A plan is a fixed list like "8 to group 1, 9 to group 2". The same plan can be followed from any state, only the costs change. Follow one plan from (p,q) and from (p,q'):
+- let b be the first element which goes to group 2. It costs c(q,b) in one and c(q',b) in the other
+- after it the last element is b in both, so everything later is the same
+- so the two differ in **one element only**
+
+**Fact 1: a bigger one is never worse.** If q>=q' then F(p,q)<=F(p,q').
+- take the best plan of (p,q') and follow it from (p,q)
+- if b costs 1 on q, then q<b, so q'<b and it costs 1 on q' also. So it is never costlier here
+- the best plan of (p,q) can only be cheaper than this one
+
+**Fact 2: at most 1 extra.** For any q and q': F(p,q')<=F(p,q)+1.
+- take the best plan of (p,q) and follow it from (p,q'). Only b changes, and a cost is 0 or 1
+
+So paying now to avoid a big penalty later never helps, a worse state costs at most 1 extra.
+
+**Check with numbers.** Left are 8 9. F(5,10)=1: 8 on the 10 is free, 9 costs 1. F(5,1)=2: both cost 1. Fact 1: 1<=2. Fact 2: 2<=1+1.
+
+**The three cases.** Value of a move = cost now + F(new state), with x<=y:
+
+| case | on x | on y | better |
+|---|---|---|---|
+| a<=x | 0+F(a,y) | 0+F(a,x) | x, by fact 1 |
+| x<a<=y | 1+F(a,y) | 0+F(a,x) | y, by fact 2 |
+| a>y | 1+F(a,y) | 1+F(a,x) | x, by fact 1 |
+
+**Best at every step means best overall.** When nothing is left, F=0. At each step the greedy takes the move with the smaller value, and that value is F of the state. So going back from the end to the start, its total is F(inf,inf).
+
+**What to remember**
+- only the last elements matter, so the state is just 2 numbers
+- to compare two states, follow the same plan from both
+- if a worse state costs at most what you save now, take the sure saving
+
+</details>
+
 **Example:** 3 1 5 2 4.
 
 | a | case | last ones after | pay |
@@ -33,7 +73,7 @@ n<=2e5
 | 2 | x<a<=y | 1, 2 | 0 |
 | 4 | a>y | 2, 4 | 1 |
 
-Total 1.
+Total 1. The groups are 3 1 4 and 5 2. 0 isn't possible: 1 2 4 are increasing, so two of them are in the same group and it goes up somewhere between them.
 
 ## What went wrong
 WA with other choices in the cases, like putting a on y when both are free. That wastes the bigger one. Write all three cases and check each one with a small example.

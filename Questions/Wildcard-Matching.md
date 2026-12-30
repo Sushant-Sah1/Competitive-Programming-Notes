@@ -26,6 +26,8 @@ Pattern p has letters, `?` (matches any one character) and `*` (matches any sequ
 
 **Example:** s=adceb, p=*a*b. First `*` is empty, a matches a, second `*` takes dce, b matches b. True.
 
+[Lecture](https://www.youtube.com/watch?v=ZmlQ3vgAOMo)
+
 <details><summary><b>Code</b></summary>
 
 ```cpp

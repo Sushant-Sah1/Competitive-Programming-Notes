@@ -65,3 +65,38 @@ public:
 };
 ```
 </details>
+
+<details><summary><b>Code</b> (the other two checks)</summary>
+
+```cpp
+// way 1: the smaller word is the LCS of both
+int lcs(string s1,string s2){
+    vector<vector<int>>dp(s1.size()+1,vector<int>(s2.size()+1));
+    for(int i=1;i<=s1.size();i++){
+        for(int j=1;j<=s2.size();j++){
+            if(s1[i-1]==s2[j-1]){
+                dp[i][j]=1+dp[i-1][j-1];
+            }else{
+                dp[i][j]=max(dp[i-1][j],dp[i][j-1]);
+            }
+        }
+    }
+    return dp[s1.size()][s2.size()];
+}
+// check: lcs(words[i],words[j])==words[j].size()
+
+// way 2: remove each letter of the bigger word once and compare
+bool f(string s1,string s2){
+    string bef=s1,after="";
+    for(int i=s1.size()-1;i>=0;i--){
+        char c=bef.back();
+        bef.pop_back();
+        if(s2==bef+after){
+            return true;
+        }
+        after=c+after;
+    }
+    return false;
+}
+```
+</details>

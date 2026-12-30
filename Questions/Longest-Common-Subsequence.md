@@ -87,3 +87,29 @@ string findLCS(int n, int m,string &s1, string &s2){
 }
 ```
 </details>
+
+<details><summary><b>Code</b> (printing, with a string in every cell)</summary>
+
+```cpp
+string findLCS(int n, int m,string &s1, string &s2){
+    vector<vector<string>>dp(n+1,vector<string>(m+1,""));
+    for(int i=1;i<=n;i++){
+        for(int j=1;j<=m;j++){
+            if(s1[i-1]==s2[j-1]){
+                string t="";
+                t+=dp[i-1][j-1];
+                t+=s1[i-1];
+                dp[i][j]=t;
+            }else{
+                if(dp[i-1][j].size()>dp[i][j-1].size()){
+                    dp[i][j]=dp[i-1][j];
+                }else{
+                    dp[i][j]=dp[i][j-1];
+                }
+            }
+        }
+    }
+    return dp[n][m];
+}
+```
+</details>

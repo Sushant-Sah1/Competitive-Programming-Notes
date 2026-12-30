@@ -50,3 +50,26 @@ public:
 };
 ```
 </details>
+
+<details><summary><b>Code</b> (greedy)</summary>
+
+```cpp
+class Solution {
+public:
+    int maxProfit(vector<int>& prices) {
+        int ans=0,b=prices[0],prev=prices[0];
+        for(int i=1;i<prices.size();i++){
+            if(prices[i]>=prev){
+                prev=prices[i];
+            }else{
+                ans+=prev-b;
+                b=prices[i];
+                prev=prices[i];
+            }
+        }
+        ans+=prev-b;
+        return ans;
+    }
+};
+```
+</details>

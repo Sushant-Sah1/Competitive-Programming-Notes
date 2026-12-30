@@ -26,6 +26,9 @@ n, m<=100
 
 **Example:** n=3, m=2, k=3: h=3, v=0. One row uses 1, so h=2 and v=0, both even. Yes.
 
+## Keep in mind
+It is a variation of the chessboard problem and of filling a box with 1x1x4 rods. Don't think of each piece separately, combine them into a bigger part and see if the parts fit.
+
 <details><summary><b>Code</b> (your code, passes the samples)</summary>
 
 ```cpp

@@ -67,6 +67,17 @@ In the 2D way, "take" stays on the same item: `dp[i][j-w[i]]` and not `dp[i-1][j
 Item i can be taken at most freq[i] times.
 
 Easy way: put each item freq[i] times and do 0/1 knapsack. TC = O(W*(sum of freq)).
+```cpp
+vector<ll>dp(W+1,0);
+for(ll i=0;i<n;i++){
+    ll cnt=freq[i];
+    for(ll rep=0;rep<cnt;rep++){
+        for(ll j=W;j>=w[i];j--){
+            dp[j]=max(dp[j],dp[j-w[i]]+v[i]);
+        }
+    }
+}
+```
 
 **Better way:** split freq into powers of 2 and the remainder. 13 = 1,2,4,6. Any count from 0 to 13 is a sum of some of these, so 4 items do the work of 13. TC = O(W*(sum of log(freq))). (0 based indexing of i)
 ```cpp
@@ -91,6 +102,8 @@ for(ll i=0;i<n;i++){
 |---|---|---|
 | max value, weight at most W | max | all 0 |
 | min cost, weight **exactly** j | min | dp[0]=0, others very big (not possible yet) |
+| least number of items to make j (coin change) | min, with value 1 for each item | dp[0]=0, others very big |
+| most number of items to make j | max, with value 1 for each item | dp[0]=0, others very small |
 | can we make sum j | true/false | dp[0]=true, see [Subset Sum](../Subset-Sum/Theory.md) |
 | how many ways to make j | sum of ways | dp[0]=1, see [Counting](../Counting/Theory.md) |
 

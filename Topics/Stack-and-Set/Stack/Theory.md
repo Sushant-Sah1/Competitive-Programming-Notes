@@ -55,6 +55,12 @@ After the popping, the values in the stack are sorted. So we can also **binary s
 ## Brackets
 Push `(`. On `)` pop if the top is `(`, else push it. What is left at the end is unmatched, and it always looks like `)))(((`.
 
+**Without a stack:** if only the count matters, keep t=0, do t++ on `(` and t-- on `)`. It is not regular when
+- going from the left, a `)` comes when t<=0 (no `(` before it)
+- or some `(` has no `)` after it. Going from the right and counting `)`, a `(` comes when there is none left. In one pass it means t>0 at the end
+
+**Use case:** `())(`. t = 1, 0, then `)` comes at t=0. Not regular.
+
 ## Ideas and their questions
 <!-- ideas:start -->
 - [Remove what can never be useful again](Questions.md#remove-what-can-never-be-useful-again): Simons and Beating Peaks, Yet Another Real Number Problem

@@ -21,6 +21,10 @@ Element i (0 indexed): (i+1) choices for l and (n-i) for r, so `(i+1)*(n-i)`.
 
 A pair i<j: `(i+1)*(n-j)`.
 
+If the element is valid only in some subarrays, the main thing is to find **till where on the left and on the right it is valid** (left and right pointer). Then multiply the choices of both sides.
+
+Way 1 is mostly for the **number** of subarrays, way 2 is mostly for a **total value** over all of them.
+
 **Use case:** sum of all the subarrays of 1 2 3: 1*(1*3)+2*(2*2)+3*(3*1) = 3+8+9 = 20.
 
 ## 3. Complementary

@@ -36,7 +36,8 @@ Sum of lengths<=3000
 **Example:** hello. Replace h with o and delete e: ollo. Answer 2.
 
 ## What went wrong
-Took only one type of centre from the dp. Both of them are needed, the middle can be a character or between two characters.
+- Took only one type of centre from the dp. Both of them are needed, the middle can be a character or between two characters.
+- spent too much time in the contest on the transitions for insert, delete and replace. They are the same as in [Edit Distance](Edit-Distance.md), so know that one well
 
 <details><summary><b>Code</b> (your accepted code)</summary>
 

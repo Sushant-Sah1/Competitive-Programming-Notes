@@ -19,6 +19,8 @@ for(ll i=1;i*i<=x;i++){
 
 A number till 1e5 has at most 128 factors, so looping over the factors is cheap.
 
+**Perfect square:** factors come in pairs (i and n/i), one before sqrt(n) and one after it. Only when m*m=n, m is paired with itself and adds just 1. So a number is a perfect square exactly when it has an **odd** number of factors. 16 has 1 2 4 8 16, that is 5.
+
 ## Sieve
 Finds all the primes till N. Start with everything prime. For each prime, cross out all its multiples.
 ```cpp
@@ -40,6 +42,11 @@ for(ll i=2;i<=1e6;i++){
 ![numbers left after 2 and 3](../../../images/sieve.png)
 
 TC is about N log log N. Do it once in main and not in every test.
+
+## Facts about primes
+- all primes bigger than 3 are of the form 6k-1 or 6k+1. (6k, 6k+2, 6k+4 are even, and 6k+3 is divisible by 3)
+- number of primes <=n is about n/ln(n)
+- the k-th prime is about k*ln(k)
 
 ## Prime factorisation
 - check the primes only till sqrt(n), and divide n by them while possible
@@ -67,6 +74,8 @@ map<ll,ll> factors(ll n,vector<ll>&primes){
 **Use case:** 84. By 2: 42, 21. By 3: 7. Then 5*5>7 so stop, 7 is left. {2:2, 3:1, 7:1}
 
 primes till 1e6 are enough for n till 1e12.
+
+**Only the biggest prime factor is asked:** same loop, just keep the max of the primes which divide, and compare it with t at the end if t!=1.
 
 ## Looping over multiples
 For every x from 1 to N, going through all its multiples x, 2x, 3x... takes N/1+N/2+N/3+... which is about N log N in total. So it is fine for N=2e5.

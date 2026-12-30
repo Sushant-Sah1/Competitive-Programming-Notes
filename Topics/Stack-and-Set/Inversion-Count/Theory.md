@@ -35,6 +35,8 @@ size = all the earlier ones, order_of_key(i+1) = the ones <=i. The rest are bigg
 | 0 | 2 (5 2) | 3 |
 | 4 | 1 (5) | 4 |
 
+**Other ways:** merge sort and fenwick tree can also count inversions in O(n log n). The ordered set is the shortest to write.
+
 ## Keep in mind
 - use `less_equal`. With `less` repeated elements are lost and the count is wrong.
 - equal elements are not an inversion

@@ -75,6 +75,8 @@ Length is 3. But 1 3 7 isn't a real subsequence (1 comes at the end). **Only the
 
 `lower_bound` is for strictly increasing. For non-decreasing use `upper_bound`, so that equal elements are pushed.
 
+[Lecture for the O(nlogn) way](https://www.youtube.com/watch?v=on2hvxBXJH4)
+
 ## Printing it
 Store for each i which index it came from, and walk back from the best one. Full code: [Longest Increasing Subsequence](../../../Questions/Longest-Increasing-Subsequence.md).
 

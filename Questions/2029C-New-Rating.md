@@ -18,6 +18,7 @@ n<=3e5
 ## How to identify
 - greedy for which part to skip didn't work, so go for dp
 - the array is cut in 3 parts (normal, skipped, normal), so the part we are in can be the state
+- you wrote in your code: similar to the Rabbits dp question
 
 ## Full logic
 1. Let `func(x,a)` give the rating after one contest.

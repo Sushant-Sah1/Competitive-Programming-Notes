@@ -39,6 +39,9 @@ m<=5e5, t<=1e5
 ## What went wrong
 Used one dp for both the root and the child. The root has c, but a child gives c+2, so they need different arrays.
 
+## Keep in mind
+**Technique to remember:** can we use something already made to create something else? Here two groups of children are joined to make a bigger group. It is the same thinking as in [constructive algorithms](../Topics/Greedy/Constructive/Theory.md).
+
 ## Editorial
 [Tutorial](https://codeforces.com/blog/entry/144148): the same formula. It also makes the list of divisors of all the numbers first, for O(M log M).
 

@@ -58,3 +58,36 @@ class Solution {
 };
 ```
 </details>
+
+<details><summary><b>Code</b> (one pass with 2 states)</summary>
+
+```cpp
+class Solution {
+  public:
+    int longestBitonicSequence(int n, vector<int> &nums) {
+        vector<vector<int>>dp(n,vector<int>(2,1));   // 0 = increasing, 1 = decreasing
+        int ans=0;
+        for(int i=1;i<n;i++){
+            int dec=0,inc=0;
+            for(int j=0;j<i;j++){
+                if(nums[i]>nums[j]){
+                    inc=max(inc,dp[j][0]);
+                }else if(nums[i]<nums[j]){
+                    if(dp[j][0]>1){
+                        dec=max(dec,dp[j][0]);
+                    }
+                    if(dp[j][1]>2){
+                        dec=max(dec,dp[j][1]);
+                    }
+                }
+            }
+            dp[i]={inc+1,dec+1};
+            if(dec>0){
+               ans=max(ans,dec+1);
+            }
+        }
+        return ans;
+    }
+};
+```
+</details>

@@ -38,3 +38,23 @@ public:
 };
 ```
 </details>
+
+<details><summary><b>Code</b> (less space, from the last day)</summary>
+
+```cpp
+class Solution {
+public:
+    int maxProfit(vector<int>& prices, int fee) {
+        int n=prices.size();
+        vector<int>dp(2,0);
+        for(int i=n-1;i>=0;i--){
+            vector<int>cur(2,0);
+            cur[0]=max(-prices[i]+dp[1],dp[0]);
+            cur[1]=max(prices[i]-fee+dp[0],dp[1]);
+            dp=cur;
+        }
+        return dp[0];
+    }
+};
+```
+</details>

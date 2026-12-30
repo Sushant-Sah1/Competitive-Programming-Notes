@@ -25,6 +25,8 @@ n<=2e5
 
     ![colour by parity, remove leaves first](../images/2154D-1.png)
 
+    This works because a tree has no odd cycle. In a graph with an **odd cycle**, the same node can be reached in both even and odd steps.
+
 4. The dfs is from n, so we have the distance d from n and not from 1. If dist(1,n) is even, both have the same parity for every node, otherwise the opposite. That is `tr`.
 5. After every `2` add a `1`, because two `2` can't be together.
 6. So each node uses at most 3 instructions: 1, 2, 1. Total <=3(n-1).
