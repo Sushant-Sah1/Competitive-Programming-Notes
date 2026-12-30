@@ -23,7 +23,7 @@
 | [greedy](Topics/Greedy/Greedy/Theory.md) | priority queue | bipartite |
 | [dp](Topics/DP/Basics/Theory.md) | segment tree | cycle detection |
 | 2 pointers, sliding window | | topological sort |
-| recursion | | [diameter](Topics/Trees/Diameter/Theory.md) |
+| recursion, [divide and conquer](Topics/Problem-Solving/Divide-and-Conquer/Theory.md) | | [diameter](Topics/Trees/Diameter/Theory.md) |
 | [combinatorics](Topics/Maths/Combinatorics/Theory.md), number theory | | [lowest common ancestor](Topics/Trees/LCA/Theory.md) |
 | [bitwise](Topics/Bitwise/Basics/Theory.md) | | |
 

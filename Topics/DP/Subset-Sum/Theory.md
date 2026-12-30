@@ -45,7 +45,6 @@ If n*C is too big, use [Bitset](../Bitset/Theory.md), it is about 64 times faste
 ## What to look for
 - "divide into two groups": if one group has sum s, the other has total-s. So only one group has to be made.
 - "as close as possible to some value": find all the possible sums, then pick the closest one
-- a fixed number of things (k zeros, n-k ones) to be given to blocks: block sizes are the items
 - "count must be a multiple of m": keep only the remainder, dp has just m places, and j becomes `(j+x)%m`
 
 ## Ideas and their questions

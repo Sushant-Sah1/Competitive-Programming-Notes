@@ -22,6 +22,7 @@ images/                       named by question or topic, like 2285D-1.png
 Copy the shape of `Topics/DP/Bitset/Theory.md`. Write it for someone who knows nothing about it.
 - what it is, how to think of it, clean template, **a small use case with real numbers and the result**, keep in mind, what to look for.
 - Not every topic needs all of these. Leave out what has nothing to say.
+- Template, Keep in mind and What to look for are general and basic. Only what is very specific to one question goes in that question's file.
 - If the owner has nothing on a subtopic, don't make the page. They add it when they reach it. Asking for it ("add theory of ...") counts as reaching it.
 
 ## Writing Questions.md
@@ -39,12 +40,14 @@ Copy the shape of `Questions/2138C-Maple-and-Tree-Beauty.md`. The script reads t
 5. Editorial in your own words with a link, never copied
 6. Code inside `<details>`
 - "What went wrong" comes from the old notes or from comparing failed and accepted submissions. Never invent it.
+- What went wrong is kept only if the lesson helps in other questions too.
 - Simple words, short lines.
 
 ## Images
 - Put an image **right under the step or line it explains**, in Theory, Questions or a question file. Never collect them at the end of the page.
 - Save it in `images/`, named by question or topic (`2285D-cut.jpg`, `dsu.png`). From `Questions/` the link is `![text](../images/name.png)`, from a topic page `![text](../../../images/name.png)`. Inside a numbered step, indent it by 4 spaces so the numbers go on.
-- The owner's own drawing comes first. If a photo has many steps, cut it into parts, put each part at its step, and keep a link to the full page.
+- Redraw rough sketches as clean diagrams with real numbers. The original photo is not needed then.
+- The owner's own drawing comes first. If a photo is kept and has many steps, cut it into parts, put each part at its step, and keep a link to the full page.
 - If there is no drawing and a picture really helps, draw a simple one with the same numbers as the example on the page.
 - No images from editorials, videos or other sites.
 

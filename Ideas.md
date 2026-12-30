@@ -8,7 +8,7 @@ Every idea and the questions which use it. Search this page with a word (xor, li
 
 **Bitwise Basics** ([Theory](Topics/Bitwise/Basics/Theory.md))
 
-- [Build the number bit by bit from the highest bit](Topics/Bitwise/Basics/Questions.md#build-the-number-bit-by-bit-from-the-highest-bit): Strange Test
+- [Build the number bit by bit from the highest bit](Topics/Bitwise/Basics/Questions.md#build-the-number-bit-by-bit-from-the-highest-bit): Strange Test, Learning Bitwise Operations
 - [Each allowed bit can be used at most n times](Topics/Bitwise/Basics/Questions.md#each-allowed-bit-can-be-used-at-most-n-times): Test Generator
 - [Use 0 and all bits on to tell AND, OR, XOR apart](Topics/Bitwise/Basics/Questions.md#use-0-and-all-bits-on-to-tell-and-or-xor-apart): Seek the Truth
 
@@ -293,3 +293,7 @@ Every idea and the questions which use it. Search this page with a word (xor, li
 - [Stop when it can't get better](Topics/Problem-Solving/Pruning/Questions.md#stop-when-it-cant-get-better): Problem about GCD
 - [Only two possible answers](Topics/Problem-Solving/Pruning/Questions.md#only-two-possible-answers): Maple and Tree Beauty (Easy and Hard)
 - [Loop over results, not items](Topics/Problem-Solving/Pruning/Questions.md#loop-over-results-not-items): Price Tags
+
+**Divide and Conquer** ([Theory](Topics/Problem-Solving/Divide-and-Conquer/Theory.md))
+
+- [Split by the highest bit, then ask the same question again](Topics/Problem-Solving/Divide-and-Conquer/Questions.md#split-by-the-highest-bit-then-ask-the-same-question-again): Learning Bitwise Operations

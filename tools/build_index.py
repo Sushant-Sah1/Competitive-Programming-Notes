@@ -18,7 +18,7 @@ ORDER = ["Basics", "OR", "XOR", "XOR-0-to-n", "Bitmasking",
          "Knapsack", "Subset-Sum", "Counting", "Bitset", "LIS", "LCS", "Matching", "Grid", "Stocks", "Previous-Info",
          "DFS", "BFS", "Diameter", "LCA", "Rerooting", "Observation",
          "Connected-Components", "DSU", "MST", "Dijkstra", "DP-on-Graphs", "Paths",
-         "Techniques", "Change-of-Representation", "Partition", "Pruning"]
+         "Techniques", "Change-of-Representation", "Partition", "Pruning", "Divide-and-Conquer"]
 place = lambda n, order: (order.index(n) if n in order else len(order), n)
 read = lambda f: f.read_text(encoding="utf-8")
 write = lambda f, t: f.write_text(t, encoding="utf-8", newline="\n")

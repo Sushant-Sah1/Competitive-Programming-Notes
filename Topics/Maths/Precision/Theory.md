@@ -39,7 +39,7 @@ bool cmp(pair<ll,ll>a,pair<ll,ll>b){
 Sometimes the number itself is too big to store, like 3*2^500. Store it in another form (odd part, number of 2s). And if it is already bigger than everything it will be compared with, the exact value isn't needed.
 
 ## What to look for
-- the condition has a division, or can be written as b[x]/b[y] > a[j]/a[i]
+- the condition has a division, or two ratios are compared
 - the values can grow without a limit, but only the comparison matters
 
 ## Ideas and their questions

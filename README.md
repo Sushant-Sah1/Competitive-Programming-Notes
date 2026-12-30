@@ -18,7 +18,7 @@ On the laptop: put the file in `images/` and write `![what it shows](../images/n
 ## Topics
 <!-- topics:start -->
 ### Bitwise
-- **Bitwise Basics**: [Theory](Topics/Bitwise/Basics/Theory.md) | [Questions](Topics/Bitwise/Basics/Questions.md) (3)
+- **Bitwise Basics**: [Theory](Topics/Bitwise/Basics/Theory.md) | [Questions](Topics/Bitwise/Basics/Questions.md) (4)
 - **OR**: [Theory](Topics/Bitwise/OR/Theory.md) | [Questions](Topics/Bitwise/OR/Questions.md) (3)
 - **XOR**: [Theory](Topics/Bitwise/XOR/Theory.md) | [Questions](Topics/Bitwise/XOR/Questions.md) (2)
 - **XOR From 0 To n**: [Theory](Topics/Bitwise/XOR-0-to-n/Theory.md) | [Questions](Topics/Bitwise/XOR-0-to-n/Questions.md) (1)
@@ -89,6 +89,7 @@ On the laptop: put the file in `images/` and write `![what it shows](../images/n
 - **Change of Representation**: [Theory](Topics/Problem-Solving/Change-of-Representation/Theory.md) | [Questions](Topics/Problem-Solving/Change-of-Representation/Questions.md) (3)
 - **Partition Problems**: [Theory](Topics/Problem-Solving/Partition/Theory.md) | [Questions](Topics/Problem-Solving/Partition/Questions.md) (4)
 - **Pruning Cases**: [Theory](Topics/Problem-Solving/Pruning/Theory.md) | [Questions](Topics/Problem-Solving/Pruning/Questions.md) (5)
+- **Divide and Conquer**: [Theory](Topics/Problem-Solving/Divide-and-Conquer/Theory.md) | [Questions](Topics/Problem-Solving/Divide-and-Conquer/Questions.md) (1)
 <!-- topics:end -->
 
 ## Questions
@@ -99,6 +100,7 @@ On the laptop: put the file in `images/` and write `![what it shows](../images/n
 | [Even Modulo Pair](Questions/2164B-Even-Modulo-Pair.md) | 1000 | [Pruning Cases](Topics/Problem-Solving/Pruning/Questions.md) |
 | [Predominant Frequency Division](Questions/2242B-Predominant-Frequency-Division.md) | 1000 | [Greedy](Topics/Greedy/Greedy/Questions.md), [Change of Representation](Topics/Problem-Solving/Change-of-Representation/Questions.md), [Partition Problems](Topics/Problem-Solving/Partition/Questions.md) |
 | [Stepan and Permutation](Questions/2244C-Stepan-and-Permutation.md) | 1100 | [GCD](Topics/Maths/GCD/Questions.md) |
+| [Learning Bitwise Operations](Questions/2301C-Learning-Bitwise-Operations.md) | 1300 | [Bitwise Basics](Topics/Bitwise/Basics/Questions.md), [Divide and Conquer](Topics/Problem-Solving/Divide-and-Conquer/Questions.md) |
 | [Precision Alignment](Questions/2275D-Precision-Alignment.md) | 1300 | [Binary Search](Topics/Binary-Search/On-Answer/Questions.md) |
 | [Rank Subsequence](Questions/2249A-Rank-Subsequence.md) | 1300 | [Subsequences](Topics/Subarrays/Subsequences/Questions.md), [DP Basics](Topics/DP/Basics/Questions.md) |
 | [Unstable Elements](Questions/2242C-Unstable-Elements.md) | 1300 | [Problem Solving Techniques](Topics/Problem-Solving/Techniques/Questions.md) |

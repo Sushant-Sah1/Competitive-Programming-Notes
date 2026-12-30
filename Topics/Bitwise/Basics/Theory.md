@@ -67,12 +67,13 @@ cout<<endl;
 ## What to look for
 - see the cases **bit by bit**, for each bit there are only 4 cases: 0 0, 0 1, 1 0, 1 1
 - two values are being compared, or something has to be max/min: start from the **highest bit**
+- choose a group so that its OR, AND or XOR is the smallest or biggest: split into has and not has by the highest bit, see [divide and conquer](../../Problem-Solving/Divide-and-Conquer/Theory.md)
 - `a&m==a` in a question means "only use the bits of m"
 - values up to 1e18 still have only 60 bits, so going over the bits is almost free
 
 ## Ideas and their questions
 <!-- ideas:start -->
-- [Build the number bit by bit from the highest bit](Questions.md#build-the-number-bit-by-bit-from-the-highest-bit): Strange Test
+- [Build the number bit by bit from the highest bit](Questions.md#build-the-number-bit-by-bit-from-the-highest-bit): Strange Test, Learning Bitwise Operations
 - [Each allowed bit can be used at most n times](Questions.md#each-allowed-bit-can-be-used-at-most-n-times): Test Generator
 - [Use 0 and all bits on to tell AND, OR, XOR apart](Questions.md#use-0-and-all-bits-on-to-tell-and-or-xor-apart): Seek the Truth
 <!-- ideas:end -->

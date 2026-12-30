@@ -3,7 +3,7 @@
 [Theory](Theory.md) | [Home](../../../README.md)
 
 <!-- ideas:start -->
-- [Build the number bit by bit from the highest bit](#build-the-number-bit-by-bit-from-the-highest-bit): Strange Test
+- [Build the number bit by bit from the highest bit](#build-the-number-bit-by-bit-from-the-highest-bit): Strange Test, Learning Bitwise Operations
 - [Each allowed bit can be used at most n times](#each-allowed-bit-can-be-used-at-most-n-times): Test Generator
 - [Use 0 and all bits on to tell AND, OR, XOR apart](#use-0-and-all-bits-on-to-tell-and-or-xor-apart): Seek the Truth
 <!-- ideas:end -->
@@ -17,6 +17,12 @@
 - where A has 1 and b has 0, put 1. A already has that bit so OR does not change, and B is now bigger than b, so stop
 
 [Open the question](../../../Questions/1632C-Strange-Test.md)
+
+### Learning Bitwise Operations
+- penalty is OR-AND of k chosen numbers. A bit is in it only when some of them have it and some don't
+- 2^x is bigger than all the lower bits together, so remove the highest bit whenever at least k numbers are the same in it
+
+[Open the question](../../../Questions/2301C-Learning-Bitwise-Operations.md)
 
 ## Each allowed bit can be used at most n times
 **Idea:** if `a&m==a` then a can only use the bits of m, once each. With n numbers each bit of m can be used 0 to n times. Fill from the highest bit, taking as many as possible.

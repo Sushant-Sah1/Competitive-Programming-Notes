@@ -46,10 +46,10 @@ If the question is from a contest that is still running, stop and say so. It can
 2. **Check their logic.** If something is wrong, tell them with a small example that breaks it. Don't write a wrong idea as if it is right, and don't silently replace it with yours.
 3. **Write `Questions/<id>-<Short-Name>.md`** in the shape below. The Full logic must be complete, so that it can be understood without opening any other page. Use their approach, polished in simple words.
 4. **Put it on its topic pages.** For each topic it uses, add an entry in `Topics/<Topic>/<Subtopic>/Questions.md` with only that topic's part of the logic. Use an idea heading which is already there if it fits, else add a new one. Make a new subtopic only if they gave something to write in its `Theory.md`.
-5. **Photos:** save it in `images/` and put it right under the step it explains. If you can see the photo but don't have it as a file, don't write an image link, since it would be broken. Tell them under which line to paste it (README shows how to do it on GitHub).
+5. **Photos:** put the image right under the step it explains, saved in `images/`. Redraw rough sketches as clean diagrams with real numbers. The original photo is not needed then. If a photo is kept as it is, follow the rest of this step. If you can see the photo but don't have it as a file, don't write an image link, since it would be broken. Tell them under which line to paste it (README shows how to do it on GitHub).
 6. **To do:** if it was in `TODO.md`, remove its row.
 
-"What went wrong" and "Keep in mind" only if they said it, or if their failed and accepted code show it. Otherwise leave the section out.
+"What went wrong" and "Keep in mind" only if they said it, or if their failed and accepted code show it. Otherwise leave the section out. What went wrong is kept only if the lesson helps in other questions too.
 
 ## 4. Add an idea, theory or template
 
@@ -57,7 +57,7 @@ If the question is from a contest that is still running, stop and say so. It can
 
 **An idea** goes in `Topics/<Topic>/<Subtopic>/Questions.md` as `## idea name`, then `**Idea:**` with one or two lines on what it is and when it works. Name it by what it says ("OR never makes a number smaller"), so it can be found in `Ideas.md`. If it came from a question in the notes, add that question under it. Without any question it is fine too, the index shows "no question yet".
 
-**Theory** goes in `Theory.md`. Write it from zero, for someone who knows nothing about it: what it is, how to think of it, why it works, a small example with real numbers, what to look for. Look at `Topics/DP/Bitset/Theory.md` for how full it should be. A single fact or proof is only a small section on the page which is already there, not a page of its own.
+**Theory** goes in `Theory.md`. Write it from zero, for someone who knows nothing about it: what it is, how to think of it, why it works, a small example with real numbers, what to look for. Look at `Topics/DP/Bitset/Theory.md` for how full it should be. A single fact or proof is only a small section on the page which is already there, not a page of its own. Template, Keep in mind and What to look for are general and basic. Only what is very specific to one question goes in that question's file.
 
 **A template** goes inside `Theory.md`, never in a separate folder: the clean code with its TC, how to use it, and a small use case with input and result. Start from their code. Compile it and compare it with a brute force. If there is already a template for the same thing, improve that one and don't keep two.
 
@@ -102,7 +102,7 @@ Short, they may be on the phone: what was added or changed, the link to the page
 
 ## Shapes
 
-The question file. The second line must stay in this form, the script reads it. Rating is `-` if there is none. Status is like `solved`, `solved after contest` or `not submitted`.
+The question file. The second line must stay in this form, the script reads it. The script fills the "Used in" list between the two `used` lines, so keep them under the main box. Rating is `-` if there is none. Status is like `solved`, `solved after contest` or `not submitted`.
 
 ````markdown
 # Reverse Partition
@@ -110,6 +110,9 @@ The question file. The second line must stay in this form, the script reads it. 
 
 > [!IMPORTANT]
 > **Main object:** what this question teaches, in one or two lines.
+
+<!-- used:start -->
+<!-- used:end -->
 
 ## Statement
 Simple words, with constraints.

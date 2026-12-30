@@ -31,7 +31,7 @@ Way 1 is mostly for the **number** of subarrays, way 2 is mostly for a **total v
 Count the opposite and subtract it from the total. Good when "at least one" is asked.
 
 ## 4. Divide and conquer
-Cut in the middle, solve both halves, and add the ones which cross the middle.
+[Theory](../../Problem-Solving/Divide-and-Conquer/Theory.md). Cut in the middle, solve both halves, and add the ones which cross the middle.
 
 ## Segments with walls
 If some neighbouring pairs can't be together, they are walls. A segment of length len has `len*(len+1)/2` subarrays, or `len*(len-1)/2` with size at least 2.
