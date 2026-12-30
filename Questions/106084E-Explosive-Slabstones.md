@@ -17,6 +17,9 @@ n, m<=500
 ## Full logic
 1. To take one slab out of the rectangle we need one empty cell outside. All the slabs on the path between them shift by one step towards the empty cell. So the empty place comes inside the rectangle, and all the slabs of that path were moved.
 2. The cost of a path = the biggest index on it. We want the least such cost for each empty cell.
+
+    ![the first sample](../images/106084E-1.png)
+
 3. **Dijkstra:** start from all the cells of the rectangle with cost 0. Going to a next cell: cost = max(cost,slab of that cell). The first time a cell is taken from the priority queue with a smaller value, it is final, as max never decreases along a path.
 4. Take the costs of all the empty cells outside and sort them. We need `req` of them = the number of slabs in the rectangle.
 5. If there are fewer than req empty cells: -1.

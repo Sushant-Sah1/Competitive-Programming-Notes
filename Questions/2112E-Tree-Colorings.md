@@ -21,6 +21,9 @@ m<=5e5, t<=1e5
 1. If a node is blue, its whole subtree must be blue, since it is cut from the root by it. The same for yellow. A green node puts no condition on its children.
 2. Let c(v) = colourings of the subtree of v when v is green. A child u can be green (c(u) ways), all blue (1), or all yellow (1). So the child gives **c(u)+2**.
 3. Children are independent: c(v) = product of (c(u)+2).
+
+    ![each leaf child gives 3 ways](../images/2112E-1.png)
+
 4. A single node has c=1. So every child gives an odd number, and the product is always odd. **Even m: -1.**
 5. **dp over m,** two arrays:
     - dp[i] = least nodes of a tree with c=i (the root is counted)

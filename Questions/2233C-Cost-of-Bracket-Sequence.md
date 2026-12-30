@@ -21,6 +21,9 @@ n<=5000
 4. So the position of the first unmatched `(` is important:
     - **before it:** remove the matched `(`. There is no free `(` on the left, so the pair is really lost.
     - **after it:** remove the matched `)`. All the unmatched `)` are on the left of it, so nobody can take its place.
+
+    ![the free one takes the place](../images/2233C-1.png)
+
 5. Each such removal reduces the cost by 2. Go from left to right till k are used.
 
 **Example:** `((())`, k=1. The first `(` is unmatched. So remove a `)`: `((()`, cost 2. Removing a `(` gives `(())` with cost 4, no change.

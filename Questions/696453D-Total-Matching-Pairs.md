@@ -17,6 +17,9 @@ n<=1e5
 ## Full logic
 1. Take one pair (i,j) with a[i]==a[j]. A window contains both if it starts at or before i, and ends at or after j.
 2. Starts: i+1 choices. Ends: n-j choices. So it is in **(i+1)*(n-j)** windows (0 indexed).
+
+    ![one pair in 1 2 1 1](../images/696453D-1.png)
+
 3. Trying all the pairs is n^2. For a fixed j, all the earlier i with the same value are multiplied with the same (n-j). So we only need the **sum of (i+1)** for this value.
 4. Keep this sum in a map: `ans+=mp[a[j]]*(n-j)` and then `mp[a[j]]+=(j+1)`.
 

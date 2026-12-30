@@ -17,6 +17,8 @@ Don't go subarray by subarray. **Fix an element or a pair, and count the subarra
 
 Element i (0 indexed): (i+1) choices for l and (n-i) for r, so `(i+1)*(n-i)`.
 
+![choices on the left and on the right](../../../images/contribution.png)
+
 A pair i<j: `(i+1)*(n-j)`.
 
 **Use case:** sum of all the subarrays of 1 2 3: 1*(1*3)+2*(2*2)+3*(3*1) = 3+8+9 = 20.
@@ -29,6 +31,8 @@ Cut in the middle, solve both halves, and add the ones which cross the middle.
 
 ## Segments with walls
 If some neighbouring pairs can't be together, they are walls. A segment of length len has `len*(len+1)/2` subarrays, or `len*(len-1)/2` with size at least 2.
+
+![a wall cuts the array](../../../images/walls.png)
 
 ## Ideas and their questions
 <!-- ideas:start -->

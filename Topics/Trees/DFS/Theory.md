@@ -59,6 +59,8 @@ ll dfs(vector<vector<ll>>&adj,vector<ll>&sz,ll cur,ll par){
 ```
 For the tree 1-2, 1-3, 3-4, 3-5 with root 1:
 
+![subtree sizes](../../../images/tree-sizes.png)
+
 | node | from children | size |
 |---|---|---|
 | 2, 4, 5 | | 1 |

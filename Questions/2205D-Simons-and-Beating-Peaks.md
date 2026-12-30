@@ -23,6 +23,9 @@ n<=5e5
 1. No peak at the end means the array is `\`, `/` or `\/`. In all of them there is one lowest point, the valley.
 2. A peak removes its neighbour, never itself. So a bigger element eats the smaller ones next to it.
 3. Let a[i] be the final valley. On its left the array must go down till a[i]. So from i going left, only the ones which are bigger than everything between them and i can stay. The others are removed.
+
+    ![valley 2 in 4 1 3 2 5](../images/2205D-1.png)
+
 4. **Stack:** go from left to right. Before adding a[i], pop all the smaller ones. What is left in the stack are exactly the elements which stay on the left of i.
     - removed on the left = i - (stack size)
 5. Popping is safe for the next elements also: a[i] is bigger and closer to them than the popped ones.

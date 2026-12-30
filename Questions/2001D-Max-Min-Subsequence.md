@@ -19,6 +19,9 @@ n<=3e5
 1. The longest one has every different value once.
 2. For the next place, we can take any unused value after the last taken index `cur`. But if we jump past the **last occurrence** of some unused value, that value is lost for ever.
 3. So the window is from cur+1 to the smallest last occurrence of all the unused values. Any element in it is safe.
+
+    ![window for the first pick](../images/2001D-1.png)
+
 4. Inside the window: odd places take the **max**, even places take the **min**. If the same value is there many times, take the **leftmost** one, as it leaves more for later.
 5. After taking it, mark the value as used. Move the limit to the next unused value (`v` is sorted by last occurrence, `m` points at the current one).
 6. **Fast:** two priority queues, one for the max and one for the min. Elements enter when the window grows. Remove from the top if the value is already used or the index is <=cur (lazy deletion).

@@ -37,6 +37,8 @@ for(ll i=2;i<=1e6;i++){
 ```
 **Use case:** till 10. 2 removes 4 6 8 10, 3 removes 6 9. Left: 2 3 5 7.
 
+![numbers left after 2 and 3](../../../images/sieve.png)
+
 TC is about N log log N. Do it once in main and not in every test.
 
 ## Prime factorisation

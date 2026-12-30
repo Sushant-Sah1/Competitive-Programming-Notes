@@ -21,6 +21,9 @@ sum of n<=2e5
     - below edge 1: after crossing 1, edge 2 blocks
     - above edge 1: while coming back, edge 2 blocks
 3. The same for 3, 4... So for a cost of at least c, the labels 1 to c are all on one path from the root, and each new label is above all the earlier ones or below all of them. Like root | 4 1 2 3 | leaf.
+
+    ![labels 4 1 2 3 on one path](../images/106179E-1.png)
+
 4. Number of such orders: 1 has one way, and every next label has 2 ways. So **2^(c-1)**.
 5. **Choosing the c edges:** if we choose from every leaf's path, two leaves share the common part and it is counted twice. So fix the **lowest** chosen edge. If it has d edges above it, the other c-1 are chosen from those d: `dC(c-1)`. Every set has exactly one lowest edge, so nothing is counted twice.
 6. The other n-1-c edges get the remaining labels in any order: (n-1-c)!.

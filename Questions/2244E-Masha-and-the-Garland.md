@@ -19,6 +19,9 @@ n, q<=2e5
 2. Flipping a subsegment also flips its fz.
 3. Now it is: blocks of equal values, make everything the same. Flipping one **inner** block joins it with both its neighbours, so 2 blocks less in one operation.
 4. With grs blocks, the least number of operations is **grs/2**.
+
+    ![blocks of the example](../images/2244E-1.png)
+
 5. Number of blocks in l..r = 1 + number of changes inside. Keep a prefix count of changes: `pref[r]-pref[l]+1`.
 
 **Example:** 00110, the pattern is 01010. fz = 0 1 1 0 0. 3 blocks, 3/2 = 1 operation.

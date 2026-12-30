@@ -22,6 +22,9 @@ n<=2e5
 2. If all the x are multiples of the same number, then these two share a factor. So the window is good, and the `_` can be anything.
 3. The x places are 2/3 of the array. Even numbers are only 1/2. So use more: first the evens, then the **odd multiples of 3** (1/6 of the numbers). 1/2+1/6 = 2/3, just enough.
 4. Everything else (1, 5, 7, 11...) goes in the `_`.
+
+    ![the pattern for n=9](../images/2171E-1.png)
+
 5. Bad windows can only be where the evens change to the multiples of 3, and at the end. So only a few, less than 6.
 
 **In the code:** `mtw` = evens, `mth` = odd multiples of 3. Take two at a time and put them at indices 1,2 then 4,5 ... Then the unused ones fill the empty places.

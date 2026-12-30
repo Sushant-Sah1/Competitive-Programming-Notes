@@ -15,6 +15,8 @@ Each day we either do it or skip the day.
 - holding = max(was holding, was not holding - price)
 - not holding = max(was not holding, was holding + price)
 
+![the two states](../../../images/stock-states.png)
+
 ## Template
 ```cpp
 int maxProfit(vector<int>& prices) {

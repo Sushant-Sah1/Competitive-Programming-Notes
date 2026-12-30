@@ -19,6 +19,9 @@ n<=1000
 2. **Deadline of a planet:** the route to it must be boarded at time <=e, so it is reached at time <=e+1.
 3. But its children also have deadlines. If a child must be reached at time t, this one must be reached at time t-1 or before.
 4. So deadline = min(e+1, min over the children(deadline-1)). One dfs from the leaves.
+
+    ![deadlines in the first sample](../images/106185E-1.png)
+
 5. Sort by deadline. The planet at place i is reached at time i, so i<=deadline is needed for all.
 6. The parent always has a smaller deadline than the child, so it always comes before it. The order is valid.
 

@@ -23,6 +23,9 @@ n<=2e5
     - q3: x small, y big
     - q4: x big, y big
 4. Pair q1 with q4 and q2 with q3. Then in each pair x has one small and one big, and also y.
+
+    ![opposite quarters](../images/2122C-1.png)
+
 5. The sizes match: q1+q3=n/2 (x small) and q3+q4=n/2 (y big), so q1=q4. In the same way q2=q3.
 6. Dividing by the middle value and not by the rank can give groups of different sizes. By rank (index after sorting) also handles equal values.
 

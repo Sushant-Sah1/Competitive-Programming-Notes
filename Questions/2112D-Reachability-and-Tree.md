@@ -27,6 +27,9 @@ n<=2e5
     - the neighbour a, which points to mid, has all its edges going out
     - the neighbour b, which gets from mid, has all its edges coming in
     - from there alternate in both sides, so no other path of length 2 is made
+
+    ![one node of degree 2 in the middle](../images/2112D-1.png)
+
 7. In the code `in[i]` has the nodes to which i points. `tr` tells if cur is the type with all edges coming in.
 
 **Example:** edges 1-2, 2-4, 1-3, 3-5. mid=1: 3→1→2, 3→5, 4→2. Pairs: 4 edges and (3,2) = 5.

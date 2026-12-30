@@ -19,4 +19,6 @@ for(int i=1;i<=n;i++){
 ```
 **Use case:** n=6, edges 1-2, 2-3, 4-5. dfs from 1 covers 1 2 3, from 4 covers 4 5, from 6 covers 6. So 3 components.
 
+![three components](../../../images/graph-components.png)
+
 If edges are added one by one and we ask in between, use [DSU](../DSU/Theory.md).

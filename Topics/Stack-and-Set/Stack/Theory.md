@@ -11,6 +11,9 @@ Used when we need to look at the previous elements and the coming ones together,
 For each element, find the closest bigger one on its right.
 
 **Thinking:** go from right to left. If a new element is bigger than the ones in the stack, those are useless for everybody on the left, because the new one is closer and bigger. So pop them.
+
+![next greater of each bar](../../../images/next-greater.png)
+
 ```cpp
 stack<ll>st;
 vector<ll>ans(n,-1);

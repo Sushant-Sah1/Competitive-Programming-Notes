@@ -25,6 +25,8 @@ void bfs(vector<vector<ll>>&adj,vector<bool>&vis,ll cur){
 ```
 **Use case:** edges 1-2, 1-3, 2-4, 3-4, 4-5. From 1 the order is 1, 2, 3, 4, 5. 4 is pushed only once (by 2), as it is marked before 3 looks at it.
 
+![nodes by distance](../../../images/graph-bfs.png)
+
 ## Keep in mind
 - mark `vis` when **pushing**, not when taking out. Otherwise the same node is pushed many times.
 - with weights use [Dijkstra](../Dijkstra/Theory.md)

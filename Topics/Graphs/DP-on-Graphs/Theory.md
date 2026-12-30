@@ -21,6 +21,8 @@ for(int i=1;i<=n;i++){
 ```
 **Use case:** longest path from 1, edges 1→2, 1→3, 2→3, 3→4. dp[1]=0. From 1: dp[2]=1, dp[3]=1. From 2: dp[3]=2. From 3: dp[4]=3.
 
+![dp on the example](../../../images/dag.png)
+
 ## Keep in mind
 - trying all the paths with a dfs is exponential. dp keeps only the best value of each node.
 - with cycles there is no order, so dp doesn't work directly

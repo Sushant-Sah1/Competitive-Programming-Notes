@@ -37,6 +37,8 @@ Call: `ll ans=0; treediameter(adj,1,-1,ans);`
 
 **Use case:** 1-2, 2-3, 2-4, 4-5 with root 1.
 
+![the longest path](../../../images/tree-diameter.png)
+
 | node | m1, m2 | ans | returns |
 |---|---|---|---|
 | 3 | 0, 0 | 0 | 1 |

@@ -37,6 +37,8 @@ Think of dp as a row of bits. Bit j-v goes to place j, **for all j together**. T
 - `dp`: all the sums when we don't take it
 - so `dp|(dp<<v)` is both
 
+![all sums move together](../../../images/bitset-shift.png)
+
 So the complete inner loop becomes one line.
 
 ## Template

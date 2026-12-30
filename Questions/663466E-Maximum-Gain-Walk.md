@@ -17,6 +17,9 @@
 
 ## Full logic
 1. Root the tree at s. The walk goes in some subtrees and comes back, and in the last one it doesn't have to come back.
+
+    ![go and come back, or only go](../images/663466E-1.png)
+
 2. For each node return:
     - **twr:** best if we come back to the parent. The edge is paid twice.
     - **owr:** best if we end somewhere inside. The edge is paid once.

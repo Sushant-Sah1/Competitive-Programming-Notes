@@ -22,6 +22,9 @@ n<=1e5
 4. But only 1 way if:
     - a[i]==b[i], a cycle with one element
     - any c in the cycle is already known
+
+    ![the cycles of the example](../images/696453E-1.png)
+
 5. **Finding the cycles:** connect a[i] and b[i] with DSU. Each component of values is a cycle.
 6. Answer = 2^(components with size more than 1 and without a known value).
 

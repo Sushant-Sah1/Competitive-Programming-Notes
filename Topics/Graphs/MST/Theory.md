@@ -25,6 +25,8 @@ ll kruskal(ll n,vector<vector<ll>>&edges){   // {weight,u,v}
 
 **Use case:** edges (weight,u,v): (1,1,2) (2,2,3) (3,1,3) (4,3,4).
 
+![edges taken by Kruskal](../../../images/mst.png)
+
 | edge | groups before | taken? |
 |---|---|---|
 | 1: 1-2 | {1} {2} {3} {4} | yes |

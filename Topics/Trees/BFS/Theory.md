@@ -50,6 +50,8 @@ vector<vector<ll>> bfs(vector<vector<ll>>&adj,ll root){
 ```
 **Use case:** 1-2, 1-3, 3-4, 3-5 with root 1.
 
+![the tree level by level](../../../images/tree-levels.png)
+
 | level | v[level] |
 |---|---|
 | 0 | 1 |

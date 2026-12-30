@@ -14,6 +14,8 @@ To add a[i] at the end, we only need to know the **last element** of the old sub
 
 We need to check all the smaller ones. A much smaller element can have a longer subsequence than one which is just smaller.
 
+![dp of each element](../../../images/lis.png)
+
 ## O(n^2)
 Here a map stores value -> best length, so the loop stops when values become >=i.
 ```cpp

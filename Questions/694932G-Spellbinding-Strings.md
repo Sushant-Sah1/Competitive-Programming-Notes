@@ -19,6 +19,9 @@ n<=1e5
 1. At place i, a[i] and b[i] must become the same letter. So they have to be connected by spells.
 2. Make an edge a[i]-b[i] for each place.
 3. If (a,b) and (a,c) are there then b can already become c, so (b,c) is not needed. It would only make a cycle.
+
+    ![the third edge makes a cycle](../images/694932G-1.png)
+
 4. So keep edges only without a cycle: that is a **spanning tree** of each component. All the costs are equal, so any one works.
 5. With DSU: if both letters are already in the same component skip it, otherwise join them and save the pair.
 

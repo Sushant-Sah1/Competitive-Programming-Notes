@@ -22,6 +22,9 @@ n<=2e5
 3. **Is the cat on this node?** We can't know exactly where it is, but after mc moves it can only be at a node whose distance from 1 has the same parity as mc.
     - different parity: it surely isn't here, destroy it
     - same parity: it may be here. Do one more `1`, now the parity is different, and destroy it
+
+    ![colour by parity, remove leaves first](../images/2154D-1.png)
+
 4. The dfs is from n, so we have the distance d from n and not from 1. If dist(1,n) is even, both have the same parity for every node, otherwise the opposite. That is `tr`.
 5. After every `2` add a `1`, because two `2` can't be together.
 6. So each node uses at most 3 instructions: 1, 2, 1. Total <=3(n-1).

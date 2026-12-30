@@ -63,6 +63,9 @@ int longestCommonSubsequence(string text1, string text2) {
 
 ## Print the LCS
 Store the direction of each cell, and walk back from (n,m).
+
+![walking back in the table](../../../images/lcs-walk.png)
+
 ```cpp
 string findLCS(int n, int m,string &s1, string &s2){
     vector<vector<int>>dpb(n+1,vector<int>(m+1,-1)),dp(n+1,vector<int>(m+1,0));

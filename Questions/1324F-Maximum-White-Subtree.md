@@ -27,6 +27,9 @@ n<=2e5
     - ans[cur] = own + sum of thisval of the children (t) + pval
     - for a child i, the "parent's side" is everything of cur **except the child i itself**: max(0,pval+own+t-thisval[i])
 6. Subtracting thisval[i] is the main step. Without it the child would count itself two times.
+
+    ![contribution of each child](../images/1324F-1.png)
+
 7. TC = O(n).
 
 **Example:** 1 is connected to 2, 3, 4. Only 3 is white.

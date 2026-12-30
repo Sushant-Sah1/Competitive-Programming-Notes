@@ -43,4 +43,6 @@ public:
 - p=5, q=2: at 5, cur is true and right is true. LCA = 5 itself.
 - p=6, q=1: at 5 only left is true. At 3 both sides are true. LCA = 3.
 
+![three cases of LCA](../../../images/tree-lca.png)
+
 One query costs O(n).

@@ -9,6 +9,8 @@ Move in a grid and find the best path or count the paths. dp[i][j] = answer to r
 - **only right and down:** we never come back to a cell. So dp works, a cell needs only above and left.
 - **all 4 directions:** we can come back to the same cell. Then it needs a visited array like graphs, a normal dp doesn't work.
 
+![from above and from the left](../../../images/grid-from.png)
+
 It can also be done from the end to the start, sometimes that is easier.
 
 ## Template

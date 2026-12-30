@@ -107,7 +107,7 @@ errors += [f"{p.parent.relative_to(ROOT).as_posix()}: no Theory.md" for p in ROO
            if not p.with_name("Theory.md").exists()]
 
 for f in ROOT.rglob("*.md"):                             # every link, heading link and image must exist
-    for link in re.findall(r"\]\(([^)]+)\)", re.sub(r"```.*?```", "", read(f), flags=re.S)):
+    for link in re.findall(r"\]\(([^)]+)\)", re.sub(r"```.*?```|`[^`\n]+`", "", read(f), flags=re.S)):
         if "://" in link:
             continue
         path, _, anchor = link.partition("#")

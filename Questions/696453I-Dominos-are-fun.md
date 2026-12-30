@@ -18,6 +18,9 @@ n, m<=100
 1. h=k horizontal, v=n*m/2-k vertical. Two horizontal ones make a 2x2 square, and also two vertical ones.
 2. **n and m both even:** the board is made of 2x2 squares. So it needs h even and v even.
 3. **n is odd (m is even):** in a column, vertical ones cover an even number of cells, so one full row must be horizontal: m/2 of them. Use h-m/2, then the remaining board is even x even. Again h and v must be even.
+
+    ![squares and one full row](../images/696453I-1.png)
+
 4. **m is odd (n is even):** the same with one full column of vertical ones: v-n/2.
 5. If h (or v) is not enough for that row (column): No.
 

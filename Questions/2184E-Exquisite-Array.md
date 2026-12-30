@@ -22,6 +22,9 @@ n<=1e5
 4. Going from k to k+1, the pairs with difference exactly k become walls. Each one cuts one segment [be,en) at y in two parts:
     - remove the count of the old segment
     - add the counts of [be,y) and [y,en)
+
+    ![walls for each k](../images/2184E-1.png)
+
 5. **Find the segment:** keep all the walls in an ordered set with 0 and n. After inserting y, the ones just before and after it are be and en.
 6. The pairs are in a priority queue by difference, so each one is used once. TC = O(n log n).
 

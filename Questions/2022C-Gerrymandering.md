@@ -27,6 +27,8 @@ n<=1e5
 ```
 X is filled till column i, O means this row is filled only till column i-1.
 
+![the 3 shapes, blue is filled](../images/2022C-1.png)
+
 3. dp[i][shape] = max pieces won. dp[0][0]=0. For each piece check if it has at least 2 A.
 4. How to reach each shape:
     - **shape 0 from i-1:** the old end was shape 1 or 2, and one L fills the missing cell and column i

@@ -26,6 +26,9 @@ n<=2e5
 4. The d nodes of the longer branch:
     - its leaf is 2 (it is the bigger one now): all d are free, 2^d
     - its leaf is 1 (it is behind by 1): the next one must be 2 to cross the other, then the rest is free, 2^(d-1)
+
+    ![two branches, a=2 and b=4](../images/2117F-1.png)
+
 5. From the joining node to the root everything is free: 2^(n-a-b).
 6. Answer = (2^d+2^(d-1))*2^(n-a-b). If d=0: both choices of leaves give 1, so 2*2^(n-a-b).
 

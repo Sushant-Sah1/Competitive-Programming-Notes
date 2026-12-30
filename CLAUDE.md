@@ -37,8 +37,14 @@ Copy the shape of `Questions/2138C-Maple-and-Tree-Beauty.md`. The script reads t
 5. Editorial in your own words with a link, never copied
 6. Code inside `<details>`
 - "What went wrong" comes from the old notes or from comparing failed and accepted submissions. Never invent it.
-- Use the owner's own photos and drawings.
 - Simple words, short lines.
+
+## Images
+- Put an image **right under the step or line it explains**, in Theory, Questions or a question file. Never collect them at the end of the page.
+- Save it in `images/`, named by question or topic (`2285D-cut.jpg`, `dsu.png`). From `Questions/` the link is `![text](../images/name.png)`, from a topic page `![text](../../../images/name.png)`. Inside a numbered step, indent it by 4 spaces so the numbers go on.
+- The owner's own drawing comes first. If a photo has many steps, cut it into parts, put each part at its step, and keep a link to the full page.
+- If there is no drawing and a picture really helps, draw a simple one with the same numbers as the example on the page.
+- No images from editorials, videos or other sites.
 
 ## Only the owner's own work
 - The owner gives the content, you polish it. Anything in their cp folder can be used, including DSA. Don't add topics, algorithms or templates that are nowhere in their notes or code. Suggest it in chat instead.

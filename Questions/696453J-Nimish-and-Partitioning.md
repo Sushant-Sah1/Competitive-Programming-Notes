@@ -23,6 +23,9 @@ Tree with a value on each node. Delete at least 1 and at most k-1 edges such tha
 1. Let the tree be cut into m parts, each with XOR = x. Then XOR of the whole tree is x taken m times.
 2. **m is even:** the whole XOR is 0. And if the whole XOR is 0, then cut **any** one edge: the two parts have XOR p and q with p^q=0, so p=q. So the answer is YES. (k>=2, so 1 cut is always allowed)
 3. **m is odd (3,5,7...):** the whole XOR is x. Parts can be joined with their neighbours, and 3 parts joined give x again. So keep joining till only 3 parts are left. It means 2 cuts are enough, and they need k>=3.
+
+    ![three parts become one](../images/696453J-1.png)
+
 4. So for a non zero whole XOR: check if the tree can be cut into 3 parts, each having XOR = whole XOR (call it X).
 5. **How to check:** dfs from the root. Each node returns true if somewhere in its subtree (or itself) there is a subtree with XOR = X. After all the children are done, a[cur] becomes the XOR of its whole subtree. Then:
     - **2 or more children return true:** two separate subtrees can be cut, so YES

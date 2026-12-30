@@ -19,23 +19,33 @@ Cut the array into m parts so that each part has the same sum in a and in revers
 
 ## Full logic
 1. If the first part ends at i, then prefix sums of a and reversed a must be equal at i. Then the same for the next part, and so on. So **every cut must be at a place where both prefix sums are equal**, and any such places work.
+
+    ![equal prefix sums at the cuts](../images/2285D-cut.jpg)
+
 2. Let x be the number of places with equal prefix sums. The last index is always one, as both have the same total, and it is always the end of the last part.
 3. So pick the other m-1 cuts from x-1 places: `(x-1)C(m-1)`. If x<m the answer is 0.
+
+    ![choose m-1 from x-1](../images/2285D-count.jpg)
+
 4. Store the difference dif = prefix(a)-prefix(reversed a) at each index. Equal means dif=0. In a map keep for each difference the list of indexes where it is.
 5. **Query:** adding v at i also adds v in the reversed array at the mirror n-1-i. So dif changes only from the smaller one of these till just before the other. After both, it is the same again.
     - i is before its mirror: dif increases by v in this area
     - i is after its mirror: dif decreases by v in this area
     - i is the middle: nothing changes
+
+    ![the three cases of a query](../images/2285D-change.jpg)
+
 6. New x = x - (zeros in the area) + (places in the area with dif=-v, or dif=v for the second case).
 7. The lists are sorted, so counting in an area is 2 lower_bounds. TC = O((n+q) log n).
 
-**My pages**
+    ![lower bound on the lists](../images/2285D-lists.jpg)
 
-![page 1](../images/2285D-1.png)
-![page 2](../images/2285D-2.png)
+Full pages: [page 1](../images/2285D-1.png), [page 2](../images/2285D-2.png)
 
 ## What went wrong
 First thought of prefix count for each difference and each index, which is n*n. Storing only the indexes where it is present fixes it.
+
+![only the indexes where it is present](../images/2285D-wrong.jpg)
 
 ## Editorial
 [Tutorial](https://codeforces.com/blog/entry/158823): same idea.

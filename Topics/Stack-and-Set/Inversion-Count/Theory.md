@@ -7,6 +7,8 @@ Inversion = a pair i<j where a[i]>a[j], the bigger one comes first.
 
 **The least number of adjacent swaps to sort an array = the number of inversions.** One adjacent swap changes only the order of that pair, so it can remove at most one inversion.
 
+![inversions of 5 2 0 4](../../../images/inversions.png)
+
 ## Template
 Go from left to right with an [ordered set](../Ordered-Set/Theory.md). For each element, count how many of the earlier ones are bigger.
 ```cpp

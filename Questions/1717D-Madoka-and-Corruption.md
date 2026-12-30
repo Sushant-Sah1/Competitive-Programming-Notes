@@ -18,6 +18,9 @@ n<=1e5, k<=1e9
 1. A player wins if the results on their path (n matches, one per round) are all in their favour.
 2. On this path, some of the matches are already won and some are lost. The sponsors have to flip only the lost ones.
 3. Who needs exactly i flips? In each round, the match is either won or lost, so a player is a choice of which i rounds are lost. That is **C(n,i)** players.
+
+    ![flips needed by each player, n=2](../images/1717D-1.png)
+
 4. The sponsors can make anyone win who needs <=k flips. That is C(n,0)+C(n,1)+...+C(n,k) players.
 5. Madoka puts the smallest numbers on these places. So the worst winner is exactly this count.
 6. If k>=n everyone can win: 2^n.

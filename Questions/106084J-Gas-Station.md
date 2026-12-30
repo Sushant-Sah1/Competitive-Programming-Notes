@@ -23,18 +23,21 @@ n<=2e5, l<=1e9
     - otherwise look at the values of the children, sorted. v[0] and v[1] are the two worst ones
 4. Two children can be on one trip (going up from one and down to the other). They have used d-v[0] and d-v[1]. This is fine if (d-v[0])+(d-v[1])<=d, that is v[0]>=d-v[1]. Then fin=v[0].
 5. If it isn't fine, a station is needed at this node: st++ and fin=d. Checking the two worst is enough for all the pairs.
+
+    ![fuel left from each child](../images/106084J-node.jpg)
+
 6. Before going up: if the edge to the parent is longer than fin, the car can't cross it. Put a station here, fin=d.
 7. Subtract the edge and return it to the parent.
 8. It is greedy: putting a station as high as possible (only when needed) covers the most.
 
-**My page**
-
-![page](../images/106084J-1.jpg)
+Full page: [photo](../images/106084J-1.jpg)
 
 **Example:** edges 1-2 (3), 1-5 (2), 2-3 (3), 2-4 (1), k=1. Answer d=5, with the station at 2.
 
 ## What went wrong
 First thought that a car can go to a station which is not on its path. It is wrong: the trip is always the shortest path, so only the stations on it count.
+
+![the station is not on the path](../images/106084J-wrong.jpg)
 
 <details><summary><b>Code</b> (your code, passes the samples and a brute force)</summary>
 

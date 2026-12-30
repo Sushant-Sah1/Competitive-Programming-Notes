@@ -33,6 +33,8 @@ void dfs(vector<vector<ll>>&adj,vector<bool>&vis,ll cur){
 ```
 **Use case:** edges 1-2, 1-3, 2-3, 4-5. dfs from 1 visits 1, 2, 3. 4 and 5 are not visited, they are in another component.
 
+![order of dfs](../../../images/graph-dfs.png)
+
 TC = O(n+m).
 
 ## Keep in mind

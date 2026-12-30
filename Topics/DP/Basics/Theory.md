@@ -18,6 +18,9 @@ If the state is right, the rest is easy.
 Frog Jump: the frog is at stair n and it came from n-1 or n-2. Least cost?
 
 **1. Recursion.** Just write what is said. But the same stair is solved again and again, so it is about 2^n.
+
+![same states again and again](../../../images/recursion-tree.png)
+
 ```cpp
 int recur(vector<int>&h,int n){
     if(n==0){

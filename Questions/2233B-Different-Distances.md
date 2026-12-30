@@ -19,6 +19,9 @@ n<=200, n>=2
 2. **Block of 2 numbers:** a b a a b b a b
     - a at 1 3 4 7: distances 2 1 3
     - b at 2 5 6 8: distances 3 1 2
+
+    ![distances in the block of 2](../images/2233B-1.png)
+
 3. **n is even:** use this block for (1,2), (3,4), (5,6)...
 4. **n is odd:** one block of 3 numbers, and the rest in blocks of 2. The block of 3: a a b a b c a c b b c c (it is also in the statement)
     - a: 1 2 3, b: 2 4 1, c: 2 3 1

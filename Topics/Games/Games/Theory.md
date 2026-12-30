@@ -16,6 +16,8 @@ Two players play turn by turn, both play the best. The one who can't move loses 
 
 **Use case:** 1 1 -1 1 1, remove a subarray with product 1. Same number of 1s on both sides. If one player removes a 1 on the left, the other removes a 1 on the right. At the end only -1 is left, and the first player has no move.
 
+![copy the move on the other side](../../../images/mirror.png)
+
 ## Ideas and their questions
 <!-- ideas:start -->
 - [Reach the losing position in one move](Questions.md#reach-the-losing-position-in-one-move): Product Positive

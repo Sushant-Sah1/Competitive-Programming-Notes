@@ -12,6 +12,8 @@ From any node, the tree has two parts: what is below it (children), and what is 
 3. For a child i, everything above it = the parent's full value **without the part of i**.
 4. Answer of a node = own + below + above.
 
+    ![below i and above i](../../../images/rerooting.png)
+
 **Use case:** sum of the distances to all the other nodes, in the line 1-2-3 with root 1.
 - first dfs: below 3 is 0 (size 1), below 2 is 1 (size 2), below 1 is 3 (size 3). The answer of 1 is 3.
 - going from 1 to 2: the 2 nodes in the subtree of 2 get closer by 1, the other 1 gets farther by 1. So 3-2+1 = 2.

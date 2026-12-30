@@ -31,6 +31,8 @@ TC = O(m log m).
 
 **Use case:** 1-2 (4), 1-3 (1), 3-2 (2), 2-4 (5), src=1.
 
+![final distances](../../../images/dijkstra.png)
+
 | taken | final | pushed |
 |---|---|---|
 | {0,1} | dist[1]=0 | {4,2} {1,3} |

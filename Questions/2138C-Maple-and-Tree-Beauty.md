@@ -33,6 +33,10 @@ n<=1000 (easy), n<=2e5 (hard)
 ## Proof that only 1 level is lost
 Go top to bottom and left to right, and colour with 1. When 1 is finished colour with 0. At most 1 level has both 0 and 1, so just remove that level. All the other levels are full, so the answer is at least dmin-1.
 
+**Your drawing** (yellow = 1, green = 0): the yellow ones finish in the middle of the 3rd level. So only this level has both colours, and only this level is lost.
+
+![only the third level has both colours](../images/2138C-1.png)
+
 ## Easy and hard
 - easy: normal subset sum with `vector<bool>`, O(n*k)
 - hard: n is 2e5 so use bitset, `dp=(dp|(dp<<i))`

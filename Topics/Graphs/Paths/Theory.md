@@ -12,6 +12,8 @@ Questions about the list of all the paths, or where the graph is hidden and we a
 
 **Use case:** 1→2, 1→3, 2→3. cnt[3]=1, cnt[2]=1+1=2, cnt[1]=1+2+1=4. Total 7 paths.
 
+![number of paths from each node](../../../images/paths-count.png)
+
 ## Keep in mind
 - `endl` after each question, it also flushes the output
 

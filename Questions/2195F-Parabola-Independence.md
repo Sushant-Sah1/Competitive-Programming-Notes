@@ -25,6 +25,9 @@ n<=3000, a, b, c till 1e6, a is not 0
 4. **Sort so that a lower one is always before.** Then it becomes LIS.
     - different sign of a: the one opening down has to be below, so a<0 comes first
     - same sign: compare the vertex, which is at height (4ac-b*b)/(4a). If f is below g then the vertex of f is also lower.
+
+    ![one is always below the other](../images/2195F-1.png)
+
 5. The height is a fraction, so don't divide. Compare by cross multiplying: `other.a*(b*b-4*a*c)>a*(other.b*other.b-4*other.a*other.c)`. As both a have the same sign, the product is positive and the side doesn't flip.
 6. dpl[i] = longest chain ending at i (LIS from the left), dpr[i] = longest chain starting at i. Answer for i = dpl[i]+dpr[i]-1, as i is counted twice.
 7. TC = O(n^2). The largest product is about 1e6*5e12=5e18, which still fits in long long.

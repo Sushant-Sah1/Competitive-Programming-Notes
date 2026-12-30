@@ -10,6 +10,8 @@ A part from i to j often depends only on something at i and at j (like the prefi
 - possible: enough allowed places
 - count: choose m-1 of the allowed places
 
+![allowed cut places](../../../images/cuts.png)
+
 ## What must be the same in all parts?
 If every part has the same median or XOR, then the whole array tells it directly. So this value is known before cutting.
 

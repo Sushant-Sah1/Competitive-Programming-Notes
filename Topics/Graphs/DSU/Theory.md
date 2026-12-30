@@ -14,6 +14,8 @@ A dfs can also answer the first one, but it takes O(n+m) each time. When the gra
 - **find:** go up till the leader. On the way back, connect every node directly to the leader, so next time it is one step (path compression).
 - **union:** put the leader of the smaller group under the leader of the bigger one, so the tree doesn't become long.
 
+![groups after each union](../../../images/dsu.png)
+
 ## Template
 ```cpp
 class DisjointSet{

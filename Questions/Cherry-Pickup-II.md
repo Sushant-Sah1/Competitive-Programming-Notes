@@ -19,6 +19,9 @@ One robot starts at the top left and one at the top right. Both go down one row 
 ## Full logic
 1. State: row i, column j of the first, column k of the second. dp[j][k] = max cherries till this row.
 2. Each one came from 3 places, so check all 9 pairs of the previous row and take the max.
+
+    ![3 moves for each, 9 together](../images/cherry-pickup-1.png)
+
 3. Add grid[i][j]+grid[i][k]. If j==k, add it only once.
 4. -1 = this state can't be reached. Don't use it.
 5. Start: dp[0][m-1]=grid[0][0]+grid[0][m-1]. Answer = max of the last row.

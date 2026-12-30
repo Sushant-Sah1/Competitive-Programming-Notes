@@ -6,6 +6,15 @@
 - [Before and during a contest](Contest-Page.md): checklist, debugging, base file.
 - [To do](TODO.md): questions from the old notes which are not done yet.
 
+<details><summary><b>How to add my own image at any place</b></summary>
+
+1. Open the page on GitHub and press the pencil (edit).
+2. Put the cursor under the line it explains, and paste or drag the image there. GitHub writes the link by itself.
+3. Press Commit changes.
+
+On the laptop: put the file in `images/` and write `![what it shows](../images/name.png)` under the line. In a topic page it is `../../../images/name.png`.
+</details>
+
 ## Topics
 <!-- topics:start -->
 ### Bitwise

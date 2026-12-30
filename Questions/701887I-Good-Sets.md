@@ -19,6 +19,9 @@ n<=2e5
 2. Sort by the beginning. The ones which touch [l,r] are of two types:
     - they **start before** (earlier in the order) and end at >=l
     - they **start inside**: beginning is in l to r
+
+    ![the example](../images/intervals.png)
+
 3. First type: a min priority queue with the ends of the earlier ones. Pop the ones with end<l, as every later segment starts even further to the right, so they are useless for ever. Count = size of the queue.
 4. Second type: upper_bound of r in the sorted beginnings gives the last one that starts <=r. Subtract i.
 5. TC = O(n log n).

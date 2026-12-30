@@ -21,6 +21,9 @@ n<=1e5
     - right limit of x is i
     - left limit of x is the one below it in the stack, as all the bigger ones between them were popped
     - area = v[x]*(i-left-1)
+
+    ![the best rectangle](../images/histogram-1.png)
+
 4. Pop and repeat till the top is not bigger. Then push i.
 5. -1 is at the bottom, so that the left limit always exists.
 6. At the end, the ones left in the stack can go till the end of the array: area = v[x]*(n-1-left).
