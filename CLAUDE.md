@@ -2,6 +2,8 @@
 
 Competitive programming notes and question bank. Work on the branch `cp-notes-v2`. The old notes are on `main`: read them, don't change them.
 
+When the owner sends a question or a change, follow the skill `.claude/skills/cp-notes/SKILL.md`. A copy of it is saved in their Claude account for normal chats, so after changing it here, save it there again too.
+
 ## Layout
 ```
 Ideas.md                      every idea with its questions (made by the script)
@@ -48,7 +50,7 @@ Copy the shape of `Questions/2138C-Maple-and-Tree-Beauty.md`. The script reads t
 
 ## Only the owner's own work
 - The owner gives the content, you polish it. Anything in their cp folder can be used, including DSA. Don't add topics, algorithms or templates that are nowhere in their notes or code. Suggest it in chat instead.
-- **Only questions which are in the old cpnotes.** Don't add any other question until the owner asks for it, not even solved ones or ones from DSA. If nothing is done on a question yet, it goes in `TODO.md`.
+- **Only questions which are in the old cpnotes.** Don't add any other question until the owner asks for it, not even solved ones or ones from DSA. Sending a question to put in the notes counts as asking, for that one question. If nothing is done on a question yet, it goes in `TODO.md`.
 - Explaining their own template properly is fine, adding a new one is not.
 - Start from their accepted code. Remove debug prints and unused lines, and keep their logic and names. If something must change, say what in the note.
 
