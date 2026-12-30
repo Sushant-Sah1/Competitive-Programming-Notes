@@ -6,7 +6,10 @@
 
 <!-- used:start -->
 **Used in**
+- [Maths / Modulo and Remainders](../Topics/Maths/Modulo/Questions.md#only-the-remainder-matters): Only the remainder matters
 - [DP / Subset Sum](../Topics/DP/Subset-Sum/Questions.md#only-the-remainder-matters): Only the remainder matters
+- [Trees / Tree DFS](../Topics/Trees/DFS/Questions.md#return-only-what-the-parent-needs): Return only what the parent needs
+- [Graphs / DP on Graphs and Trees](../Topics/Graphs/DP-on-Graphs/Questions.md#join-the-children): Join the children
 <!-- used:end -->
 
 ## Statement

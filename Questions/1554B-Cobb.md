@@ -7,8 +7,8 @@
 <!-- used:start -->
 **Used in**
 - [Bitwise / OR](../Topics/Bitwise/OR/Questions.md#or-has-a-limit-of-2n): OR has a limit of 2n
+- [Problem Solving / Pruning Cases](../Topics/Problem-Solving/Pruning/Questions.md#one-part-of-the-expression-has-a-limit): One part of the expression has a limit
 <!-- used:end -->
-- [Pruning](../Topics/Pruning.md): skip the pairs whose i*j is already too small
 
 ## Statement
 Given n numbers and k. Find the maximum of `i*j-k*(a[i]|a[j])` over all pairs i<j.

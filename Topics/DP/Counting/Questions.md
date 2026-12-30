@@ -5,8 +5,8 @@
 <!-- ideas:start -->
 - [Ways with it + ways without it](#ways-with-it--ways-without-it): Count Subsets With Sum K, Even String
 - [Sum and difference fix one part](#sum-and-difference-fix-one-part): Count Partitions With Given Difference, Target Sum
-- [Loop order: combinations or permutations](#loop-order-combinations-or-permutations): Coin Change II
 - [Boil many cases down to a few remainders](#boil-many-cases-down-to-a-few-remainders): Abhinav's Lost Array
+- [Each chosen item can be used in many ways](#each-chosen-item-can-be-used-in-many-ways): Marble Council
 <!-- ideas:end -->
 
 ## Ways with it + ways without it
@@ -39,15 +39,6 @@
 
 [Open the question](../../../Questions/Target-Sum.md)
 
-## Loop order: combinations or permutations
-**Idea:** items outside and sum inside counts each group once. Sum outside and items inside counts every order separately.
-
-### Coin Change II
-- 1+1+2 and 1+2+1 must be counted once, so coins are in the outer loop
-- infinite supply so the inner loop goes up
-
-[Open the question](../../../Questions/Coin-Change-II.md)
-
 ## Boil many cases down to a few remainders
 **Idea:** when values are huge but only the remainder of the sum matters, group the values by remainder. dp has only m states, and each group multiplies the ways by its size.
 
@@ -57,3 +48,12 @@
 - go place by place: `cur[j]+=dp[(j-t+3)%3]*cnt[t]`
 
 [Open the question](../../../Questions/696453G-Abhinavs-Lost-Array.md)
+
+## Each chosen item can be used in many ways
+**Idea:** if choosing an item itself has w ways, multiply when taking it: `dp[j]+=w*dp[j-size]`.
+
+### Marble Council
+- item = one value, size = its count, and it can be in the answer 1 to count times, so ways = count
+- only totals >= the biggest count are allowed, so add dp[j] from there
+
+[Open the question](../../../Questions/2165B-Marble-Council.md)

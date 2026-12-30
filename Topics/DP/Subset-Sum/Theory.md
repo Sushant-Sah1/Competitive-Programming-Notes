@@ -52,5 +52,5 @@ If n*C is too big, use [Bitset](../Bitset/Theory.md), it is about 64 times faste
 <!-- ideas:start -->
 - [Take it or not take it](Questions.md#take-it-or-not-take-it): Subset Sum Problem
 - [Two groups means only one group has to be made](Questions.md#two-groups-means-only-one-group-has-to-be-made): Partition Equal Subset Sum, Partition Into Two Subsets With Minimum Difference, Maple and Tree Beauty (Easy and Hard)
-- [Only the remainder matters](Questions.md#only-the-remainder-matters): Cherry Tree
+- [Only the remainder matters](Questions.md#only-the-remainder-matters): Cherry Tree, Sum (subsequence divisible by m)
 <!-- ideas:end -->

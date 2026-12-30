@@ -1,18 +1,34 @@
 # Goods on the Shelf
-[2233D](https://codeforces.com/problemset/problem/2233/D) | Rating: 1900 | Status: solved after contest | `#problem-solving-techniques`
+[2233D](https://codeforces.com/problemset/problem/2233/D) | Rating: 1900 | Status: solved after contest
 
-**Topics**
-- [Problem Solving Techniques](../Topics/Problem-Solving-Techniques.md): see what a swap does to the finished array, not what all arrays can be fixed
+> [!IMPORTANT]
+> **Main object:** too many arrangements can work. So take the finished array and see what one swap can do to it.
 
-## Problem
+<!-- used:start -->
+**Used in**
+- [Problem Solving / Problem Solving Techniques](../Topics/Problem-Solving/Techniques/Questions.md#start-from-the-finished-state): Start from the finished state
+<!-- used:end -->
+
+## Statement
 With at most 1 swap, can all equal elements be in one continuous segment?
 
-## Logic flow
-- take the required continuous array and apply a swap on it. An element can have at most 3 segments
-- so if any element has more than 3 segments -> No. If all have 1 -> Yes
-- the swapped element must be the furthest from the main body
-- it can go in the places `^` next to the main body: `...^||||^..^|||^...` (| are the main body, . are other elements)
-- so take the 2 furthest elements, swap them in these places and check if it is correct
+n<=2e5
+
+## How to identify
+Listing the arrays which can be fixed (bcbc, bcbcb, bcbcbc...) never ends. The finished array has only one form, so start from there.
+
+## Full logic
+1. In the finished array each value is one segment. Do one swap on it: a value can become at most 3 segments (a hole in the middle, and the moved one somewhere else).
+2. So count the segments of every value:
+    - some value has more than 3: No
+    - all have 1: already done, Yes
+    - otherwise take any value e with 2 or 3 segments. The swap **must** fix e
+3. To fix e, one of its elements which is away from the main body has to move next to the main body. The one which moves is at an end: the first e or the last e.
+4. Where it can go: the places just before and just after each segment of e. In `...^||||^..^|||^...` they are the `^`.
+5. So there are 2 elements to move and at most 6 places. That is at most 12 swaps. Do each one and check the whole array in O(n log n).
+6. **Check:** go through the array, every time a new segment starts its value must not have been seen before. Then swap back.
+
+**Example:** 1 2 1 2 2. Segments: 1→2, 2→2. Take e=1, places: index 1 (after the first) and also around the second. Move the last 1 to index 1: 1 1 2 2 2. Yes.
 
 ## What went wrong
 - **in contest, 3 WA on test 2:** was looking at all the arrangements that can work, like bcbc, bcbcb, bcbcbc, axa. Too many cases, too complex code

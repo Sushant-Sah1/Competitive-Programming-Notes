@@ -1,19 +1,37 @@
 # Zhily and Barknights
-[2224D / 2223B](https://codeforces.com/problemset/problem/2224/D) | Rating: 1600 | Status: to submit | `#precision` `#expectation`
+[2224D / 2223B](https://codeforces.com/problemset/problem/2224/D) | Rating: 1600 | Status: not submitted
 
-**Topics**
-- [Precision](../Topics/Precision.md): compare b_x/b_y with a_j/a_i as pairs, not decimals
-- [Expectation](../Topics/Expectation.md): find the expectation of each inverse pair and add
+> [!IMPORTANT]
+> **Main object:** expected total = sum of the chance of each pair. The chance needs comparing fractions, so keep them as pairs {num,den} and never as decimals.
 
-## Problem
-`a` is fixed, `b` is shuffled randomly, `c[i]=a[i]*b[i]`. Find the expected number of inversions of c, mod 998244353. n<=2000.
+<!-- used:start -->
+**Used in**
+- [Maths / Expected Value](../Topics/Maths/Expectation/Questions.md#add-the-chance-of-each-pair): Add the chance of each pair
+- [Maths / Precision](../Topics/Maths/Precision/Questions.md#compare-fractions-as-pairs): Compare fractions as pairs
+- [Stack and Set / Inversion Count](../Topics/Stack-and-Set/Inversion-Count/Questions.md#expected-inversions): Expected inversions
+<!-- used:end -->
 
-## Logic flow
-- for each pair i<j find its chance of being an inversion and add them all
-- `a[i]*b[x]>a[j]*b[y]` is the same as `b[x]/b[y]>a[j]/a[i]`
-- each ordered pair (b[x],b[y]) comes at (i,j) in (n-2)! out of n! ways
-- so store all the b fractions and sort them. For each a[j]/a[i], count the b fractions greater than it with upper_bound
-- answer = count*(n-2)!/n!
+## Statement
+`a` is fixed, `b` is shuffled randomly, `c[i]=a[i]*b[i]`. Find the expected number of inversions of c, mod 998244353.
+
+n<=2000
+
+## How to identify
+- "expected number of" something made of pairs: linearity of expectation, solve one pair at a time
+- the condition of a pair has 4 values. Separate the fixed ones (a) from the random ones (b), which gives fractions
+
+## Full logic
+1. Expected inversions = add the chance of being an inversion for each pair i<j. It works even if the pairs depend on each other.
+2. For a pair, i gets b[x] and j gets b[y]. It is an inversion if a[i]*b[x]>a[j]*b[y].
+3. Move the random part to one side: `b[x]/b[y]>a[j]/a[i]`.
+4. After a random shuffle, each ordered pair (x,y) with x!=y comes at (i,j) in (n-2)! out of n! ways. The same for all, so we only have to **count** how many ordered pairs satisfy it.
+5. Make all n*(n-1) fractions b[x]/b[y] as pairs {b[x],b[y]} and sort them. Compare p/q with r/s by `p*s<r*q`, all are positive.
+6. For each a[j]/a[i], count the b fractions greater than it: size - upper_bound.
+7. Add for all i<j. Answer = count*(n-2)!/n!, and the division is done with binpow as it is mod a prime.
+8. n=1 has no pairs, so 0.
+9. TC = O(n^2 log n).
+
+**Example:** a = 1 2, b = 1 3. One pair, a[j]/a[i]=2. The b fractions are 1/3 and 3/1, only 3 is greater than 2. So 1*(0!)/(2!) = 1/2.
 
 ## What went wrong
 - **6 May, TLE on test 3:** counted the distinct arrangements with factorials for every fraction. Also 1/2 and 2/4 became the same key in the map, so one was skipped (would be WA)

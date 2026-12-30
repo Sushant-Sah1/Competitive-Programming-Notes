@@ -54,7 +54,6 @@ Going back from prefix XOR to the array: `a[i]=pref[i]^pref[i-1]`.
 
 ## Ideas and their questions
 <!-- ideas:start -->
-- [Same numbers cancel](Questions.md#same-numbers-cancel): Unique Numbers (1 and 2)
 - [Join parts which have the same XOR](Questions.md#join-parts-which-have-the-same-xor): Nimish and Partitioning
 - [Work on the prefix XOR, not on the array](Questions.md#work-on-the-prefix-xor-not-on-the-array): XOR Problem
 <!-- ideas:end -->

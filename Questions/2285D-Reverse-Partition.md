@@ -1,32 +1,44 @@
 # Reverse Partition
-[2285D](https://codeforces.com/problemset/problem/2285/D) | Rating: 1800 | Status: solved after contest | `#partition` `#combinatorics`
+[2285D](https://codeforces.com/problemset/problem/2285/D) | Rating: 1800 | Status: solved after contest
 
-**Topics**
-- [Partition](../Topics/Partition.md): a cut is possible only where both prefix sums are equal
-- [Combinatorics](../Topics/Combinatorics.md): choose m-1 boundaries out of x-1
+> [!IMPORTANT]
+> **Main object:** don't think of the parts, think of where a cut is allowed. A cut is allowed only where the prefix sums of a and reversed a are equal.
 
-## Problem
+<!-- used:start -->
+**Used in**
+- [Maths / Combinatorics](../Topics/Maths/Combinatorics/Questions.md#choose-the-places-then-multiply): Choose the places, then multiply
+- [Problem Solving / Partition Problems](../Topics/Problem-Solving/Partition/Questions.md#find-the-allowed-cut-places): Find the allowed cut places
+<!-- used:end -->
+
+## Statement
 Cut the array into m parts so that each part has the same sum in a and in reversed a. Each query adds v to a[i] (only for that query). Count the ways, mod 1e9+7.
 
-## Logic flow
-- a part from i to j works if the prefix sums of a and reversed a are equal at both i and j
-- let x be the number of places with equal prefix sums. The last one is always equal as both have the same total
-- so pick m-1 boundaries out of x-1: `(x-1)C(m-1)`. If x<m answer is 0
-- adding v at i only affects the prefix sums between i and its mirror position
-    - remove the equal prefix sums in the affected area
-    - add the places there where the difference was -v (or v if i is on the right side)
-    - if i is the middle element nothing is affected
-- for each difference store only the indexes where it is present, then use lower_bound to count in the affected area
+## How to identify
+- cut an array and each part has a condition on sums: prefix sums
+- count the ways to cut: find the allowed cut places, then choose from them
+
+## Full logic
+1. If the first part ends at i, then prefix sums of a and reversed a must be equal at i. Then the same for the next part, and so on. So **every cut must be at a place where both prefix sums are equal**, and any such places work.
+2. Let x be the number of places with equal prefix sums. The last index is always one, as both have the same total, and it is always the end of the last part.
+3. So pick the other m-1 cuts from x-1 places: `(x-1)C(m-1)`. If x<m the answer is 0.
+4. Store the difference dif = prefix(a)-prefix(reversed a) at each index. Equal means dif=0. In a map keep for each difference the list of indexes where it is.
+5. **Query:** adding v at i also adds v in the reversed array at the mirror n-1-i. So dif changes only from the smaller one of these till just before the other. After both, it is the same again.
+    - i is before its mirror: dif increases by v in this area
+    - i is after its mirror: dif decreases by v in this area
+    - i is the middle: nothing changes
+6. New x = x - (zeros in the area) + (places in the area with dif=-v, or dif=v for the second case).
+7. The lists are sorted, so counting in an area is 2 lower_bounds. TC = O((n+q) log n).
+
+**My pages**
+
+![page 1](../images/2285D-1.png)
+![page 2](../images/2285D-2.png)
 
 ## What went wrong
 First thought of prefix count for each difference and each index, which is n*n. Storing only the indexes where it is present fixes it.
 
 ## Editorial
 [Tutorial](https://codeforces.com/blog/entry/158823): same idea.
-
-## My pages
-![page 1](../images/2285D-1.png)
-![page 2](../images/2285D-2.png)
 
 <details><summary><b>Code</b> (your accepted code, debug lines removed)</summary>
 

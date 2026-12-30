@@ -7,6 +7,7 @@
 <!-- used:start -->
 **Used in**
 - [Bitwise / XOR](../Topics/Bitwise/XOR/Questions.md#work-on-the-prefix-xor-not-on-the-array): Work on the prefix XOR, not on the array
+- [Problem Solving / Change of Representation](../Topics/Problem-Solving/Change-of-Representation/Questions.md#prefix-xor-makes-a-subarray-two-values): Prefix XOR makes a subarray two values
 <!-- used:end -->
 
 ## Statement

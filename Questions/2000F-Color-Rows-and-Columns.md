@@ -6,6 +6,7 @@
 
 <!-- used:start -->
 **Used in**
+- [DP / DP Basics](../Topics/DP/Basics/Questions.md#when-greedy-cant-choose): When greedy can't choose
 - [DP / Knapsack](../Topics/DP/Knapsack/Questions.md#one-item-has-many-options-pick-only-one): One item has many options, pick only one
 <!-- used:end -->
 

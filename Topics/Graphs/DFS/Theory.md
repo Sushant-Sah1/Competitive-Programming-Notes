@@ -1,0 +1,40 @@
+# Graph DFS
+
+[Home](../../../README.md)
+
+## What is a graph
+Nodes and edges. A tree is a special graph. Here cycles are possible, there can be many paths between two nodes, and it doesn't have to be connected.
+- **degree:** number of edges of a node. Sum of all degrees = 2*edges
+- **directed:** an edge goes only one way. Then there is indegree (coming in) and outdegree (going out)
+- **weighted:** each edge has a cost
+
+## Taking the input
+```cpp
+vector<vector<ll>>adj(n+1);
+for(int i=0;i<m;i++){
+    ll u;cin>>u;
+    ll v;cin>>v;
+    adj[u].push_back(v);
+    adj[v].push_back(u);   // remove this line if directed
+}
+```
+
+## Template
+Go as deep as possible, then come back. There are cycles, so par is not enough. Keep `vis` to not visit a node twice.
+```cpp
+void dfs(vector<vector<ll>>&adj,vector<bool>&vis,ll cur){
+    vis[cur]=true;
+    for(auto i:adj[cur]){
+        if(!vis[i]){
+            dfs(adj,vis,i);
+        }
+    }
+}
+```
+**Use case:** edges 1-2, 1-3, 2-3, 4-5. dfs from 1 visits 1, 2, 3. 4 and 5 are not visited, they are in another component.
+
+TC = O(n+m).
+
+## Keep in mind
+- mark `vis` as soon as you enter, otherwise a cycle never ends
+- not connected: start a dfs from each unvisited node, see [Connected Components](../Connected-Components/Theory.md)

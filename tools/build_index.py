@@ -3,15 +3,23 @@
 You write:   Questions/X.md and Topics/<Topic>/<Subtopic>/Theory.md + Questions.md
 It makes:    Ideas.md, the lists in README.md, the idea list on each topic page,
              and the "Used in" list at the top of each question
-Old pages directly in Topics/ still get their table from the "- [Topic](../Topics/Page.md): ..." lines."""
+A subtopic without questions can have only Theory.md."""
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 errors = []
-# reading order of subtopics, anything not listed comes after these
-ORDER = ["Basics", "OR", "XOR", "XOR-0-to-n", "Bitmasking", "Knapsack", "Subset-Sum", "Counting", "Bitset"]
-place = lambda n: (ORDER.index(n) if n in ORDER else len(ORDER), n)
+# reading order, anything not listed comes after these
+TOPICS = ["Bitwise", "Maths", "Greedy", "Binary-Search", "Stack-and-Set", "Subarrays", "DP", "Trees", "Graphs", "Games",
+          "Problem-Solving"]
+ORDER = ["Basics", "OR", "XOR", "XOR-0-to-n", "Bitmasking",
+         "Modulo", "GCD", "Primes-and-Factors", "Combinatorics", "Expectation", "Expression", "Precision",
+         "Greedy", "Constructive", "Stack", "Ordered-Set", "Inversion-Count", "Intervals",
+         "Knapsack", "Subset-Sum", "Counting", "Bitset", "LIS", "LCS", "Matching", "Grid", "Stocks", "Previous-Info",
+         "DFS", "BFS", "Diameter", "LCA", "Rerooting", "Observation",
+         "Connected-Components", "DSU", "MST", "Dijkstra", "DP-on-Graphs", "Paths",
+         "Techniques", "Change-of-Representation", "Partition", "Pruning"]
+place = lambda n, order: (order.index(n) if n in order else len(order), n)
 read = lambda f: f.read_text(encoding="utf-8")
 write = lambda f, t: f.write_text(t, encoding="utf-8", newline="\n")
 slug = lambda s: re.sub(r"[^\w\- ]", "", s.lower()).replace(" ", "-")   # how GitHub makes heading links
@@ -25,28 +33,24 @@ def put(path, name, body, heading=""):
     write(path, t[:i] + "\n" + body + "\n" + t[j:])
 
 # questions
-questions, old = {}, {}
+questions = {}
 for f in sorted((ROOT / "Questions").glob("*.md")):
     t = read(f)
     head = re.search(r"^(.*) \| Rating: (.*?) \| Status: (.*?)( \| .*)?$", t, re.M)
     if not head:
         errors.append(f"{f.name}: bad line under the title")
         continue
-    q = questions[f.name] = dict(title=t.splitlines()[0][2:], rating=head[2], status=head[3], used=[], old=[])
-    for name, page, line in re.findall(r"^- \[([^\]]+)\]\(\.\./Topics/([^)/]+)\.md\): (.*)$", t, re.M):
-        q["old"].append((name, page))
-        old.setdefault(page, []).append((f.name, line))
+    questions[f.name] = dict(title=t.splitlines()[0][2:], rating=head[2], status=head[3], used=[])
 
 # topic / subtopic / idea
 topics = {}
-for page in sorted((ROOT / "Topics").glob("*/*/Questions.md"), key=lambda p: (p.parts[-3], place(p.parts[-2]))):
-    topic, folder = page.parts[-3], page.parts[-2]
-    theory = page.with_name("Theory.md")
-    if not theory.exists():
-        errors.append(f"{topic}/{folder}: no Theory.md")
-        continue
-    sub = dict(name=read(theory).splitlines()[0][2:], path=f"Topics/{topic}/{folder}", ideas=[])
+for theory in sorted((ROOT / "Topics").glob("*/*/Theory.md"),
+                     key=lambda p: (place(p.parts[-3], TOPICS), place(p.parts[-2], ORDER))):
+    topic, folder, page = theory.parts[-3].replace("-", " "), theory.parts[-2], theory.with_name("Questions.md")
+    sub = dict(name=read(theory).splitlines()[0][2:], path=f"Topics/{theory.parts[-3]}/{folder}", ideas=[])
     topics.setdefault(topic, []).append(sub)
+    if not page.exists():
+        continue
     for part in re.split(r"^## ", read(page), flags=re.M)[1:]:
         idea, found = part.splitlines()[0].strip(), []
         if "**Idea:**" not in part:
@@ -71,6 +75,9 @@ for topic, subs in topics.items():
     ideas_page += ["", f"## {topic}"]
     home += ["", f"### {topic}"]
     for s in subs:
+        if not s["ideas"]:
+            home.append(f"- **{s['name']}**: [Theory]({s['path']}/Theory.md)")
+            continue
         line = lambda base: "\n".join(f"- [{i}]({base}#{slug(i)}): {names(q)}" for i, q in s["ideas"])
         put(ROOT / s["path"] / "Questions.md", "ideas", line(""))
         put(ROOT / s["path"] / "Theory.md", "ideas", line("Questions.md"), "## Ideas and their questions")
@@ -84,23 +91,20 @@ for f, q in questions.items():
     if q["used"]:
         put(ROOT / "Questions" / f, "used", "**Used in**\n" + "\n".join(
             f"- [{t} / {s['name']}](../{s['path']}/Questions.md#{slug(i)}): {i}" for t, s, i in q["used"]))
-    elif not q["old"]:
+    else:
         errors.append(f"{f}: not on any topic page")
 
 key = lambda f: (questions[f]["rating"] == "-", questions[f]["rating"], questions[f]["title"])
 rows = []
 for f in sorted(questions, key=key):
     q = questions[f]
-    where = [f"[{s['name']}]({s['path']}/Questions.md)" for _, s, _ in q["used"]] + [f"[{n}](Topics/{p}.md)" for n, p in q["old"]]
+    where = [f"[{s['name']}]({s['path']}/Questions.md)" for _, s, _ in q["used"]]
     todo = " (not submitted)" if "submit" in q["status"] else ""
     rows.append(f"| [{q['title']}](Questions/{f}){todo} | {q['rating']} | {', '.join(dict.fromkeys(where))} |")
 put(ROOT / "README.md", "questions", "| Question | Rating | Topics |\n|---|---|---|\n" + "\n".join(rows))
 
-for page in sorted((ROOT / "Topics").glob("*.md")):      # old single pages
-    r = sorted(old.pop(page.stem, []), key=lambda x: key(x[0]))
-    put(page, "questions", "| Question | Rating | How it is used there |\n|---|---|---|\n" + "\n".join(
-        f"| [{questions[f]['title']}](../Questions/{f}) | {questions[f]['rating']} | {line} |" for f, line in r) if r else "None yet.")
-errors += [f"missing page Topics/{x}.md" for x in old]
+errors += [f"{p.parent.relative_to(ROOT).as_posix()}: no Theory.md" for p in ROOT.glob("Topics/*/*/Questions.md")
+           if not p.with_name("Theory.md").exists()]
 
 for f in ROOT.rglob("*.md"):                             # every link, heading link and image must exist
     for link in re.findall(r"\]\(([^)]+)\)", re.sub(r"```.*?```", "", read(f), flags=re.S)):

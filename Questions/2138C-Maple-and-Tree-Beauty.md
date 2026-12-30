@@ -8,9 +8,9 @@
 **Used in**
 - [DP / Subset Sum](../Topics/DP/Subset-Sum/Questions.md#two-groups-means-only-one-group-has-to-be-made): Two groups means only one group has to be made
 - [DP / Bitset](../Topics/DP/Bitset/Questions.md#subset-sum-in-one-line): Subset sum in one line
+- [Trees / Tree BFS (Level by Level)](../Topics/Trees/BFS/Questions.md#same-level-same-value): Same level, same value
+- [Problem Solving / Pruning Cases](../Topics/Problem-Solving/Pruning/Questions.md#only-two-possible-answers): Only two possible answers
 <!-- used:end -->
-- [Trees](../Topics/Trees.md): group the nodes at the same level
-- [Pruning](../Topics/Pruning.md): answer can only be dmin or dmin-1
 
 ## Statement
 Label the tree with exactly k zeros and n-k ones. Each leaf gives the string from the root to it. Maximise the longest common subsequence of all these strings.

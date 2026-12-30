@@ -6,9 +6,9 @@
 
 <!-- used:start -->
 **Used in**
+- [Maths / Combinatorics](../Topics/Maths/Combinatorics/Questions.md#same-things-in-a-line): Same things in a line
 - [DP / Counting Ways (Knapsack)](../Topics/DP/Counting/Questions.md#ways-with-it--ways-without-it): Ways with it + ways without it
 <!-- used:end -->
-- [Combinatorics](../Topics/Combinatorics.md): arrangements of one side are (places)!/(product of c[i]!)
 
 ## Statement
 c[i] is how many times the i-th letter must be used. Count the strings where equal letters are always at even distance from each other.

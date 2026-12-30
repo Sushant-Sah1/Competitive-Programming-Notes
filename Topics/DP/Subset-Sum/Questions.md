@@ -5,7 +5,7 @@
 <!-- ideas:start -->
 - [Take it or not take it](#take-it-or-not-take-it): Subset Sum Problem
 - [Two groups means only one group has to be made](#two-groups-means-only-one-group-has-to-be-made): Partition Equal Subset Sum, Partition Into Two Subsets With Minimum Difference, Maple and Tree Beauty (Easy and Hard)
-- [Only the remainder matters](#only-the-remainder-matters): Cherry Tree
+- [Only the remainder matters](#only-the-remainder-matters): Cherry Tree, Sum (subsequence divisible by m)
 <!-- ideas:end -->
 
 ## Take it or not take it
@@ -47,3 +47,9 @@
 - the node itself can be shaken, that adds remainder 1 as possible
 
 [Open the question](../../../Questions/2184F-Cherry-Tree.md)
+
+### Sum (subsequence divisible by m)
+- dp over remainders mod m, and the real 0 is stored separately from the empty choice
+- n>=m is always yes by pigeonhole on prefix sums, so the dp runs only when n<m
+
+[Open the question](../../../Questions/694932J-Sum.md)

@@ -11,9 +11,10 @@ Topics/<Topic>/<Subtopic>/
 Questions/                    exactly one file per question, easy and hard versions together
 images/                       named by question or topic, like 2285D-1.png
 ```
-- The old single pages `Topics/*.md` and the folder `Templates/` are being moved into this layout topic by topic. Templates go inside Theory.md.
+- Templates go inside Theory.md, there is no separate folder for them. General tips and the base file are in `Contest-Page.md`.
 - A standalone idea (like XOR from 0 to n) is a subtopic of its own.
-- `TODO.md`: questions left to write. `BACKLOG.md`: unsolved questions, no hints or spoilers.
+- A subtopic with a template but no question yet has only Theory.md (like Trees/Diameter).
+- `TODO.md`: questions from the old notes where nothing is done yet, no hints or spoilers.
 
 ## Writing Theory.md
 Copy the shape of `Topics/DP/Bitset/Theory.md`. Write it for someone who knows nothing about it.
@@ -41,6 +42,7 @@ Copy the shape of `Questions/2138C-Maple-and-Tree-Beauty.md`. The script reads t
 
 ## Only the owner's own work
 - The owner gives the content, you polish it. Anything in their cp folder can be used, including DSA. Don't add topics, algorithms or templates that are nowhere in their notes or code. Suggest it in chat instead.
+- **Only questions which are in the old cpnotes.** Don't add any other question until the owner asks for it, not even solved ones or ones from DSA. If nothing is done on a question yet, it goes in `TODO.md`.
 - Explaining their own template properly is fine, adding a new one is not.
 - Start from their accepted code. Remove debug prints and unused lines, and keep their logic and names. If something must change, say what in the note.
 
@@ -50,7 +52,7 @@ Copy the shape of `Questions/2138C-Maple-and-Tree-Beauty.md`. The script reads t
 - loops: `for(int i=0;i<n;i++){` and `for(auto i:a){`, no space after for/if, always braces, `}else{`
 - output with `endl`. Names like `ans`, `indx`, `maxi`, `mp`, `st`, `pq`, `cur`, `par`, `adj`
 - plain functions with everything passed by reference. No lambdas, ternaries, size_t or while(t--)
-- only one binpow, `binpow(a,b,m)`, from `Templates/BinPow.md`. nCr is written with `fact` and binpow
+- only one binpow, `binpow(a,b,m)`, from `Topics/Maths/Combinatorics/Theory.md`. nCr is written with `fact` and binpow
 
 ## Before each commit
 1. Compile the code, run the samples, and compare with a brute force where practical. Say in the note if the code was not submitted.

@@ -76,6 +76,6 @@ In the same way, if the dp goes place by place (dp till i-th place of an array),
 <!-- ideas:start -->
 - [Ways with it + ways without it](Questions.md#ways-with-it--ways-without-it): Count Subsets With Sum K, Even String
 - [Sum and difference fix one part](Questions.md#sum-and-difference-fix-one-part): Count Partitions With Given Difference, Target Sum
-- [Loop order: combinations or permutations](Questions.md#loop-order-combinations-or-permutations): Coin Change II
 - [Boil many cases down to a few remainders](Questions.md#boil-many-cases-down-to-a-few-remainders): Abhinav's Lost Array
+- [Each chosen item can be used in many ways](Questions.md#each-chosen-item-can-be-used-in-many-ways): Marble Council
 <!-- ideas:end -->

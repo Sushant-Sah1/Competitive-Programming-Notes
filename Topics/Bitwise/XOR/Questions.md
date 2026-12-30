@@ -3,19 +3,9 @@
 [Theory](Theory.md) | [Home](../../../README.md)
 
 <!-- ideas:start -->
-- [Same numbers cancel](#same-numbers-cancel): Unique Numbers (1 and 2)
 - [Join parts which have the same XOR](#join-parts-which-have-the-same-xor): Nimish and Partitioning
 - [Work on the prefix XOR, not on the array](#work-on-the-prefix-xor-not-on-the-array): XOR Problem
 <!-- ideas:end -->
-
-## Same numbers cancel
-**Idea:** `x^x=0`. So XOR of everything removes all the numbers which come even times.
-
-### Unique Numbers (1 and 2)
-- one unique number: XOR of all is the answer
-- two unique numbers: XOR of all is a^b. Take any bit which is on in it, a and b differ there. Split the array by that bit and XOR both groups.
-
-[Open the question](../../../Questions/Unique-Numbers.md)
 
 ## Join parts which have the same XOR
 **Idea:** `x^x^x=x`. 3 parts with XOR x can be joined into 1 part which still has XOR x. So instead of many small parts, look for a few big ones.

@@ -8,8 +8,8 @@
 **Used in**
 - [Bitwise / Bitwise Basics](../Topics/Bitwise/Basics/Questions.md#build-the-number-bit-by-bit-from-the-highest-bit): Build the number bit by bit from the highest bit
 - [Bitwise / OR](../Topics/Bitwise/OR/Questions.md#or-never-makes-a-number-smaller): OR never makes a number smaller
+- [Maths / Expression](../Topics/Maths/Expression/Questions.md#write-the-cost-remove-the-constant-part): Write the cost, remove the constant part
 <!-- used:end -->
-- [Expression](../Topics/Expression.md): write total operations as an expression and minimize it
 
 ## Statement
 Given a<b. Operations: a++, b++, a=a|b. Find the minimum operations to make them equal.
