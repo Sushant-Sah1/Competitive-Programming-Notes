@@ -1,1 +1,0 @@
-https://codeforces.com/group/NpnwJNnkjM/contest/694932/problem/J

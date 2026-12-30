@@ -1,2 +1,0 @@
-# Connected Components
-- A connected component is a maximal set of connected nodes in an undirected graph. In other words, two nodes are in the same connected component if and only if they can reach each other via edges in the graph.
